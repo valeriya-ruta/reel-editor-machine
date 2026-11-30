@@ -180,6 +180,35 @@ for j, m in enumerate(cfg.get("memes", [])):
         else:
             mev.append((p, t0 + i / FPS, t0 + (i + 1) / FPS))
     print("MEME %s at %.2f (src %.2f)" % (m["num"], t0, m["at"]))
+# ---- cover title: white Product Sans Black on a #7A1424 card, top of frame, first ~1.5 s
+if cfg.get("title"):
+    tsz = 78; tf = ImageFont.truetype(os.path.join(CAPS, "ProductSans-Black.woff"), tsz)
+    tw = lambda t: sum(tf.getlength(c) + TRACK * tsz for c in t) - TRACK * tsz
+    lines, cur = [], ""
+    if "\n" in cfg["title"]:                       # hand-set line breaks win
+        lines = cfg["title"].split("\n")
+        while max(tw(l) for l in lines) > 940 and tsz > 56:
+            tsz -= 4; tf = ImageFont.truetype(os.path.join(CAPS, "ProductSans-Black.woff"), tsz)
+    for wd in ([] if lines else cfg["title"].split()):
+        if cur and tw(cur + " " + wd) > 860: lines.append(cur); cur = wd
+        else: cur = (cur + " " + wd).strip()
+    if cur: lines.append(cur)
+    lh = int(tsz * 1.12); pw, ph = int(max(tw(l) for l in lines)) + 96, lh * len(lines) + 70
+    card = Image.new("RGBA", (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, pw - 1, ph - 1), radius=36, fill=(0x7A, 0x14, 0x24, 255))
+    for i, l in enumerate(lines):
+        x = pw / 2 - tw(l) / 2; y = 35 + lh * i + lh / 2
+        for g in l:
+            d.text((x, y), g, font=tf, fill=(255, 255, 255, 255), anchor="lm"); x += tf.getlength(g) + TRACK * tsz
+    TOP = cfg.get("title_y", 230)
+    tdur = cfg.get("title_dur", 1.6)
+    for i, a in enumerate([1.0, 0.6, 0.25]):         # hold, then a 3-frame fade
+        fr = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); c = card.copy()
+        if a < 1: c.putalpha(c.split()[3].point(lambda v, a=a: int(v * a)))
+        fr.alpha_composite(c, (540 - pw // 2, TOP)); pth = os.path.join(tmp, "title%d.png" % i); fr.save(pth)
+        if i == 0: mev.append((pth, 0.0, tdur - 2 / FPS))
+        else: mev.append((pth, tdur - (3 - i) / FPS, tdur - (2 - i) / FPS))
+    print("TITLE", lines)
 meme_list = ffconcat(mev, "memes")
 
 # ---- plate: trims + per-span framing + audio micro-fades -------------------
