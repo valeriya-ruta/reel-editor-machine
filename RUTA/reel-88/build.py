@@ -173,7 +173,7 @@ EXTRA += u"""
     .fb-top i { width: 12px; height: 12px; border-radius: 50%; background: #DAD7D2; }
     .fb-path { margin-left: 24px; font-size: 16px; color: #5E5D59; }
     .fb-path b { font-weight: 500; color: #1F1E1D; }
-    #crumb { display: inline-block; overflow: hidden; vertical-align: top; max-width: 0; white-space: nowrap; }
+    #crumb { display: inline-block; vertical-align: top; white-space: nowrap; clip-path: inset(0 100% 0 0); }
     .fb-side { position: absolute; left: 0; top: 48px; width: 180px; height: 492px; background: #F7F6F4; border-right: 1px solid #ECEAE6; padding: 14px 10px; }
     .fb-it { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 8px 10px; border-radius: 8px; }
     .fb-it.on { background: #ECEAE6; font-weight: 500; }
@@ -217,7 +217,7 @@ js(u"""
   tl.to("#drafts span", {backgroundColor: "#2C6BED", color: "#fff", duration: .2}, %(drafts)s);
   tl.to("#drafts", {scale: .95, duration: .1, yoyo: true, repeat: 1}, %(tudy)s - .1);
   tl.to("#g1", {autoAlpha: 0, duration: .2}, %(tudy)s + .1);
-  tl.to("#crumb", {maxWidth: 80, duration: .3, ease: "steps(8)"}, %(tudy)s + .1);
+  tl.to("#crumb", {clipPath: "inset(0 0%% 0 0)", duration: .3, ease: "steps(8)"}, %(tudy)s + .1);
   tl.fromTo("#g2", {autoAlpha: 0, y: -60}, X({autoAlpha: 1, y: 0, duration: .5, ease: "back.out(1.6)"}), %(zav)s + .1);
   tl.to("#win", {x: %(ex)s, y: %(ey)s, scale: %(es)s, rotationX: 8, rotationY: -10, rotationZ: 1, duration: 1.0, ease: "power3.inOut"}, %(zyav)s - .9);
   tl.fromTo("#ed", {autoAlpha: 0}, X({autoAlpha: 1, duration: .35}), %(zyav)s - .3);
