@@ -136,3 +136,7 @@ her side: lines she improvised that change meaning; example UI text you invented
   `reels/`), schedule with Buffer (IG reel shared to feed + TikTok) at the slots
   in `work/b1120/POSTING.md`, caption = RUTA `write_caption` first line + the
   reel's own CTA. RUTA status → `ready`; after it goes out, `mark_posted`.
+- **More reels than Buffer slots** (her rule, 2026-12-02): free plan = max 10 scheduled.
+  Leftovers still go to Cloudinary, get a row (Status=Waiting) in the Notion DB
+  «Reels leftovers (Buffer overflow)» (collection://42a91df4-181d-8174-b1a5-000b14f6d9cb),
+  and a scheduled task schedules them as slots free up, flipping rows to Scheduled.
