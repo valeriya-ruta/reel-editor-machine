@@ -98,9 +98,13 @@ LINES = [(430, 470, 340, 412), (650, 470, 740, 412), (430, 530, 340, 588), (650,
 mm = [u'  sketch("mm", "skP");']
 for x1, y1, x2, y2 in LINES:
     mm.append(u'  ln("mm", %d, %d, %d, %d, {seed: %d});' % (x1, y1, x2, y2, x1 + y2))
+CHANGE = (1, 4)          # the two branches the recolour reaches; they swap layers, not stack
 for i, (txt, cx, cy, w, h) in enumerate(NODES):
-    mm.append(u'  box("mm", %d, %d, %d, %d, {seed: %d});' % (cx - w // 2, cy - h // 2, w, h, 5 + i))
-    mm.append(u'  label("mm", %d, %d, "%s", {size: %d});' % (cx, cy + 15, txt, 50 if i == 0 else 44))
+    sk = "c%d" % i if i in CHANGE else "mm"
+    if i in CHANGE:
+        mm.append(u'  sketch("%s", "skP");' % sk)
+    mm.append(u'  box("%s", %d, %d, %d, %d, {seed: %d});' % (sk, cx - w // 2, cy - h // 2, w, h, 5 + i))
+    mm.append(u'  label("%s", %d, %d, "%s", {size: %d});' % (sk, cx, cy + 15, txt, 50 if i == 0 else 44))
 js(u"\n".join(mm))
 # the recolour: only two branches pick up the new colour
 rc = [u'  sketch("rc", "skP");']
@@ -109,10 +113,11 @@ for txt, cx, cy, w, h in (NODES[1], NODES[4]):
     rc.append(u'  label("rc", %d, %d, "%s", {size: 44, color: "#7A1424"});' % (cx, cy + 15, txt))
 js(u"\n".join(rc))
 js(u'''
-  draw("mm", %.3f, .12);
+  draw("mm", %.3f, .12); draw("c1", %.3f, .12); draw("c4", %.3f, .12);
   draw("rc", %.3f, .2);
+  erase("c1", %.3f); erase("c4", %.3f);
   erase("mm", %.3f); erase("rc", %.3f);
-''' % (h1a + 0.55, t_chast - 0.25, h1b, h1b))
+''' % (h1a + 0.55, h1a + 0.9, h1a + 1.3, t_chast - 0.25, t_chast - 0.3, t_chast - 0.3, h1b, h1b))
 g.sfx("whoosh-short", h1a); g.sfx("click", t_chast - 0.2)
 
 # 6 · CTA — «Напиши в коментарях» above her head ---------------------------------------
