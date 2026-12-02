@@ -48,3 +48,8 @@ The ТЕСТ CTA rule and the memes rule still hold.
 ## Report and don't
 
 Same as BUILD-BRIEF: ≤ 15 lines, never message Ruta, don't commit/push/post/touch RUTA.
+
+## Sound kit (2026-12-02)
+
+`assets/sfx/` is the stand-in kit from `tools/sfxsynth.py` (+ `tools/sfx.py synth` for kaching),
+already generated. Don't synthesize your own sounds; if a cue name is missing, use one that exists.

@@ -4,7 +4,7 @@ from faster_whisper import WhisperModel
 RAW = "/home/user/raw-1202/"
 ORDER = [("r73","20261202_115205"), ("r74","20261202_115428"), ("r75","20261202_115640"), ("r76","20261202_115814"), ("r77","20261202_120712"), ("r78","20261202_121228"), ("r79","20261202_121606"), ("r80","20261202_121850"), ("r81","20261202_122053"), ("r82","20261202_122122"), ("r83","20261202_122257"), ("r84","20261202_123042"), ("r85","20261202_123342"), ("r86","20261202_123503"), ("r87","20261202_123759"), ("r88","20261202_124006"), ("r89","20261202_124354"), ("r90","20261202_124649"), ("r91","20261202_124927"), ("r92","20261202_125204"), ("r93","20261202_125318"), ("r94","20261202_125530")]
 if len(sys.argv) > 1: ORDER = [o for o in ORDER if o[0] in sys.argv[1:]]
-m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4)
+m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=2)
 for rid, stem in ORDER:
     wd = "work/%s" % rid; os.makedirs(wd + "/utt", exist_ok=True)
     src = RAW + stem + ".mp4"
