@@ -133,6 +133,7 @@ her side: lines she improvised that change meaning; example UI text you invented
 
 - Gallery copy at 1080p CRF 27 (≤ 15 MB) for the review artifact.
 - Post: upload `REEL-NN.mp4` to her Cloudinary (MCP `sign-upload`, folder
-  `reels/`), schedule with Buffer (IG reel shared to feed + TikTok) at the slots
-  in `work/b1120/POSTING.md`, caption = RUTA `write_caption` first line + the
+  `reels/`), schedule with Buffer (IG reel shared to feed + TikTok) **always between
+  00:00 and 03:00 at night, Vietnam time (UTC+7) = 17:00-20:00 UTC** — her rule, 2026-12-02 (overrides the slots in
+  `work/b1120/POSTING.md`), caption = RUTA `write_caption` first line + the
   reel's own CTA. RUTA status → `ready`; after it goes out, `mark_posted`.
