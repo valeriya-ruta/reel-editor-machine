@@ -52,6 +52,10 @@ don't ship a reel with none unless truly nothing fits.
   a full screen, a camera move inside a full screen.
 - **Behind-me big text in every reel**: 1–2 words, white, Google Sans 700,
   200–250 px, her hair overlapping the lower edge a little (needs a matte).
+  **The word names THIS reel's topic** (her note 2026-12-02: the grid filled up with «Claude» /
+  «AI-агент» covers and she can't tell the reels apart). Never «Claude», «Клод» or «AI-агент»
+  unless the reel is literally about Claude itself as a product; and no two reels in a batch share
+  a word — check `work/<batch>/PLAN.md`'s cover column.
   Pick the **hook word that makes a good cover frame** (her note: «AI-агент»
   beats «страх» — what attracts people, ifykyk).
 - **Real UI → full-screen platform-ad sequence** (3D tilt, smooth zoom into the
