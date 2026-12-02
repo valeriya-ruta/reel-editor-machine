@@ -55,3 +55,10 @@ words. Not a keyword («Копія рілса» failed: "not understandable at a
 | 93 | Що AI-монтаж робить погано? |
 | 94 | Скріни з телефона на ноут? |
 | 91 | Мій додаток вийшов у плюс |
+
+## Who builds what (2026-12-02, split for speed)
+
+- this session (orchestrator): 73, 74, 75, 76, 77, 84, 85, 86 + review page, Notion, RUTA, Buffer
+- session_017qRqgYfo2ET1qwJjnJYa8W → branch `claude/b1202-part2`: 78, 79, 80, 81, 82
+- session_017qRqga4Eff1RdpaME17o98 → branch `claude/b1202-part3`: 83, 87, 88, 89
+- session_017qRqgYFei2hxDG4utCvBCi → branch `claude/b1202-part4`: 90, 91, 92, 93, 94
