@@ -7,7 +7,7 @@ Follow `BUILD-BRIEF.md` in full. Only these things change:
 ```bash
 cd /home/user/reel-editor-machine/RUTA
 export CUT_SCRATCH=$PWD/work/scratch REELS_SCRATCH=$PWD/work/scratch MATTE_REMBG=1
-HF=/tmp/claude-0/-home-user-reel-editor-machine/274e9e6e-b7cf-5aa5-828b-092b3b74e213/scratchpad/hf/node_modules/.bin/hyperframes
+HF=${HF:-/tmp/claude-0/-home-user-reel-editor-machine/274e9e6e-b7cf-5aa5-828b-092b3b74e213/scratchpad/hf/node_modules/.bin/hyperframes}   # other sessions: see SESSION-SETUP.md
 H="sh work/b1021/heavy.sh"
 ```
 Raw takes: `/home/user/raw-1202/20261202_HHMMSS.mp4` (1080p HEVC, rotation -90; cut.py handles it).
