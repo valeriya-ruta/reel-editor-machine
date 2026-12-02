@@ -32,6 +32,8 @@ use `work/rNN/utt.jsonl` (her own words, filler and restarts removed, spelling f
 what she said, spelled right: SendPulse, LocalSend, Figma, Canva, Supabase, OpenRouter, Gemini,
 Anthropic, Whisper, MRR, Рута, Claude/Клод, Google Календар, AirDrop, JPEG.
 
+**Render with `HF_DE_PARALLEL_STREAM=true`** (`HF_DE_PARALLEL_STREAM=true $H $HF render ...`) — otherwise long reels eat ~57 GB temp disk; check `df -h` before each render.
+
 ## Done = all of BUILD-BRIEF step 10 holds
 Render to `reel-NN/renders/REEL-NN.mp4` locally. Verify frames, decode 0, sync, `$HF check` 0
 errors, contact sheet read, memes ≤ 3 and none after the CTA's first word, cover readable in the
