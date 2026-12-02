@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <title>Reel 78 — як я відмовляюся від телефона</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/rough-4.6.6.js"></script>
+    <style>
+    @font-face { font-family: "Google Sans"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/GoogleSans-400.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 500; font-display: block;
+                 src: url("assets/fonts/GoogleSans-500.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 700; font-display: block;
+                 src: url("assets/fonts/GoogleSans-700.ttf") format("truetype"); }
+    @font-face { font-family: "ProductSans"; font-weight: 900; font-display: block;
+                 src: url("assets/fonts/ProductSans-Black.woff") format("woff"); }
+    @font-face { font-family: "Pangolin"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/Pangolin.ttf") format("truetype"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+            background: #fff; font-family: "Google Sans", system-ui, sans-serif;
+            color: #241919;
+            --primary: #7A1424; --on-surface: #241919; --on-surface-var: #574142;
+            --outline-var: #DEBFBF; --container-low: #FFF0F0; --chip: #FFF8F7; }
+    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             object-fit: cover; }
+    .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+         pointer-events: none; }
+    .hid { opacity: 0; visibility: hidden; }
+
+    /* §00.3.1 above me */
+    .card { position: absolute; background: #FFFFFF; border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10);
+            padding: 36px 40px; }
+    .card .lbl { display: block; font-weight: 500; font-size: 28px;
+                 color: var(--on-surface-var); margin-bottom: 20px; }
+    .card .ttl { display: block; font-weight: 700; font-size: 56px; line-height: 1.08;
+                 letter-spacing: -0.02em; color: var(--on-surface); }
+    .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+    .chip { display: inline-flex; align-items: center; gap: 12px;
+            border: 2px solid var(--outline-var); border-radius: 16px;
+            padding: 14px 24px; font-weight: 500; font-size: 36px;
+            color: var(--on-surface); background: var(--chip); }
+    .chip i { width: 16px; height: 16px; border-radius: 50%; background: var(--primary);
+              display: inline-block; flex: none; }
+    .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.on i { background: #fff; }
+    .pill { position: absolute; display: inline-flex; align-items: center; gap: 16px;
+            background: var(--primary); color: #fff; border-radius: 999px;
+            padding: 30px 54px; font-weight: 500; font-size: 46px; white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 10px 30px rgba(122,20,36,.22); }
+    .pill.light { background: #fff; color: var(--on-surface);
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10); }
+    .num { font-weight: 700; letter-spacing: -0.04em; color: var(--primary); line-height: 1; }
+    .row { display: flex; align-items: center; gap: 18px; }
+    .check { width: 44px; height: 44px; border-radius: 12px; flex: none;
+             border: 3px solid var(--outline-var); background: #fff; position: relative; }
+    .check.on { background: var(--primary); border-color: var(--primary); }
+    .check.on::after { content: ""; position: absolute; left: 13px; top: 5px; width: 11px;
+                       height: 22px; border: solid #fff; border-width: 0 5px 5px 0;
+                       transform: rotate(45deg); }
+    .line { display: block; height: 18px; border-radius: 9px; background: #EFE3E3; }
+    .logo { width: 64px; height: 64px; flex: none; }
+    .logo path { fill: var(--primary); }
+    .mark { display: block; }
+    .mark path { fill: currentColor; }
+
+    /* glass (her review of 61): frosted white over her footage, a hairline rim */
+    .glass { position: absolute; border-radius: 36px; background: rgba(255,255,255,.62);
+             -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.45),
+                         0 12px 36px rgba(36,25,25,.16); }
+    /* shuffle slot: one item at a time, centred above her head */
+    /* her note: a plain white card, no glass around it */
+    .shuf { position: absolute; left: 0; right: 0; margin: auto; width: max-content; top: 340px;
+            transform-origin: 50% 100%; }
+    .shuf .chip { font-size: 40px; padding: 16px 28px; background: #fff; border-color: #fff;
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
+
+    /* §00.3.2 behind me */
+    .big { position: absolute; left: 0; width: 1080px; text-align: center;
+           font-weight: 700; line-height: 0.9; letter-spacing: -0.04em;
+           /* white, her call 2026-10-21: the red read badly over the room */
+           color: #FFFFFF; white-space: nowrap;
+           text-shadow: 0 6px 40px rgba(20,12,12,.30), 0 2px 8px rgba(20,12,12,.22); }
+
+    /* §00.3.3 half screen. Its parked position (up, off frame) is set from JS
+       with gsap.set: a CSS translate here would be parsed by GSAP as a px offset
+       and then stacked under yPercent, and the panel stalls a quarter of the
+       way in (reel 41's first snapshot). Same for #cover. */
+    #panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1240px;
+             background: #FFFFFF; }
+    /* §00.3.4 full screen */
+    #cover { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             background: #FFFFFF; }
+
+    /* §00.5 sketches */
+    .sk { position: absolute; left: 0; top: 0; overflow: visible; }
+    .sk text, .hand { font-family: "Pangolin", cursive; fill: #1E1E1E; color: #1E1E1E; }
+    #front .sk { filter: drop-shadow(0 3px 10px rgba(20,12,12,.22)); }
+    .hand { position: absolute; white-space: nowrap; }
+
+    /* captions — exactly as before §00 (her call 2026-10-21, over the boxed
+       phrases of the spec): kit.py's rail, word by word, upper case */
+    #scrim { position: absolute; left: 20px; top: 1247px; width: 1040px; height: 450px;
+             background-image: url("assets/underlay.png"); background-size: 100% 100%;
+             background-repeat: no-repeat; opacity: 0; visibility: hidden; pointer-events: none; }
+    .wc { position: absolute; left: 0; width: 1080px; top: 1413px; height: 118px;
+          line-height: 118px; text-align: center; color: #fff;
+          font-family: "ProductSans", system-ui, sans-serif; font-size: 90px; font-weight: 900;
+          letter-spacing: -0.015em; white-space: nowrap; opacity: 0; visibility: hidden; }
+    .wc.inv { color: #241919; }
+    /* §00.2 boxed phrase captions (spec; not in use — see .wc) */
+    #caps { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+            pointer-events: none; }
+    .cap { position: absolute; left: 0; width: 1080px; display: flex;
+           justify-content: center; opacity: 0; visibility: hidden; }
+    .cap .box { display: inline-block; max-width: 720px; text-align: center;
+                background: rgba(255,255,255,.94); border-radius: 28px; padding: 16px 30px;
+                font-weight: 500; font-size: 54px; line-height: 1.25; letter-spacing: -0.01em;
+                color: #241919; box-shadow: 0 2px 10px rgba(36,25,25,.10);
+                text-wrap: balance; }
+    .cap .k { position: relative; display: inline-block; padding: 0 .32em; }
+    .cap .kb { position: absolute; inset: 0; border-radius: 999px; background: #7A1424;
+               opacity: 0; }
+    .cap .kt { position: relative; }
+
+    /* comic-relief memes (assets/memes/MEMES.md): a white-framed sticker over her footage,
+       under the captions. c = one big, l / r = a pair. Inside the no-go zones' margins. */
+    .meme { position: absolute; display: flex; align-items: center; justify-content: center; }
+    .meme img { display: block; max-width: 100%; max-height: 100%; border: 10px solid #fff;
+                border-radius: 30px; box-shadow: 0 2px 6px rgba(20,12,12,.18), 0 18px 46px rgba(20,12,12,.28); }
+    .meme.c { left: 180px; top: 330px; width: 720px; height: 900px; }
+    .meme.l { left: 100px; top: 400px; width: 400px; height: 500px; }
+    .meme.r { left: 500px; top: 560px; width: 400px; height: 500px; }
+
+    #phw { width: 580px; height: 317px; border-radius: 24px; overflow: hidden; }
+    #phi { display: block; width: 580px; height: 317px; transform-origin: 4% 10%; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0"
+         data-width="1080" data-height="1920" data-duration="156.416" data-fps="30">
+
+      <video id="vid" class="plate" src="assets/base.mp4"
+             data-start="0" data-duration="156.416" data-media-start="0"
+             muted playsinline></video>
+      <div id="behind" class="L">
+        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:286px; font-size:168px">9 годин<br><span style="font-size:76px; letter-spacing:-0.02em">у телефоні на день</span></div>
+      </div>
+      <div id="panel">
+
+      </div>
+      <video id="matte-b1" class="plate matte" src="assets/mattes/b1.webm"
+             data-start="0.000" data-duration="3.033" data-media-start="0"
+             muted playsinline></video>
+      <div id="front" class="L">
+        <div id="mm1" class="meme c hid"><img src="assets/memes/49-spravka-vavka.jpg"></div>
+        <div id="ph" class="card hid" style="left:0; right:0; margin:auto; width:604px; top:280px; padding:12px; border-radius:34px">
+          <div id="phw"><img id="phi" src="assets/phone-933.jpg"></div>
+        </div>
+      </div>
+      <div id="cover">
+
+      </div>
+      <div id="scrim"></div>
+      <div id="caps">
+      <div class="wc" id="w0">Я</div>
+      <div class="wc" id="w1">ВЖЕ</div>
+      <div class="wc" id="w2">ДВА</div>
+      <div class="wc" id="w3">ТИЖНІ</div>
+      <div class="wc" id="w4">ЛІКУЮСЬ</div>
+      <div class="wc" id="w5">ВІД</div>
+      <div class="wc" id="w6">ЗАЛЕЖНОСТІ</div>
+      <div class="wc" id="w7">ВІД</div>
+      <div class="wc" id="w8">ТЕЛЕФОНУ</div>
+      <div class="wc" id="w9">І</div>
+      <div class="wc" id="w10">ОСЬ</div>
+      <div class="wc" id="w11">ЩО СТАЛОСЬ.</div>
+      <div class="wc" id="w12">Я</div>
+      <div class="wc" id="w13">ДУМАЛА,</div>
+      <div class="wc" id="w14">ЩО</div>
+      <div class="wc" id="w15">В МЕНЕ</div>
+      <div class="wc" id="w16">РДУГ,</div>
+      <div class="wc" id="w17">ТОМУ</div>
+      <div class="wc" id="w18">ЩО</div>
+      <div class="wc" id="w19">Я</div>
+      <div class="wc" id="w20">НЕ</div>
+      <div class="wc" id="w21">МОЖУ</div>
+      <div class="wc" id="w22">СКОНЦЕНТРУВАТИСЬ</div>
+      <div class="wc" id="w23">НА</div>
+      <div class="wc" id="w24">РОБОТІ.</div>
+      <div class="wc" id="w25">АЛЕ</div>
+      <div class="wc" id="w26">ДАВАЙТЕ</div>
+      <div class="wc" id="w27">ПОДИВИМОСЬ</div>
+      <div class="wc" id="w28">НА</div>
+      <div class="wc" id="w29">МОЮ РАНКОВУ</div>
+      <div class="wc" id="w30">РУТИНУ.</div>
+      <div class="wc" id="w31">Я</div>
+      <div class="wc" id="w32">ВСТАЮ</div>
+      <div class="wc" id="w33">І</div>
+      <div class="wc" id="w34">ОДРАЗУ</div>
+      <div class="wc" id="w35">БЕРУ</div>
+      <div class="wc" id="w36">ТЕЛЕФОН,</div>
+      <div class="wc" id="w37">ЩОБ ПРОКИНУТИСЬ.</div>
+      <div class="wc" id="w38">ДАЛІ</div>
+      <div class="wc" id="w39">З</div>
+      <div class="wc" id="w40">ТЕЛЕФОНОМ</div>
+      <div class="wc" id="w41">І</div>
+      <div class="wc" id="w42">ДА,</div>
+      <div class="wc" id="w43">Я ЙДУ</div>
+      <div class="wc" id="w44">В ДУШ,</div>
+      <div class="wc" id="w45">НАНОШУ</div>
+      <div class="wc" id="w46">КРЕМ,</div>
+      <div class="wc" id="w47">ЧИЩУ</div>
+      <div class="wc" id="w48">ЗУБИ,</div>
+      <div class="wc" id="w49">МИЮ</div>
+      <div class="wc" id="w50">ПОСУД,</div>
+      <div class="wc" id="w51">ГОТУЮ</div>
+      <div class="wc" id="w52">СНІДАНОК,</div>
+      <div class="wc" id="w53">ЇМ</div>
+      <div class="wc" id="w54">ЙОГО,</div>
+      <div class="wc" id="w55">СУШУ</div>
+      <div class="wc" id="w56">ВОЛОССЯ,</div>
+      <div class="wc" id="w57">МАЛЮЮСЬ,</div>
+      <div class="wc" id="w58">ОДЯГАЮСЬ</div>
+      <div class="wc" id="w59">І</div>
+      <div class="wc" id="w60">З</div>
+      <div class="wc" id="w61">НИМ</div>
+      <div class="wc" id="w62">ЖЕ</div>
+      <div class="wc" id="w63">СІДАЮ</div>
+      <div class="wc" id="w64">ЗА</div>
+      <div class="wc" id="w65">КОМП'ЮТЕР.</div>
+      <div class="wc" id="w66">ТОБТО</div>
+      <div class="wc" id="w67">ДО</div>
+      <div class="wc" id="w68">МОМЕНТУ,</div>
+      <div class="wc" id="w69">ПОКИ</div>
+      <div class="wc" id="w70">Я</div>
+      <div class="wc" id="w71">ПОЧИНАЮ</div>
+      <div class="wc" id="w72">ПРАЦЮВАТИ,</div>
+      <div class="wc" id="w73">ПО-ПЕРШЕ,</div>
+      <div class="wc" id="w74">ПРОЙШЛО</div>
+      <div class="wc" id="w75">ЧОТИРИ</div>
+      <div class="wc" id="w76">ГОДИНИ,</div>
+      <div class="wc" id="w77">І</div>
+      <div class="wc" id="w78">ПО-ДРУГЕ,</div>
+      <div class="wc" id="w79">Я ЦІЛИЙ</div>
+      <div class="wc" id="w80">РАНОК</div>
+      <div class="wc" id="w81">ВІДВОЛІКАЛАСЬ</div>
+      <div class="wc" id="w82">ПОСТІЙНО</div>
+      <div class="wc" id="w83">НА</div>
+      <div class="wc" id="w84">ТЕЛЕФОН</div>
+      <div class="wc" id="w85">І</div>
+      <div class="wc" id="w86">В МЕНЕ</div>
+      <div class="wc" id="w87">ГОЛОВА</div>
+      <div class="wc" id="w88">ВЖЕ</div>
+      <div class="wc" id="w89">ПРОСТО</div>
+      <div class="wc" id="w90">ЙДЕ</div>
+      <div class="wc" id="w91">ОБЕРТОМ.</div>
+      <div class="wc" id="w92">І,</div>
+      <div class="wc" id="w93">ДАЛІ,</div>
+      <div class="wc" id="w94">ЗВИЧАЙНО,</div>
+      <div class="wc" id="w95">ЩО</div>
+      <div class="wc" id="w96">ЦІЛИЙ</div>
+      <div class="wc" id="w97">РОБОЧИЙ</div>
+      <div class="wc" id="w98">ДЕНЬ</div>
+      <div class="wc" id="w99">Я</div>
+      <div class="wc" id="w100">ТЕЖ</div>
+      <div class="wc" id="w101">ПОСТІЙНО</div>
+      <div class="wc" id="w102">ВІДВОЛІКАЮСЬ</div>
+      <div class="wc" id="w103">НА</div>
+      <div class="wc" id="w104">ТЕЛЕФОН.</div>
+      <div class="wc" id="w105">ТОБТО</div>
+      <div class="wc" id="w106">ЯК</div>
+      <div class="wc" id="w107">ТІЛЬКИ</div>
+      <div class="wc" id="w108">НА</div>
+      <div class="wc" id="w109">РОБОТІ</div>
+      <div class="wc" id="w110">СТАЄТЬСЯ</div>
+      <div class="wc" id="w111">ЩОСЬ</div>
+      <div class="wc" id="w112">НЕПРИЄМНЕ</div>
+      <div class="wc" id="w113">АБО</div>
+      <div class="wc" id="w114">СКЛАДНЕ</div>
+      <div class="wc" id="w115">АБО</div>
+      <div class="wc" id="w116">НАВІТЬ</div>
+      <div class="wc" id="w117">ПРОСТО</div>
+      <div class="wc" id="w118">НУДНА</div>
+      <div class="wc" id="w119">ЗАДАЧА,</div>
+      <div class="wc" id="w120">Я</div>
+      <div class="wc" id="w121">НАВІТЬ</div>
+      <div class="wc" id="w122">НЕ</div>
+      <div class="wc" id="w123">РОЗУМІЮ,</div>
+      <div class="wc" id="w124">ЯК</div>
+      <div class="wc" id="w125">Я</div>
+      <div class="wc" id="w126">БЕРУ</div>
+      <div class="wc" id="w127">ТЕЛЕФОН</div>
+      <div class="wc" id="w128">В</div>
+      <div class="wc" id="w129">РУКИ.</div>
+      <div class="wc" id="w130">І</div>
+      <div class="wc" id="w131">ТАКИМ</div>
+      <div class="wc" id="w132">ЧИНОМ</div>
+      <div class="wc" id="w133">Я</div>
+      <div class="wc" id="w134">ДОЖИЛАСЬ</div>
+      <div class="wc" id="w135">АЖ</div>
+      <div class="wc" id="w136">ДО</div>
+      <div class="wc" id="w137">9</div>
+      <div class="wc" id="w138">ГОДИН</div>
+      <div class="wc" id="w139">ТЕЛЕФОНУ</div>
+      <div class="wc" id="w140">НА</div>
+      <div class="wc" id="w141">ДЕНЬ.</div>
+      <div class="wc" id="w142">І,</div>
+      <div class="wc" id="w143">ЗВИЧАЙНО,</div>
+      <div class="wc" id="w144">ЩО</div>
+      <div class="wc" id="w145">ПЕРША</div>
+      <div class="wc" id="w146">МОЯ</div>
+      <div class="wc" id="w147">РЕАКЦІЯ</div>
+      <div class="wc" id="w148">ЦЕ</div>
+      <div class="wc" id="w149">СКАЗАТИ,</div>
+      <div class="wc" id="w150">ЩО</div>
+      <div class="wc" id="w151">В МЕНЕ,</div>
+      <div class="wc" id="w152">МАБУТЬ,</div>
+      <div class="wc" id="w153">ДУЖЕ СКЛАДНИЙ</div>
+      <div class="wc" id="w154">РДУГ.</div>
+      <div class="wc" id="w155">АЛЕ</div>
+      <div class="wc" id="w156">ЯК</div>
+      <div class="wc" id="w157">Я</div>
+      <div class="wc" id="w158">МОЖУ</div>
+      <div class="wc" id="w159">ОЧІКУВАТИ</div>
+      <div class="wc" id="w160">ВІД</div>
+      <div class="wc" id="w161">СЕБЕ</div>
+      <div class="wc" id="w162">БУДЬ-ЯКОЇ</div>
+      <div class="wc" id="w163">ТОЛЕРАНТНОСТІ</div>
+      <div class="wc" id="w164">ДО СКЛАДНИХ</div>
+      <div class="wc" id="w165">ЗАДАЧ,</div>
+      <div class="wc" id="w166">ЯКЩО</div>
+      <div class="wc" id="w167">Я</div>
+      <div class="wc" id="w168">НАВІТЬ</div>
+      <div class="wc" id="w169">НЕ</div>
+      <div class="wc" id="w170">МОЖУ</div>
+      <div class="wc" id="w171">ПРИГОТУВАТИ</div>
+      <div class="wc" id="w172">СОБІ</div>
+      <div class="wc" id="w173">СНІДАНОК</div>
+      <div class="wc" id="w174">БЕЗ</div>
+      <div class="wc" id="w175">ТЕЛЕФОНУ?</div>
+      <div class="wc" id="w176">ЦЕ</div>
+      <div class="wc" id="w177">ЯК</div>
+      <div class="wc" id="w178">НІКОЛИ</div>
+      <div class="wc" id="w179">НЕ</div>
+      <div class="wc" id="w180">ХОДИТИ</div>
+      <div class="wc" id="w181">В</div>
+      <div class="wc" id="w182">ЗАЛ,</div>
+      <div class="wc" id="w183">А ПОТІМ</div>
+      <div class="wc" id="w184">СКАЗАТИ,</div>
+      <div class="wc" id="w185">ЩО,</div>
+      <div class="wc" id="w186">ЯКЩО</div>
+      <div class="wc" id="w187">Я</div>
+      <div class="wc" id="w188">ЗАРАЗ</div>
+      <div class="wc" id="w189">НЕ ПІДНІМУ</div>
+      <div class="wc" id="w190">100-КІЛОГРАМОВУ</div>
+      <div class="wc" id="w191">ГАНТЕЛЮ,</div>
+      <div class="wc" id="w192">ТО</div>
+      <div class="wc" id="w193">В МЕНЕ</div>
+      <div class="wc" id="w194">М'ЯЗОВА</div>
+      <div class="wc" id="w195">ДИСТРОФІЯ</div>
+      <div class="wc" id="w196">ДЮШЕНА.</div>
+      <div class="wc" id="w197">І</div>
+      <div class="wc" id="w198">Я НЕ</div>
+      <div class="wc" id="w199">КАЖУ,</div>
+      <div class="wc" id="w200">ЩО</div>
+      <div class="wc" id="w201">РДУГ</div>
+      <div class="wc" id="w202">НЕ</div>
+      <div class="wc" id="w203">ІСНУЄ,</div>
+      <div class="wc" id="w204">АЛЕ</div>
+      <div class="wc" id="w205">ПОКИ</div>
+      <div class="wc" id="w206">ТЕЛЕФОН</div>
+      <div class="wc" id="w207">МЕНЕ</div>
+      <div class="wc" id="w208">ЗАБИРАЄ</div>
+      <div class="wc" id="w209">ПО</div>
+      <div class="wc" id="w210">9</div>
+      <div class="wc" id="w211">ГОДИН</div>
+      <div class="wc" id="w212">НА</div>
+      <div class="wc" id="w213">ДЕНЬ,</div>
+      <div class="wc" id="w214">Я</div>
+      <div class="wc" id="w215">НЕ</div>
+      <div class="wc" id="w216">МОЖУ</div>
+      <div class="wc" id="w217">СКАЗАТИ,</div>
+      <div class="wc" id="w218">ДЕ</div>
+      <div class="wc" id="w219">ЗАКІНЧУЄТЬСЯ</div>
+      <div class="wc" id="w220">МОЯ</div>
+      <div class="wc" id="w221">ЗАЛЕЖНІСТЬ</div>
+      <div class="wc" id="w222">І</div>
+      <div class="wc" id="w223">ПОЧИНАЄТЬСЯ</div>
+      <div class="wc" id="w224">СПРАВЖНЯ</div>
+      <div class="wc" id="w225">ХВОРОБА.</div>
+      <div class="wc" id="w226">ТОМУ</div>
+      <div class="wc" id="w227">Я</div>
+      <div class="wc" id="w228">ПОЧАЛА</div>
+      <div class="wc" id="w229">СЕБЕ</div>
+      <div class="wc" id="w230">ТРЕНУВАТИ</div>
+      <div class="wc" id="w231">НАЗАД</div>
+      <div class="wc" id="w232">МАТИ</div>
+      <div class="wc" id="w233">УВАГУ.</div>
+      <div class="wc" id="w234">Я</div>
+      <div class="wc" id="w235">ВСЕ</div>
+      <div class="wc" id="w236">ЩЕ</div>
+      <div class="wc" id="w237">ПРОКИДАЮСЬ</div>
+      <div class="wc" id="w238">ЗРАНКУ</div>
+      <div class="wc" id="w239">З</div>
+      <div class="wc" id="w240">ТЕЛЕФОНА,</div>
+      <div class="wc" id="w241">ВІН ДОПОМАГАЄ</div>
+      <div class="wc" id="w242">МЕНІ</div>
+      <div class="wc" id="w243">ПРОКИНУТИСЬ.</div>
+      <div class="wc" id="w244">АЛЕ</div>
+      <div class="wc" id="w245">ПОТІМ,</div>
+      <div class="wc" id="w246">ВІД</div>
+      <div class="wc" id="w247">МОМЕНТУ,</div>
+      <div class="wc" id="w248">ЯК Я</div>
+      <div class="wc" id="w249">ПРОКИНУЛАСЬ,</div>
+      <div class="wc" id="w250">ДО МОМЕНТУ,</div>
+      <div class="wc" id="w251">ПОКИ</div>
+      <div class="wc" id="w252">Я</div>
+      <div class="wc" id="w253">ЇМ</div>
+      <div class="wc" id="w254">СНІДАНОК,</div>
+      <div class="wc" id="w255">Я</div>
+      <div class="wc" id="w256">НЕ</div>
+      <div class="wc" id="w257">БЕРУ</div>
+      <div class="wc" id="w258">ТЕЛЕФОН</div>
+      <div class="wc" id="w259">В</div>
+      <div class="wc" id="w260">РУКИ.</div>
+      <div class="wc" id="w261">І</div>
+      <div class="wc" id="w262">В</div>
+      <div class="wc" id="w263">ПЕРШІ</div>
+      <div class="wc" id="w264">ДНІ</div>
+      <div class="wc" id="w265">МЕНІ</div>
+      <div class="wc" id="w266">БУЛО</div>
+      <div class="wc" id="w267">НЕРЕАЛЬНО</div>
+      <div class="wc" id="w268">НУДНО.</div>
+      <div class="wc" id="w269">Я</div>
+      <div class="wc" id="w270">ПОСТІЙНО</div>
+      <div class="wc" id="w271">ХОТІЛА</div>
+      <div class="wc" id="w272">ВЗЯТИ</div>
+      <div class="wc" id="w273">ТЕЛЕФОН</div>
+      <div class="wc" id="w274">В</div>
+      <div class="wc" id="w275">РУКИ.</div>
+      <div class="wc" id="w276">І</div>
+      <div class="wc" id="w277">В МЕНЕ</div>
+      <div class="wc" id="w278">ПРЯМО</div>
+      <div class="wc" id="w279">АЖ</div>
+      <div class="wc" id="w280">СВЕРБІЛО.</div>
+      <div class="wc" id="w281">А</div>
+      <div class="wc" id="w282">ПОТІМ</div>
+      <div class="wc" id="w283">ПОТИХЕНЬКУ</div>
+      <div class="wc" id="w284">СТАЛО</div>
+      <div class="wc" id="w285">ПРОСТІШЕ</div>
+      <div class="wc" id="w286">І</div>
+      <div class="wc" id="w287">ПРОСТІШЕ.</div>
+      <div class="wc" id="w288">ІНОДІ</div>
+      <div class="wc" id="w289">Я</div>
+      <div class="wc" id="w290">ДУМАЮ</div>
+      <div class="wc" id="w291">ПРО</div>
+      <div class="wc" id="w292">РОБОТУ,</div>
+      <div class="wc" id="w293">ІНОДІ</div>
+      <div class="wc" id="w294">Я ДУМАЮ</div>
+      <div class="wc" id="w295">ПРО</div>
+      <div class="wc" id="w296">ЯКІСЬ</div>
+      <div class="wc" id="w297">ІНШІ</div>
+      <div class="wc" id="w298">РЕЧІ.</div>
+      <div class="wc" id="w299">ІНОДІ</div>
+      <div class="wc" id="w300">В МЕНЕ</div>
+      <div class="wc" id="w301">ПРОСТО</div>
+      <div class="wc" id="w302">МУЗИКА</div>
+      <div class="wc" id="w303">ГРАЄ</div>
+      <div class="wc" id="w304">В ГОЛОВІ.</div>
+      <div class="wc" id="w305">І</div>
+      <div class="wc" id="w306">Я</div>
+      <div class="wc" id="w307">ВАМ</div>
+      <div class="wc" id="w308">ЧЕСНО</div>
+      <div class="wc" id="w309">СКАЖУ,</div>
+      <div class="wc" id="w310">ЩО Я</div>
+      <div class="wc" id="w311">ПОБАЧИЛА</div>
+      <div class="wc" id="w312">РАЗЮЧУ</div>
+      <div class="wc" id="w313">РІЗНИЦЮ</div>
+      <div class="wc" id="w314">«ДО»</div>
+      <div class="wc" id="w315">І</div>
+      <div class="wc" id="w316">«ПІСЛЯ».</div>
+      <div class="wc" id="w317">Я</div>
+      <div class="wc" id="w318">МОЖУ</div>
+      <div class="wc" id="w319">СКОНЦЕНТРУВАТИСЬ,</div>
+      <div class="wc" id="w320">Я</div>
+      <div class="wc" id="w321">МОЖУ</div>
+      <div class="wc" id="w322">СІСТИ</div>
+      <div class="wc" id="w323">І</div>
+      <div class="wc" id="w324">ПОЧАТИ</div>
+      <div class="wc" id="w325">ПРАЦЮВАТИ.</div>
+      <div class="wc" id="w326">Я</div>
+      <div class="wc" id="w327">НЕ</div>
+      <div class="wc" id="w328">ПЕРЕМИКАЮСЬ</div>
+      <div class="wc" id="w329">ОДРАЗУ</div>
+      <div class="wc" id="w330">НА</div>
+      <div class="wc" id="w331">ТЕЛЕФОН,</div>
+      <div class="wc" id="w332">ЯКЩО</div>
+      <div class="wc" id="w333">МЕНІ</div>
+      <div class="wc" id="w334">ПОТРІБНО</div>
+      <div class="wc" id="w335">ЗРОБИТИ</div>
+      <div class="wc" id="w336">ЩОСЬ</div>
+      <div class="wc" id="w337">СКЛАДНЕ</div>
+      <div class="wc" id="w338">АБО</div>
+      <div class="wc" id="w339">НЕЗРОЗУМІЛЕ.</div>
+      <div class="wc" id="w340">І</div>
+      <div class="wc" id="w341">В МЕНЕ</div>
+      <div class="wc" id="w342">НЕМАЄ</div>
+      <div class="wc" id="w343">ЦІЛІ</div>
+      <div class="wc" id="w344">ПОВНІСТЮ</div>
+      <div class="wc" id="w345">ПРИБРАТИ</div>
+      <div class="wc" id="w346">ТЕЛЕФОН.</div>
+      <div class="wc" id="w347">МИЮ</div>
+      <div class="wc" id="w348">НЕ</div>
+      <div class="wc" id="w349">НЕАНДЕРТАЛЬЦІ</div>
+      <div class="wc" id="w350">І</div>
+      <div class="wc" id="w351">МЕНІ</div>
+      <div class="wc" id="w352">ПОТРІБЕН</div>
+      <div class="wc" id="w353">ТЕЛЕФОН</div>
+      <div class="wc" id="w354">ДЛЯ</div>
+      <div class="wc" id="w355">РОБОТИ.</div>
+      <div class="wc" id="w356">Я</div>
+      <div class="wc" id="w357">ПРАЦЮЮ</div>
+      <div class="wc" id="w358">З</div>
+      <div class="wc" id="w359">INSTAGRAM,</div>
+      <div class="wc" id="w360">Я</div>
+      <div class="wc" id="w361">ВЕДУ</div>
+      <div class="wc" id="w362">ПОСТІЙНО</div>
+      <div class="wc" id="w363">БЛОГ.</div>
+      <div class="wc" id="w364">НУ, COME</div>
+      <div class="wc" id="w365">ON!</div>
+      <div class="wc" id="w366">АЛЕ</div>
+      <div class="wc" id="w367">МЕНІ</div>
+      <div class="wc" id="w368">ДОСТАТНЬО</div>
+      <div class="wc" id="w369">ДЕКІЛЬКОХ</div>
+      <div class="wc" id="w370">ГОДИН</div>
+      <div class="wc" id="w371">НА</div>
+      <div class="wc" id="w372">ДЕНЬ,</div>
+      <div class="wc" id="w373">ЩОБ</div>
+      <div class="wc" id="w374">НАСКРОЛИТИ,</div>
+      <div class="wc" id="w375">НАДИВИТИСЬ,</div>
+      <div class="wc" id="w376">НАПОСТИТИСЬ</div>
+      <div class="wc" id="w377">І</div>
+      <div class="wc" id="w378">ПРИ</div>
+      <div class="wc" id="w379">ЦЬОМУ</div>
+      <div class="wc" id="w380">ЩЕ</div>
+      <div class="wc" id="w381">Й</div>
+      <div class="wc" id="w382">ПРАЦЮВАТИ.</div>
+      <div class="wc" id="w383">ТОМУ</div>
+      <div class="wc" id="w384">СЛІДКУЙ</div>
+      <div class="wc" id="w385">ДАЛІ</div>
+      <div class="wc" id="w386">ЗА</div>
+      <div class="wc" id="w387">МОЇМИ…</div>
+      <div class="wc" id="w388">ОСЬ</div>
+      <div class="wc" id="w389">ТАКА</div>
+      <div class="wc" id="w390">ІСТОРІЯ.</div>
+      </div>
+
+      <audio id="vo" src="assets/base.mp4"
+             data-start="0" data-duration="156.416" data-media-start="0"></audio>
+    </div>
+
+    <script>
+      function build() {
+        var tl = gsap.timeline({paused: true});
+
+  function bez(x1, y1, x2, y2) {
+    function a(p1, p2) { return 1 - 3 * p2 + 3 * p1; }
+    function b(p1, p2) { return 3 * p2 - 6 * p1; }
+    function c(p1) { return 3 * p1; }
+    function at(t, p1, p2) { return ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t; }
+    function slope(t, p1, p2) { return 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1); }
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var t = x;
+      for (var i = 0; i < 8; i++) {
+        var s = slope(t, x1, x2); if (Math.abs(s) < 1e-6) break;
+        t -= (at(t, x1, x2) - x) / s;
+      }
+      t = Math.min(1, Math.max(0, t));
+      return at(t, y1, y2);
+    };
+  }
+  var POP = bez(.34, 1.56, .64, 1), RISE = bez(.2, .9, .25, 1), SLIDE = bez(.65, 0, .25, 1);
+  var PUSH = "#vid, .matte";
+  gsap.set("#panel", {yPercent: -101}); gsap.set("#cover", {yPercent: 101});
+  var NO = {immediateRender: false};
+  function X(o) { for (var k in NO) o[k] = NO[k]; return o; }
+
+  // arrivals (§00.7): pops 0.5-0.6 s, rise-ins 0.7 s; exits quicker, easing in
+  function pop(sel, t, d) {
+    tl.fromTo(sel, {autoAlpha: 0, scale: .6}, X({autoAlpha: 1, scale: 1, duration: d || .55, ease: POP}), t);
+  }
+  function rise(sel, t, dy) {
+    tl.fromTo(sel, {autoAlpha: 0, y: dy || 60}, X({autoAlpha: 1, y: 0, duration: .7, ease: RISE}), t);
+  }
+  function fadein(sel, t, d) { tl.fromTo(sel, {autoAlpha: 0}, X({autoAlpha: 1, duration: d || .4}), t); }
+  function out(sel, t) { tl.to(sel, {autoAlpha: 0, scale: .9, duration: .3, ease: "power2.in"}, t); }
+  function sink(sel, t) { tl.to(sel, {autoAlpha: 0, y: 40, duration: .35, ease: "power2.in"}, t); }
+
+  // shuffle (her idea on reel 61, 2026-11-23): a list through ONE slot, like
+  // cards — each item rises in from below on its word, the last one leaves
+  // upward as the next arrives. sels: ["#a", "#b", ...], times: their words,
+  // end: when the last one goes. Markup: '<div id="a" class="shuf hid">
+  // <span class="chip"><i></i>…</span></div>' (any element works).
+  function shuffle(sels, times, end) {
+    sels.forEach(function (sel, i) {
+      tl.fromTo(sel, {autoAlpha: 0, y: 90, scale: .92, rotationX: -35},
+                X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .55, ease: "back.out(1.4)"}), times[i]);
+      var out = i + 1 < sels.length ? times[i + 1] : end;
+      tl.to(sel, {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .4, ease: "power2.in"}, out - .05);
+    });
+  }
+
+  // §00.3.3 half screen: the panel comes down as the video goes down
+  function half(t0, t1) {
+    tl.fromTo("#panel", {yPercent: -101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.fromTo(PUSH, {y: 0}, X({y: 330, duration: .85, ease: SLIDE}), t0);
+    tl.to("#panel", {yPercent: -101, duration: .85, ease: SLIDE}, t1);
+    tl.to(PUSH, {y: 0, duration: .85, ease: SLIDE}, t1);
+  }
+  // §00.3.4 full screen: white up from the bottom over everything
+  function full(t0, t1) {
+    tl.fromTo("#cover", {yPercent: 101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.to("#cover", {yPercent: 101, duration: .85, ease: SLIDE}, t1);
+  }
+
+  // ---- §00.5 Excalidraw sketches (rough.js), drawn on stroke by stroke ----
+  // roughness 1 ≈ Excalidraw's own default — 2.4 was "too sloppy" (her review of 41)
+  var SKO = {roughness: 1.0, bowing: 1.0, strokeWidth: 4.5, stroke: "#1E1E1E",
+             disableMultiStroke: false, preserveVertices: false};
+  var HACH = {fill: "#F2C7CA", fillStyle: "hachure", hachureGap: 16, hachureAngle: -41,
+              fillWeight: 2.5};
+  var _ink = "#1E1E1E";
+  function opt(o, seed) { var r = {}; for (var k in SKO) r[k] = SKO[k]; r.stroke = _ink;
+    for (var k2 in (o || {})) r[k2] = o[k2]; r.seed = seed; return r; }
+  function hatch(o) { var r = {}; for (var k in HACH) r[k] = HACH[k];
+    for (var k2 in (o || {})) r[k2] = o[k2]; return r; }
+  function rrectD(x, y, w, h, r) {
+    return "M" + (x + r) + " " + y + " H" + (x + w - r) + " A" + r + " " + r + " 0 0 1 " + (x + w) + " " + (y + r) +
+           " V" + (y + h - r) + " A" + r + " " + r + " 0 0 1 " + (x + w - r) + " " + (y + h) +
+           " H" + (x + r) + " A" + r + " " + r + " 0 0 1 " + x + " " + (y + h - r) +
+           " V" + (y + r) + " A" + r + " " + r + " 0 0 1 " + (x + r) + " " + y + " Z";
+  }
+  var SK = {};
+  // a sketch is a named group of rough shapes inside one <svg class="sk">
+  function sketch(name, svgId) {
+    var svg = document.getElementById(svgId);
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("id", "sk-" + name); svg.appendChild(g);
+    // Over her footage (her review of 41, "not passing even AA"): a thin line
+    // of any one colour fails against her light room — white included. So
+    // over the footage closed shapes are solid white stickers with the dark
+    // Excalidraw outline, and open strokes and free labels are dark ink with a
+    // thick white halo, which reads on light and dark ground alike. On the
+    // white panel and cover nothing changes. Explicit colours win.
+    var foot = !!(svg.closest && svg.closest("#front"));
+    SK[name] = {g: g, rc: rough.svg(svg), shapes: [], foot: foot, boxes: [], ink: "#1E1E1E"};
+    return SK[name];
+  }
+  function _add(s, node, kind, o) {   // o.halo === false: a stroke over a white card / pill (a strike-through) needs none
+    s.g.appendChild(node);
+    var paths = [].slice.call(node.querySelectorAll ? node.querySelectorAll("path") : []);
+    if (node.tagName === "path") paths = [node];
+    paths.forEach(function (p) {
+      var f = p.getAttribute("fill");
+      if (f && f !== "none") { p.style.opacity = 0; p.dataset.fill = "1"; return; }  // a solid fill fades in
+      var L = 0; try { L = p.getTotalLength(); } catch (e) {}
+      if (s.foot && !(o && o.halo === false)) {   // the white halo under a stroke over the footage
+        var h = p.cloneNode(false);
+        h.setAttribute("stroke", "#FFFFFF");
+        h.setAttribute("stroke-width", (parseFloat(p.getAttribute("stroke-width")) || 4.5) + 8);
+        p.parentNode.insertBefore(h, p);
+        p._halo = h;
+      }
+      [p, p._halo].forEach(function (q) { if (!q) return;
+        q.style.strokeDasharray = L + " " + (L + 2); q.style.strokeDashoffset = L + 1;
+        q.style.strokeLinecap = "round"; q.style.strokeLinejoin = "round"; });
+    });
+    s.shapes.push({paths: paths, kind: kind || "stroke"});
+  }
+  // a closed shape over the footage: solid white with a dark outline (see sketch())
+  function _closed(s, oo, o, x, y, w, h) {
+    if (s.foot && !(o && o.fill === false)) {
+      oo.fill = "#FFFFFF"; oo.fillStyle = "solid";
+      if (!(o && o.stroke)) oo.stroke = "#1E1E1E";
+      s.boxes.push([x, y, x + w, y + h]);
+    }
+    return oo;
+  }
+  function box(name, x, y, w, h, o) { _ink = SK[name].ink;      // rounded rough box, radius 28 (§00.5.2)
+    var s = SK[name], r = (o && o.r) || 28;
+    var oo = opt(o, (o && o.seed) || 7);
+    if (o && o.fill) { var f = hatch(o.fill === true ? {} : {fill: o.fill}); for (var k in f) oo[k] = f[k]; }
+    else _closed(s, oo, o, x, y, w, h);
+    _add(s, s.rc.path(rrectD(x, y, w, h, r), oo));
+  }
+  function ell(name, cx, cy, w, h, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.ellipse(cx, cy, w, h, _closed(s, opt(o, (o && o.seed) || 11), o, cx - w / 2, cy - h / 2, w, h))); }
+  // any closed hand-drawn outline (a cloud…): d is an SVG path, bbox its bounds
+  function blob(name, d, bbox, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.path(d, _closed(s, opt(o, (o && o.seed) || 23), o, bbox[0], bbox[1], bbox[2], bbox[3]))); }
+  function ln(name, x1, y1, x2, y2, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.line(x1, y1, x2, y2, opt(o, (o && o.seed) || 13)), null, o); }
+  function under(name, x1, y, x2, o) { _ink = SK[name].ink; var s = SK[name];      // a hand underline
+    _add(s, s.rc.curve([[x1, y + 4], [(x1 + x2) / 2, y - 6], [x2, y + 2]], opt(o, (o && o.seed) || 17)), null, o); }
+  function arrow(name, x1, y1, x2, y2, o) { _ink = SK[name].ink;
+    var s = SK[name], oo = opt(o, (o && o.seed) || 19), bend = (o && o.bend != null) ? o.bend : .12;
+    var mx = (x1 + x2) / 2 + (y2 - y1) * bend, my = (y1 + y2) / 2 - (x2 - x1) * bend;
+    _add(s, s.rc.curve([[x1, y1], [mx, my], [x2, y2]], oo), null, o);
+    var ang = Math.atan2(y2 - my, x2 - mx), L = 38, sp = .5;
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang - sp), y2 - L * Math.sin(ang - sp), oo), "head", o);
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang + sp), y2 - L * Math.sin(ang + sp), oo), "head", o);
+  }
+  function label(name, x, y, txt, o) {   // Pangolin, fades in after its shapes
+    var s = SK[name], t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", (o && o.anchor) || "middle");
+    t.setAttribute("font-size", (o && o.size) || 50);
+    var inside = s.boxes.some(function (b) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] + 20; });
+    t.style.fill = (o && o.color) || "#1E1E1E";
+    if (s.foot && !inside) {         // a free label over the footage gets the white halo too
+      t.style.stroke = "#FFFFFF"; t.style.strokeWidth = "12px"; t.style.paintOrder = "stroke";
+      t.style.strokeLinejoin = "round";
+    }
+    t.textContent = txt; t.style.opacity = 0; s.g.appendChild(t);
+    s.shapes.push({text: t});
+  }
+  // draw a sketch on from time t: each stroke 0.7 s, in sequence (the next one
+  // starts as the last is two-thirds done); a label fades in after its box.
+  function draw(name, t, per) {
+    var s = SK[name], at = t; per = per || .7;
+    s.shapes.forEach(function (sh) {
+      if (sh.text) { tl.to(sh.text, {opacity: 1, duration: .35}, at + .05); return; }
+      // an arrowhead is a flick, not a stroke: the arrow reads as one gesture
+      if (sh.kind === "head") {
+        sh.paths.forEach(function (p) { tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: .18, ease: "power1.out"}, at); });
+        at += .12; return;
+      }
+      sh.paths.forEach(function (p, i) {
+        if (p.dataset.fill) { tl.to(p, {opacity: 1, duration: .3}, at); return; }
+        tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: per, ease: "power1.inOut"}, at + i * .12);
+      });
+      at += per * .66 + (sh.paths.length - 1) * .12;
+    });
+    return at;
+  }
+  function erase(name, t) { tl.to("#sk-" + name, {autoAlpha: 0, duration: .3, ease: "power2.in"}, t); }
+
+  gsap.set(PUSH, {transformOrigin: "540px 900px"});
+  tl.fromTo(PUSH, {scale: 1}, {scale: 1.045, duration: 156.416, ease: "none"}, 0);
+
+  tl.set("#w0", {autoAlpha: 1}, 0.000); tl.set("#w0", {autoAlpha: 0}, 0.245);
+  tl.set("#w1", {autoAlpha: 1}, 0.330); tl.set("#w1", {autoAlpha: 0}, 0.445);
+  tl.set("#w2", {autoAlpha: 1}, 0.530); tl.set("#w2", {autoAlpha: 0}, 0.725);
+  tl.set("#w3", {autoAlpha: 1}, 0.810); tl.set("#w3", {autoAlpha: 0}, 1.045);
+  tl.set("#w4", {autoAlpha: 1}, 1.130); tl.set("#w4", {autoAlpha: 0}, 1.565);
+  tl.set("#w5", {autoAlpha: 1}, 1.650); tl.set("#w5", {autoAlpha: 0}, 1.750);
+  tl.set("#w6", {autoAlpha: 1}, 1.790); tl.set("#w6", {autoAlpha: 0}, 2.405);
+  tl.set("#w7", {autoAlpha: 1}, 2.490); tl.set("#w7", {autoAlpha: 0}, 2.590);
+  tl.set("#w8", {autoAlpha: 1}, 2.610); tl.set("#w8", {autoAlpha: 0}, 3.126);
+  tl.set("#w9", {autoAlpha: 1}, 3.211); tl.set("#w9", {autoAlpha: 0}, 3.426);
+  tl.set("#w10", {autoAlpha: 1}, 3.511); tl.set("#w10", {autoAlpha: 0}, 3.666);
+  tl.set("#w11", {autoAlpha: 1}, 3.751); tl.set("#w11", {autoAlpha: 0}, 4.348);
+  tl.set("#w12", {autoAlpha: 1}, 4.433); tl.set("#w12", {autoAlpha: 0}, 4.678);
+  tl.set("#w13", {autoAlpha: 1}, 4.763); tl.set("#w13", {autoAlpha: 0}, 5.518);
+  tl.set("#w14", {autoAlpha: 1}, 5.603); tl.set("#w14", {autoAlpha: 0}, 5.703);
+  tl.set("#w15", {autoAlpha: 1}, 5.763); tl.set("#w15", {autoAlpha: 0}, 5.958);
+  tl.set("#w16", {autoAlpha: 1}, 6.043); tl.set("#w16", {autoAlpha: 0}, 6.378);
+  tl.set("#w17", {autoAlpha: 1}, 6.463); tl.set("#w17", {autoAlpha: 0}, 6.563);
+  tl.set("#w18", {autoAlpha: 1}, 6.583); tl.set("#w18", {autoAlpha: 0}, 6.738);
+  tl.set("#w19", {autoAlpha: 1}, 6.823); tl.set("#w19", {autoAlpha: 0}, 6.938);
+  tl.set("#w20", {autoAlpha: 1}, 7.023); tl.set("#w20", {autoAlpha: 0}, 7.138);
+  tl.set("#w21", {autoAlpha: 1}, 7.223); tl.set("#w21", {autoAlpha: 0}, 7.538);
+  tl.set("#w22", {autoAlpha: 1}, 7.623); tl.set("#w22", {autoAlpha: 0}, 8.598);
+  tl.set("#w23", {autoAlpha: 1}, 8.683); tl.set("#w23", {autoAlpha: 0}, 8.783);
+  tl.set("#w24", {autoAlpha: 1}, 8.863); tl.set("#w24", {autoAlpha: 0}, 9.282);
+  tl.set("#w25", {autoAlpha: 1}, 9.367); tl.set("#w25", {autoAlpha: 0}, 9.552);
+  tl.set("#w26", {autoAlpha: 1}, 9.637); tl.set("#w26", {autoAlpha: 0}, 9.912);
+  tl.set("#w27", {autoAlpha: 1}, 9.997); tl.set("#w27", {autoAlpha: 0}, 10.392);
+  tl.set("#w28", {autoAlpha: 1}, 10.477); tl.set("#w28", {autoAlpha: 0}, 10.577);
+  tl.set("#w29", {autoAlpha: 1}, 10.637); tl.set("#w29", {autoAlpha: 0}, 11.112);
+  tl.set("#w30", {autoAlpha: 1}, 11.197); tl.set("#w30", {autoAlpha: 0}, 11.548);
+  tl.set("#w31", {autoAlpha: 1}, 11.633); tl.set("#w31", {autoAlpha: 0}, 11.858);
+  tl.set("#w32", {autoAlpha: 1}, 11.943); tl.set("#w32", {autoAlpha: 0}, 12.515);
+  tl.set("#w33", {autoAlpha: 1}, 12.600); tl.set("#w33", {autoAlpha: 0}, 12.863);
+  tl.set("#w34", {autoAlpha: 1}, 12.948); tl.set("#w34", {autoAlpha: 0}, 13.323);
+  tl.set("#w35", {autoAlpha: 1}, 13.408); tl.set("#w35", {autoAlpha: 0}, 13.643);
+  tl.set("#w36", {autoAlpha: 1}, 13.728); tl.set("#w36", {autoAlpha: 0}, 14.143);
+  tl.set("#w37", {autoAlpha: 1}, 14.228); tl.set("#w37", {autoAlpha: 0}, 14.782);
+  tl.set("#w38", {autoAlpha: 1}, 14.867); tl.set("#w38", {autoAlpha: 0}, 15.252);
+  tl.set("#w39", {autoAlpha: 1}, 15.337); tl.set("#w39", {autoAlpha: 0}, 15.437);
+  tl.set("#w40", {autoAlpha: 1}, 15.457); tl.set("#w40", {autoAlpha: 0}, 16.029);
+  tl.set("#w41", {autoAlpha: 1}, 16.114); tl.set("#w41", {autoAlpha: 0}, 16.369);
+  tl.set("#w42", {autoAlpha: 1}, 16.454); tl.set("#w42", {autoAlpha: 0}, 16.689);
+  tl.set("#w43", {autoAlpha: 1}, 16.774); tl.set("#w43", {autoAlpha: 0}, 17.046);
+  tl.set("#w44", {autoAlpha: 1}, 17.131); tl.set("#w44", {autoAlpha: 0}, 17.505);
+  tl.set("#w45", {autoAlpha: 1}, 17.590); tl.set("#w45", {autoAlpha: 0}, 18.245);
+  tl.set("#w46", {autoAlpha: 1}, 18.330); tl.set("#w46", {autoAlpha: 0}, 18.615);
+  tl.set("#w47", {autoAlpha: 1}, 18.700); tl.set("#w47", {autoAlpha: 0}, 19.254);
+  tl.set("#w48", {autoAlpha: 1}, 19.339); tl.set("#w48", {autoAlpha: 0}, 19.616);
+  tl.set("#w49", {autoAlpha: 1}, 19.701); tl.set("#w49", {autoAlpha: 0}, 20.256);
+  tl.set("#w50", {autoAlpha: 1}, 20.341); tl.set("#w50", {autoAlpha: 0}, 20.669);
+  tl.set("#w51", {autoAlpha: 1}, 20.754); tl.set("#w51", {autoAlpha: 0}, 21.329);
+  tl.set("#w52", {autoAlpha: 1}, 21.414); tl.set("#w52", {autoAlpha: 0}, 22.148);
+  tl.set("#w53", {autoAlpha: 1}, 22.233); tl.set("#w53", {autoAlpha: 0}, 22.541);
+  tl.set("#w54", {autoAlpha: 1}, 22.626); tl.set("#w54", {autoAlpha: 0}, 23.015);
+  tl.set("#w55", {autoAlpha: 1}, 23.100); tl.set("#w55", {autoAlpha: 0}, 23.555);
+  tl.set("#w56", {autoAlpha: 1}, 23.640); tl.set("#w56", {autoAlpha: 0}, 24.182);
+  tl.set("#w57", {autoAlpha: 1}, 24.267); tl.set("#w57", {autoAlpha: 0}, 25.076);
+  tl.set("#w58", {autoAlpha: 1}, 25.161); tl.set("#w58", {autoAlpha: 0}, 26.348);
+  tl.set("#w59", {autoAlpha: 1}, 26.433); tl.set("#w59", {autoAlpha: 0}, 26.638);
+  tl.set("#w60", {autoAlpha: 1}, 26.723); tl.set("#w60", {autoAlpha: 0}, 26.838);
+  tl.set("#w61", {autoAlpha: 1}, 26.923); tl.set("#w61", {autoAlpha: 0}, 27.038);
+  tl.set("#w62", {autoAlpha: 1}, 27.123); tl.set("#w62", {autoAlpha: 0}, 27.258);
+  tl.set("#w63", {autoAlpha: 1}, 27.343); tl.set("#w63", {autoAlpha: 0}, 27.638);
+  tl.set("#w64", {autoAlpha: 1}, 27.723); tl.set("#w64", {autoAlpha: 0}, 27.823);
+  tl.set("#w65", {autoAlpha: 1}, 27.883); tl.set("#w65", {autoAlpha: 0}, 28.415);
+  tl.set("#w66", {autoAlpha: 1}, 28.500); tl.set("#w66", {autoAlpha: 0}, 28.845);
+  tl.set("#w67", {autoAlpha: 1}, 28.930); tl.set("#w67", {autoAlpha: 0}, 29.030);
+  tl.set("#w68", {autoAlpha: 1}, 29.090); tl.set("#w68", {autoAlpha: 0}, 29.565);
+  tl.set("#w69", {autoAlpha: 1}, 29.650); tl.set("#w69", {autoAlpha: 0}, 29.750);
+  tl.set("#w70", {autoAlpha: 1}, 29.810); tl.set("#w70", {autoAlpha: 0}, 29.925);
+  tl.set("#w71", {autoAlpha: 1}, 30.010); tl.set("#w71", {autoAlpha: 0}, 30.345);
+  tl.set("#w72", {autoAlpha: 1}, 30.430); tl.set("#w72", {autoAlpha: 0}, 31.234);
+  tl.set("#w73", {autoAlpha: 1}, 31.319); tl.set("#w73", {autoAlpha: 0}, 31.854);
+  tl.set("#w74", {autoAlpha: 1}, 31.939); tl.set("#w74", {autoAlpha: 0}, 32.134);
+  tl.set("#w75", {autoAlpha: 1}, 32.219); tl.set("#w75", {autoAlpha: 0}, 32.594);
+  tl.set("#w76", {autoAlpha: 1}, 32.679); tl.set("#w76", {autoAlpha: 0}, 33.167);
+  tl.set("#w77", {autoAlpha: 1}, 33.252); tl.set("#w77", {autoAlpha: 0}, 33.527);
+  tl.set("#w78", {autoAlpha: 1}, 33.612); tl.set("#w78", {autoAlpha: 0}, 34.123);
+  tl.set("#w79", {autoAlpha: 1}, 34.208); tl.set("#w79", {autoAlpha: 0}, 34.943);
+  tl.set("#w80", {autoAlpha: 1}, 35.028); tl.set("#w80", {autoAlpha: 0}, 35.303);
+  tl.set("#w81", {autoAlpha: 1}, 35.388); tl.set("#w81", {autoAlpha: 0}, 36.083);
+  tl.set("#w82", {autoAlpha: 1}, 36.168); tl.set("#w82", {autoAlpha: 0}, 36.503);
+  tl.set("#w83", {autoAlpha: 1}, 36.588); tl.set("#w83", {autoAlpha: 0}, 36.688);
+  tl.set("#w84", {autoAlpha: 1}, 36.728); tl.set("#w84", {autoAlpha: 0}, 37.117);
+  tl.set("#w85", {autoAlpha: 1}, 37.202); tl.set("#w85", {autoAlpha: 0}, 37.302);
+  tl.set("#w86", {autoAlpha: 1}, 37.362); tl.set("#w86", {autoAlpha: 0}, 37.597);
+  tl.set("#w87", {autoAlpha: 1}, 37.682); tl.set("#w87", {autoAlpha: 0}, 37.977);
+  tl.set("#w88", {autoAlpha: 1}, 38.062); tl.set("#w88", {autoAlpha: 0}, 38.237);
+  tl.set("#w89", {autoAlpha: 1}, 38.322); tl.set("#w89", {autoAlpha: 0}, 38.557);
+  tl.set("#w90", {autoAlpha: 1}, 38.642); tl.set("#w90", {autoAlpha: 0}, 39.037);
+  tl.set("#w91", {autoAlpha: 1}, 39.122); tl.set("#w91", {autoAlpha: 0}, 39.648);
+  tl.set("#w92", {autoAlpha: 1}, 39.733); tl.set("#w92", {autoAlpha: 0}, 39.918);
+  tl.set("#w93", {autoAlpha: 1}, 40.003); tl.set("#w93", {autoAlpha: 0}, 40.138);
+  tl.set("#w94", {autoAlpha: 1}, 40.223); tl.set("#w94", {autoAlpha: 0}, 40.757);
+  tl.set("#w95", {autoAlpha: 1}, 40.842); tl.set("#w95", {autoAlpha: 0}, 40.942);
+  tl.set("#w96", {autoAlpha: 1}, 41.023); tl.set("#w96", {autoAlpha: 0}, 41.378);
+  tl.set("#w97", {autoAlpha: 1}, 41.463); tl.set("#w97", {autoAlpha: 0}, 41.658);
+  tl.set("#w98", {autoAlpha: 1}, 41.743); tl.set("#w98", {autoAlpha: 0}, 41.843);
+  tl.set("#w99", {autoAlpha: 1}, 41.863); tl.set("#w99", {autoAlpha: 0}, 41.997);
+  tl.set("#w100", {autoAlpha: 1}, 42.082); tl.set("#w100", {autoAlpha: 0}, 42.237);
+  tl.set("#w101", {autoAlpha: 1}, 42.322); tl.set("#w101", {autoAlpha: 0}, 42.618);
+  tl.set("#w102", {autoAlpha: 1}, 42.703); tl.set("#w102", {autoAlpha: 0}, 43.237);
+  tl.set("#w103", {autoAlpha: 1}, 43.322); tl.set("#w103", {autoAlpha: 0}, 43.422);
+  tl.set("#w104", {autoAlpha: 1}, 43.483); tl.set("#w104", {autoAlpha: 0}, 43.943);
+  tl.set("#w105", {autoAlpha: 1}, 44.028); tl.set("#w105", {autoAlpha: 0}, 44.283);
+  tl.set("#w106", {autoAlpha: 1}, 44.368); tl.set("#w106", {autoAlpha: 0}, 44.484);
+  tl.set("#w107", {autoAlpha: 1}, 44.569); tl.set("#w107", {autoAlpha: 0}, 44.743);
+  tl.set("#w108", {autoAlpha: 1}, 44.828); tl.set("#w108", {autoAlpha: 0}, 44.928);
+  tl.set("#w109", {autoAlpha: 1}, 44.968); tl.set("#w109", {autoAlpha: 0}, 45.283);
+  tl.set("#w110", {autoAlpha: 1}, 45.368); tl.set("#w110", {autoAlpha: 0}, 45.583);
+  tl.set("#w111", {autoAlpha: 1}, 45.668); tl.set("#w111", {autoAlpha: 0}, 45.823);
+  tl.set("#w112", {autoAlpha: 1}, 45.908); tl.set("#w112", {autoAlpha: 0}, 46.583);
+  tl.set("#w113", {autoAlpha: 1}, 46.668); tl.set("#w113", {autoAlpha: 0}, 46.768);
+  tl.set("#w114", {autoAlpha: 1}, 46.828); tl.set("#w114", {autoAlpha: 0}, 47.484);
+  tl.set("#w115", {autoAlpha: 1}, 47.569); tl.set("#w115", {autoAlpha: 0}, 47.669);
+  tl.set("#w116", {autoAlpha: 1}, 47.728); tl.set("#w116", {autoAlpha: 0}, 47.883);
+  tl.set("#w117", {autoAlpha: 1}, 47.968); tl.set("#w117", {autoAlpha: 0}, 48.103);
+  tl.set("#w118", {autoAlpha: 1}, 48.188); tl.set("#w118", {autoAlpha: 0}, 48.563);
+  tl.set("#w119", {autoAlpha: 1}, 48.648); tl.set("#w119", {autoAlpha: 0}, 49.148);
+  tl.set("#w120", {autoAlpha: 1}, 49.233); tl.set("#w120", {autoAlpha: 0}, 49.398);
+  tl.set("#w121", {autoAlpha: 1}, 49.483); tl.set("#w121", {autoAlpha: 0}, 49.718);
+  tl.set("#w122", {autoAlpha: 1}, 49.803); tl.set("#w122", {autoAlpha: 0}, 49.958);
+  tl.set("#w123", {autoAlpha: 1}, 50.043); tl.set("#w123", {autoAlpha: 0}, 50.518);
+  tl.set("#w124", {autoAlpha: 1}, 50.603); tl.set("#w124", {autoAlpha: 0}, 50.703);
+  tl.set("#w125", {autoAlpha: 1}, 50.703); tl.set("#w125", {autoAlpha: 0}, 50.803);
+  tl.set("#w126", {autoAlpha: 1}, 50.843); tl.set("#w126", {autoAlpha: 0}, 51.018);
+  tl.set("#w127", {autoAlpha: 1}, 51.103); tl.set("#w127", {autoAlpha: 0}, 51.298);
+  tl.set("#w128", {autoAlpha: 1}, 51.383); tl.set("#w128", {autoAlpha: 0}, 51.538);
+  tl.set("#w129", {autoAlpha: 1}, 51.623); tl.set("#w129", {autoAlpha: 0}, 51.882);
+  tl.set("#w130", {autoAlpha: 1}, 51.967); tl.set("#w130", {autoAlpha: 0}, 52.192);
+  tl.set("#w131", {autoAlpha: 1}, 52.277); tl.set("#w131", {autoAlpha: 0}, 52.412);
+  tl.set("#w132", {autoAlpha: 1}, 52.497); tl.set("#w132", {autoAlpha: 0}, 52.792);
+  tl.set("#w133", {autoAlpha: 1}, 52.877); tl.set("#w133", {autoAlpha: 0}, 53.072);
+  tl.set("#w134", {autoAlpha: 1}, 53.157); tl.set("#w134", {autoAlpha: 0}, 53.552);
+  tl.set("#w135", {autoAlpha: 1}, 53.637); tl.set("#w135", {autoAlpha: 0}, 53.912);
+  tl.set("#w136", {autoAlpha: 1}, 53.997); tl.set("#w136", {autoAlpha: 0}, 54.113);
+  tl.set("#w137", {autoAlpha: 1}, 54.198); tl.set("#w137", {autoAlpha: 0}, 54.692);
+  tl.set("#w138", {autoAlpha: 1}, 54.777); tl.set("#w138", {autoAlpha: 0}, 55.352);
+  tl.set("#w139", {autoAlpha: 1}, 55.437); tl.set("#w139", {autoAlpha: 0}, 56.192);
+  tl.set("#w140", {autoAlpha: 1}, 56.277); tl.set("#w140", {autoAlpha: 0}, 56.377);
+  tl.set("#w141", {autoAlpha: 1}, 56.418); tl.set("#w141", {autoAlpha: 0}, 56.615);
+  tl.set("#w142", {autoAlpha: 1}, 56.700); tl.set("#w142", {autoAlpha: 0}, 56.805);
+  tl.set("#w143", {autoAlpha: 1}, 56.890); tl.set("#w143", {autoAlpha: 0}, 57.365);
+  tl.set("#w144", {autoAlpha: 1}, 57.450); tl.set("#w144", {autoAlpha: 0}, 57.550);
+  tl.set("#w145", {autoAlpha: 1}, 57.590); tl.set("#w145", {autoAlpha: 0}, 57.845);
+  tl.set("#w146", {autoAlpha: 1}, 57.930); tl.set("#w146", {autoAlpha: 0}, 58.045);
+  tl.set("#w147", {autoAlpha: 1}, 58.130); tl.set("#w147", {autoAlpha: 0}, 58.605);
+  tl.set("#w148", {autoAlpha: 1}, 58.690); tl.set("#w148", {autoAlpha: 0}, 58.790);
+  tl.set("#w149", {autoAlpha: 1}, 58.790); tl.set("#w149", {autoAlpha: 0}, 59.165);
+  tl.set("#w150", {autoAlpha: 1}, 59.250); tl.set("#w150", {autoAlpha: 0}, 59.350);
+  tl.set("#w151", {autoAlpha: 1}, 59.350); tl.set("#w151", {autoAlpha: 0}, 59.565);
+  tl.set("#w152", {autoAlpha: 1}, 59.650); tl.set("#w152", {autoAlpha: 0}, 60.384);
+  tl.set("#w153", {autoAlpha: 1}, 60.469); tl.set("#w153", {autoAlpha: 0}, 60.925);
+  tl.set("#w154", {autoAlpha: 1}, 61.010); tl.set("#w154", {autoAlpha: 0}, 61.382);
+  tl.set("#w155", {autoAlpha: 1}, 61.467); tl.set("#w155", {autoAlpha: 0}, 61.792);
+  tl.set("#w156", {autoAlpha: 1}, 61.877); tl.set("#w156", {autoAlpha: 0}, 62.012);
+  tl.set("#w157", {autoAlpha: 1}, 62.097); tl.set("#w157", {autoAlpha: 0}, 62.252);
+  tl.set("#w158", {autoAlpha: 1}, 62.337); tl.set("#w158", {autoAlpha: 0}, 62.672);
+  tl.set("#w159", {autoAlpha: 1}, 62.757); tl.set("#w159", {autoAlpha: 0}, 63.412);
+  tl.set("#w160", {autoAlpha: 1}, 63.497); tl.set("#w160", {autoAlpha: 0}, 63.597);
+  tl.set("#w161", {autoAlpha: 1}, 63.657); tl.set("#w161", {autoAlpha: 0}, 64.052);
+  tl.set("#w162", {autoAlpha: 1}, 64.137); tl.set("#w162", {autoAlpha: 0}, 64.712);
+  tl.set("#w163", {autoAlpha: 1}, 64.797); tl.set("#w163", {autoAlpha: 0}, 65.805);
+  tl.set("#w164", {autoAlpha: 1}, 65.890); tl.set("#w164", {autoAlpha: 0}, 66.285);
+  tl.set("#w165", {autoAlpha: 1}, 66.370); tl.set("#w165", {autoAlpha: 0}, 66.833);
+  tl.set("#w166", {autoAlpha: 1}, 66.918); tl.set("#w166", {autoAlpha: 0}, 67.253);
+  tl.set("#w167", {autoAlpha: 1}, 67.338); tl.set("#w167", {autoAlpha: 0}, 67.438);
+  tl.set("#w168", {autoAlpha: 1}, 67.498); tl.set("#w168", {autoAlpha: 0}, 67.773);
+  tl.set("#w169", {autoAlpha: 1}, 67.858); tl.set("#w169", {autoAlpha: 0}, 67.958);
+  tl.set("#w170", {autoAlpha: 1}, 68.018); tl.set("#w170", {autoAlpha: 0}, 68.233);
+  tl.set("#w171", {autoAlpha: 1}, 68.318); tl.set("#w171", {autoAlpha: 0}, 69.033);
+  tl.set("#w172", {autoAlpha: 1}, 69.118); tl.set("#w172", {autoAlpha: 0}, 69.333);
+  tl.set("#w173", {autoAlpha: 1}, 69.418); tl.set("#w173", {autoAlpha: 0}, 69.853);
+  tl.set("#w174", {autoAlpha: 1}, 69.938); tl.set("#w174", {autoAlpha: 0}, 70.113);
+  tl.set("#w175", {autoAlpha: 1}, 70.198); tl.set("#w175", {autoAlpha: 0}, 70.882);
+  tl.set("#w176", {autoAlpha: 1}, 70.967); tl.set("#w176", {autoAlpha: 0}, 71.132);
+  tl.set("#w177", {autoAlpha: 1}, 71.217); tl.set("#w177", {autoAlpha: 0}, 71.317);
+  tl.set("#w178", {autoAlpha: 1}, 71.357); tl.set("#w178", {autoAlpha: 0}, 71.732);
+  tl.set("#w179", {autoAlpha: 1}, 71.817); tl.set("#w179", {autoAlpha: 0}, 71.917);
+  tl.set("#w180", {autoAlpha: 1}, 71.917); tl.set("#w180", {autoAlpha: 0}, 72.112);
+  tl.set("#w181", {autoAlpha: 1}, 72.197); tl.set("#w181", {autoAlpha: 0}, 72.297);
+  tl.set("#w182", {autoAlpha: 1}, 72.377); tl.set("#w182", {autoAlpha: 0}, 72.532);
+  tl.set("#w183", {autoAlpha: 1}, 72.617); tl.set("#w183", {autoAlpha: 0}, 72.832);
+  tl.set("#w184", {autoAlpha: 1}, 72.917); tl.set("#w184", {autoAlpha: 0}, 73.325);
+  tl.set("#w185", {autoAlpha: 1}, 73.410); tl.set("#w185", {autoAlpha: 0}, 73.510);
+  tl.set("#w186", {autoAlpha: 1}, 73.510); tl.set("#w186", {autoAlpha: 0}, 73.625);
+  tl.set("#w187", {autoAlpha: 1}, 73.710); tl.set("#w187", {autoAlpha: 0}, 73.825);
+  tl.set("#w188", {autoAlpha: 1}, 73.910); tl.set("#w188", {autoAlpha: 0}, 74.225);
+  tl.set("#w189", {autoAlpha: 1}, 74.310); tl.set("#w189", {autoAlpha: 0}, 74.685);
+  tl.set("#w190", {autoAlpha: 1}, 74.770); tl.set("#w190", {autoAlpha: 0}, 75.565);
+  tl.set("#w191", {autoAlpha: 1}, 75.650); tl.set("#w191", {autoAlpha: 0}, 76.167);
+  tl.set("#w192", {autoAlpha: 1}, 76.252); tl.set("#w192", {autoAlpha: 0}, 76.427);
+  tl.set("#w193", {autoAlpha: 1}, 76.512); tl.set("#w193", {autoAlpha: 0}, 76.667);
+  tl.set("#w194", {autoAlpha: 1}, 76.752); tl.set("#w194", {autoAlpha: 0}, 77.147);
+  tl.set("#w195", {autoAlpha: 1}, 77.232); tl.set("#w195", {autoAlpha: 0}, 77.667);
+  tl.set("#w196", {autoAlpha: 1}, 77.752); tl.set("#w196", {autoAlpha: 0}, 78.348);
+  tl.set("#w197", {autoAlpha: 1}, 78.433); tl.set("#w197", {autoAlpha: 0}, 78.658);
+  tl.set("#w198", {autoAlpha: 1}, 78.743); tl.set("#w198", {autoAlpha: 0}, 78.898);
+  tl.set("#w199", {autoAlpha: 1}, 78.983); tl.set("#w199", {autoAlpha: 0}, 79.198);
+  tl.set("#w200", {autoAlpha: 1}, 79.283); tl.set("#w200", {autoAlpha: 0}, 79.383);
+  tl.set("#w201", {autoAlpha: 1}, 79.403); tl.set("#w201", {autoAlpha: 0}, 79.638);
+  tl.set("#w202", {autoAlpha: 1}, 79.723); tl.set("#w202", {autoAlpha: 0}, 79.823);
+  tl.set("#w203", {autoAlpha: 1}, 79.863); tl.set("#w203", {autoAlpha: 0}, 80.323);
+  tl.set("#w204", {autoAlpha: 1}, 80.408); tl.set("#w204", {autoAlpha: 0}, 80.823);
+  tl.set("#w205", {autoAlpha: 1}, 80.908); tl.set("#w205", {autoAlpha: 0}, 81.283);
+  tl.set("#w206", {autoAlpha: 1}, 81.368); tl.set("#w206", {autoAlpha: 0}, 81.723);
+  tl.set("#w207", {autoAlpha: 1}, 81.808); tl.set("#w207", {autoAlpha: 0}, 82.063);
+  tl.set("#w208", {autoAlpha: 1}, 82.148); tl.set("#w208", {autoAlpha: 0}, 82.583);
+  tl.set("#w209", {autoAlpha: 1}, 82.668); tl.set("#w209", {autoAlpha: 0}, 82.863);
+  tl.set("#w210", {autoAlpha: 1}, 82.948); tl.set("#w210", {autoAlpha: 0}, 83.143);
+  tl.set("#w211", {autoAlpha: 1}, 83.228); tl.set("#w211", {autoAlpha: 0}, 83.443);
+  tl.set("#w212", {autoAlpha: 1}, 83.528); tl.set("#w212", {autoAlpha: 0}, 83.628);
+  tl.set("#w213", {autoAlpha: 1}, 83.688); tl.set("#w213", {autoAlpha: 0}, 83.898);
+  tl.set("#w214", {autoAlpha: 1}, 83.983); tl.set("#w214", {autoAlpha: 0}, 84.198);
+  tl.set("#w215", {autoAlpha: 1}, 84.283); tl.set("#w215", {autoAlpha: 0}, 84.383);
+  tl.set("#w216", {autoAlpha: 1}, 84.463); tl.set("#w216", {autoAlpha: 0}, 84.638);
+  tl.set("#w217", {autoAlpha: 1}, 84.723); tl.set("#w217", {autoAlpha: 0}, 85.158);
+  tl.set("#w218", {autoAlpha: 1}, 85.243); tl.set("#w218", {autoAlpha: 0}, 85.478);
+  tl.set("#w219", {autoAlpha: 1}, 85.563); tl.set("#w219", {autoAlpha: 0}, 86.118);
+  tl.set("#w220", {autoAlpha: 1}, 86.203); tl.set("#w220", {autoAlpha: 0}, 86.318);
+  tl.set("#w221", {autoAlpha: 1}, 86.403); tl.set("#w221", {autoAlpha: 0}, 86.918);
+  tl.set("#w222", {autoAlpha: 1}, 87.003); tl.set("#w222", {autoAlpha: 0}, 87.178);
+  tl.set("#w223", {autoAlpha: 1}, 87.263); tl.set("#w223", {autoAlpha: 0}, 87.778);
+  tl.set("#w224", {autoAlpha: 1}, 87.863); tl.set("#w224", {autoAlpha: 0}, 88.238);
+  tl.set("#w225", {autoAlpha: 1}, 88.323); tl.set("#w225", {autoAlpha: 0}, 89.015);
+  tl.set("#w226", {autoAlpha: 1}, 89.100); tl.set("#w226", {autoAlpha: 0}, 89.265);
+  tl.set("#w227", {autoAlpha: 1}, 89.350); tl.set("#w227", {autoAlpha: 0}, 89.450);
+  tl.set("#w228", {autoAlpha: 1}, 89.530); tl.set("#w228", {autoAlpha: 0}, 89.765);
+  tl.set("#w229", {autoAlpha: 1}, 89.850); tl.set("#w229", {autoAlpha: 0}, 90.005);
+  tl.set("#w230", {autoAlpha: 1}, 90.090); tl.set("#w230", {autoAlpha: 0}, 90.645);
+  tl.set("#w231", {autoAlpha: 1}, 90.730); tl.set("#w231", {autoAlpha: 0}, 91.382);
+  tl.set("#w232", {autoAlpha: 1}, 91.467); tl.set("#w232", {autoAlpha: 0}, 91.714);
+  tl.set("#w233", {autoAlpha: 1}, 91.799); tl.set("#w233", {autoAlpha: 0}, 92.282);
+  tl.set("#w234", {autoAlpha: 1}, 92.367); tl.set("#w234", {autoAlpha: 0}, 92.492);
+  tl.set("#w235", {autoAlpha: 1}, 92.577); tl.set("#w235", {autoAlpha: 0}, 92.677);
+  tl.set("#w236", {autoAlpha: 1}, 92.737); tl.set("#w236", {autoAlpha: 0}, 92.837);
+  tl.set("#w237", {autoAlpha: 1}, 92.877); tl.set("#w237", {autoAlpha: 0}, 93.212);
+  tl.set("#w238", {autoAlpha: 1}, 93.297); tl.set("#w238", {autoAlpha: 0}, 93.552);
+  tl.set("#w239", {autoAlpha: 1}, 93.637); tl.set("#w239", {autoAlpha: 0}, 93.737);
+  tl.set("#w240", {autoAlpha: 1}, 93.757); tl.set("#w240", {autoAlpha: 0}, 94.172);
+  tl.set("#w241", {autoAlpha: 1}, 94.257); tl.set("#w241", {autoAlpha: 0}, 94.752);
+  tl.set("#w242", {autoAlpha: 1}, 94.837); tl.set("#w242", {autoAlpha: 0}, 94.952);
+  tl.set("#w243", {autoAlpha: 1}, 95.037); tl.set("#w243", {autoAlpha: 0}, 95.963);
+  tl.set("#w244", {autoAlpha: 1}, 96.048); tl.set("#w244", {autoAlpha: 0}, 96.148);
+  tl.set("#w245", {autoAlpha: 1}, 96.228); tl.set("#w245", {autoAlpha: 0}, 96.703);
+  tl.set("#w246", {autoAlpha: 1}, 96.788); tl.set("#w246", {autoAlpha: 0}, 96.888);
+  tl.set("#w247", {autoAlpha: 1}, 96.908); tl.set("#w247", {autoAlpha: 0}, 97.303);
+  tl.set("#w248", {autoAlpha: 1}, 97.388); tl.set("#w248", {autoAlpha: 0}, 97.543);
+  tl.set("#w249", {autoAlpha: 1}, 97.628); tl.set("#w249", {autoAlpha: 0}, 98.563);
+  tl.set("#w250", {autoAlpha: 1}, 98.648); tl.set("#w250", {autoAlpha: 0}, 99.289);
+  tl.set("#w251", {autoAlpha: 1}, 99.374); tl.set("#w251", {autoAlpha: 0}, 99.474);
+  tl.set("#w252", {autoAlpha: 1}, 99.514); tl.set("#w252", {autoAlpha: 0}, 99.614);
+  tl.set("#w253", {autoAlpha: 1}, 99.654); tl.set("#w253", {autoAlpha: 0}, 99.754);
+  tl.set("#w254", {autoAlpha: 1}, 99.834); tl.set("#w254", {autoAlpha: 0}, 100.435);
+  tl.set("#w255", {autoAlpha: 1}, 100.520); tl.set("#w255", {autoAlpha: 0}, 100.895);
+  tl.set("#w256", {autoAlpha: 1}, 100.980); tl.set("#w256", {autoAlpha: 0}, 101.135);
+  tl.set("#w257", {autoAlpha: 1}, 101.220); tl.set("#w257", {autoAlpha: 0}, 101.435);
+  tl.set("#w258", {autoAlpha: 1}, 101.520); tl.set("#w258", {autoAlpha: 0}, 101.775);
+  tl.set("#w259", {autoAlpha: 1}, 101.860); tl.set("#w259", {autoAlpha: 0}, 101.995);
+  tl.set("#w260", {autoAlpha: 1}, 102.080); tl.set("#w260", {autoAlpha: 0}, 102.282);
+  tl.set("#w261", {autoAlpha: 1}, 102.367); tl.set("#w261", {autoAlpha: 0}, 102.572);
+  tl.set("#w262", {autoAlpha: 1}, 102.657); tl.set("#w262", {autoAlpha: 0}, 102.757);
+  tl.set("#w263", {autoAlpha: 1}, 102.777); tl.set("#w263", {autoAlpha: 0}, 103.032);
+  tl.set("#w264", {autoAlpha: 1}, 103.117); tl.set("#w264", {autoAlpha: 0}, 103.252);
+  tl.set("#w265", {autoAlpha: 1}, 103.337); tl.set("#w265", {autoAlpha: 0}, 103.572);
+  tl.set("#w266", {autoAlpha: 1}, 103.657); tl.set("#w266", {autoAlpha: 0}, 103.852);
+  tl.set("#w267", {autoAlpha: 1}, 103.937); tl.set("#w267", {autoAlpha: 0}, 104.752);
+  tl.set("#w268", {autoAlpha: 1}, 104.837); tl.set("#w268", {autoAlpha: 0}, 105.382);
+  tl.set("#w269", {autoAlpha: 1}, 105.467); tl.set("#w269", {autoAlpha: 0}, 105.567);
+  tl.set("#w270", {autoAlpha: 1}, 105.622); tl.set("#w270", {autoAlpha: 0}, 105.997);
+  tl.set("#w271", {autoAlpha: 1}, 106.082); tl.set("#w271", {autoAlpha: 0}, 106.497);
+  tl.set("#w272", {autoAlpha: 1}, 106.582); tl.set("#w272", {autoAlpha: 0}, 106.937);
+  tl.set("#w273", {autoAlpha: 1}, 107.022); tl.set("#w273", {autoAlpha: 0}, 107.337);
+  tl.set("#w274", {autoAlpha: 1}, 107.422); tl.set("#w274", {autoAlpha: 0}, 107.557);
+  tl.set("#w275", {autoAlpha: 1}, 107.642); tl.set("#w275", {autoAlpha: 0}, 107.777);
+  tl.set("#w276", {autoAlpha: 1}, 107.862); tl.set("#w276", {autoAlpha: 0}, 108.077);
+  tl.set("#w277", {autoAlpha: 1}, 108.162); tl.set("#w277", {autoAlpha: 0}, 108.337);
+  tl.set("#w278", {autoAlpha: 1}, 108.422); tl.set("#w278", {autoAlpha: 0}, 108.522);
+  tl.set("#w279", {autoAlpha: 1}, 108.582); tl.set("#w279", {autoAlpha: 0}, 108.837);
+  tl.set("#w280", {autoAlpha: 1}, 108.922); tl.set("#w280", {autoAlpha: 0}, 109.815);
+  tl.set("#w281", {autoAlpha: 1}, 109.900); tl.set("#w281", {autoAlpha: 0}, 110.108);
+  tl.set("#w282", {autoAlpha: 1}, 110.193); tl.set("#w282", {autoAlpha: 0}, 110.408);
+  tl.set("#w283", {autoAlpha: 1}, 110.493); tl.set("#w283", {autoAlpha: 0}, 111.048);
+  tl.set("#w284", {autoAlpha: 1}, 111.133); tl.set("#w284", {autoAlpha: 0}, 111.408);
+  tl.set("#w285", {autoAlpha: 1}, 111.493); tl.set("#w285", {autoAlpha: 0}, 111.988);
+  tl.set("#w286", {autoAlpha: 1}, 112.073); tl.set("#w286", {autoAlpha: 0}, 112.173);
+  tl.set("#w287", {autoAlpha: 1}, 112.253); tl.set("#w287", {autoAlpha: 0}, 112.848);
+  tl.set("#w288", {autoAlpha: 1}, 112.933); tl.set("#w288", {autoAlpha: 0}, 113.318);
+  tl.set("#w289", {autoAlpha: 1}, 113.403); tl.set("#w289", {autoAlpha: 0}, 113.503);
+  tl.set("#w290", {autoAlpha: 1}, 113.543); tl.set("#w290", {autoAlpha: 0}, 113.643);
+  tl.set("#w291", {autoAlpha: 1}, 113.703); tl.set("#w291", {autoAlpha: 0}, 113.818);
+  tl.set("#w292", {autoAlpha: 1}, 113.903); tl.set("#w292", {autoAlpha: 0}, 114.678);
+  tl.set("#w293", {autoAlpha: 1}, 114.763); tl.set("#w293", {autoAlpha: 0}, 114.898);
+  tl.set("#w294", {autoAlpha: 1}, 114.983); tl.set("#w294", {autoAlpha: 0}, 115.178);
+  tl.set("#w295", {autoAlpha: 1}, 115.263); tl.set("#w295", {autoAlpha: 0}, 115.363);
+  tl.set("#w296", {autoAlpha: 1}, 115.443); tl.set("#w296", {autoAlpha: 0}, 115.678);
+  tl.set("#w297", {autoAlpha: 1}, 115.763); tl.set("#w297", {autoAlpha: 0}, 115.998);
+  tl.set("#w298", {autoAlpha: 1}, 116.083); tl.set("#w298", {autoAlpha: 0}, 116.362);
+  tl.set("#w299", {autoAlpha: 1}, 116.447); tl.set("#w299", {autoAlpha: 0}, 116.602);
+  tl.set("#w300", {autoAlpha: 1}, 116.687); tl.set("#w300", {autoAlpha: 0}, 116.802);
+  tl.set("#w301", {autoAlpha: 1}, 116.887); tl.set("#w301", {autoAlpha: 0}, 117.176);
+  tl.set("#w302", {autoAlpha: 1}, 117.261); tl.set("#w302", {autoAlpha: 0}, 117.776);
+  tl.set("#w303", {autoAlpha: 1}, 117.861); tl.set("#w303", {autoAlpha: 0}, 118.116);
+  tl.set("#w304", {autoAlpha: 1}, 118.201); tl.set("#w304", {autoAlpha: 0}, 118.748);
+  tl.set("#w305", {autoAlpha: 1}, 118.833); tl.set("#w305", {autoAlpha: 0}, 119.038);
+  tl.set("#w306", {autoAlpha: 1}, 119.123); tl.set("#w306", {autoAlpha: 0}, 119.223);
+  tl.set("#w307", {autoAlpha: 1}, 119.303); tl.set("#w307", {autoAlpha: 0}, 119.478);
+  tl.set("#w308", {autoAlpha: 1}, 119.563); tl.set("#w308", {autoAlpha: 0}, 119.858);
+  tl.set("#w309", {autoAlpha: 1}, 119.943); tl.set("#w309", {autoAlpha: 0}, 120.458);
+  tl.set("#w310", {autoAlpha: 1}, 120.543); tl.set("#w310", {autoAlpha: 0}, 120.778);
+  tl.set("#w311", {autoAlpha: 1}, 120.863); tl.set("#w311", {autoAlpha: 0}, 121.448);
+  tl.set("#w312", {autoAlpha: 1}, 121.533); tl.set("#w312", {autoAlpha: 0}, 122.044);
+  tl.set("#w313", {autoAlpha: 1}, 122.129); tl.set("#w313", {autoAlpha: 0}, 122.775);
+  tl.set("#w314", {autoAlpha: 1}, 122.860); tl.set("#w314", {autoAlpha: 0}, 123.415);
+  tl.set("#w315", {autoAlpha: 1}, 123.500); tl.set("#w315", {autoAlpha: 0}, 123.785);
+  tl.set("#w316", {autoAlpha: 1}, 123.870); tl.set("#w316", {autoAlpha: 0}, 124.348);
+  tl.set("#w317", {autoAlpha: 1}, 124.433); tl.set("#w317", {autoAlpha: 0}, 124.593);
+  tl.set("#w318", {autoAlpha: 1}, 124.678); tl.set("#w318", {autoAlpha: 0}, 125.153);
+  tl.set("#w319", {autoAlpha: 1}, 125.238); tl.set("#w319", {autoAlpha: 0}, 126.360);
+  tl.set("#w320", {autoAlpha: 1}, 126.445); tl.set("#w320", {autoAlpha: 0}, 126.660);
+  tl.set("#w321", {autoAlpha: 1}, 126.745); tl.set("#w321", {autoAlpha: 0}, 127.140);
+  tl.set("#w322", {autoAlpha: 1}, 127.225); tl.set("#w322", {autoAlpha: 0}, 128.026);
+  tl.set("#w323", {autoAlpha: 1}, 128.111); tl.set("#w323", {autoAlpha: 0}, 128.346);
+  tl.set("#w324", {autoAlpha: 1}, 128.431); tl.set("#w324", {autoAlpha: 0}, 128.746);
+  tl.set("#w325", {autoAlpha: 1}, 128.831); tl.set("#w325", {autoAlpha: 0}, 129.615);
+  tl.set("#w326", {autoAlpha: 1}, 129.700); tl.set("#w326", {autoAlpha: 0}, 129.893);
+  tl.set("#w327", {autoAlpha: 1}, 129.978); tl.set("#w327", {autoAlpha: 0}, 130.133);
+  tl.set("#w328", {autoAlpha: 1}, 130.218); tl.set("#w328", {autoAlpha: 0}, 130.913);
+  tl.set("#w329", {autoAlpha: 1}, 130.998); tl.set("#w329", {autoAlpha: 0}, 131.313);
+  tl.set("#w330", {autoAlpha: 1}, 131.398); tl.set("#w330", {autoAlpha: 0}, 131.498);
+  tl.set("#w331", {autoAlpha: 1}, 131.578); tl.set("#w331", {autoAlpha: 0}, 132.053);
+  tl.set("#w332", {autoAlpha: 1}, 132.138); tl.set("#w332", {autoAlpha: 0}, 132.313);
+  tl.set("#w333", {autoAlpha: 1}, 132.398); tl.set("#w333", {autoAlpha: 0}, 132.573);
+  tl.set("#w334", {autoAlpha: 1}, 132.658); tl.set("#w334", {autoAlpha: 0}, 133.013);
+  tl.set("#w335", {autoAlpha: 1}, 133.098); tl.set("#w335", {autoAlpha: 0}, 133.413);
+  tl.set("#w336", {autoAlpha: 1}, 133.498); tl.set("#w336", {autoAlpha: 0}, 133.713);
+  tl.set("#w337", {autoAlpha: 1}, 133.798); tl.set("#w337", {autoAlpha: 0}, 134.413);
+  tl.set("#w338", {autoAlpha: 1}, 134.498); tl.set("#w338", {autoAlpha: 0}, 134.713);
+  tl.set("#w339", {autoAlpha: 1}, 134.798); tl.set("#w339", {autoAlpha: 0}, 135.648);
+  tl.set("#w340", {autoAlpha: 1}, 135.733); tl.set("#w340", {autoAlpha: 0}, 135.978);
+  tl.set("#w341", {autoAlpha: 1}, 136.063); tl.set("#w341", {autoAlpha: 0}, 136.218);
+  tl.set("#w342", {autoAlpha: 1}, 136.303); tl.set("#w342", {autoAlpha: 0}, 136.618);
+  tl.set("#w343", {autoAlpha: 1}, 136.703); tl.set("#w343", {autoAlpha: 0}, 136.998);
+  tl.set("#w344", {autoAlpha: 1}, 137.083); tl.set("#w344", {autoAlpha: 0}, 137.578);
+  tl.set("#w345", {autoAlpha: 1}, 137.663); tl.set("#w345", {autoAlpha: 0}, 137.958);
+  tl.set("#w346", {autoAlpha: 1}, 138.043); tl.set("#w346", {autoAlpha: 0}, 138.498);
+  tl.set("#w347", {autoAlpha: 1}, 138.583); tl.set("#w347", {autoAlpha: 0}, 138.738);
+  tl.set("#w348", {autoAlpha: 1}, 138.823); tl.set("#w348", {autoAlpha: 0}, 138.978);
+  tl.set("#w349", {autoAlpha: 1}, 139.063); tl.set("#w349", {autoAlpha: 0}, 140.048);
+  tl.set("#w350", {autoAlpha: 1}, 140.133); tl.set("#w350", {autoAlpha: 0}, 140.340);
+  tl.set("#w351", {autoAlpha: 1}, 140.425); tl.set("#w351", {autoAlpha: 0}, 140.560);
+  tl.set("#w352", {autoAlpha: 1}, 140.645); tl.set("#w352", {autoAlpha: 0}, 140.960);
+  tl.set("#w353", {autoAlpha: 1}, 141.045); tl.set("#w353", {autoAlpha: 0}, 141.260);
+  tl.set("#w354", {autoAlpha: 1}, 141.345); tl.set("#w354", {autoAlpha: 0}, 141.445);
+  tl.set("#w355", {autoAlpha: 1}, 141.525); tl.set("#w355", {autoAlpha: 0}, 141.860);
+  tl.set("#w356", {autoAlpha: 1}, 141.945); tl.set("#w356", {autoAlpha: 0}, 142.045);
+  tl.set("#w357", {autoAlpha: 1}, 142.085); tl.set("#w357", {autoAlpha: 0}, 142.460);
+  tl.set("#w358", {autoAlpha: 1}, 142.545); tl.set("#w358", {autoAlpha: 0}, 142.645);
+  tl.set("#w359", {autoAlpha: 1}, 142.665); tl.set("#w359", {autoAlpha: 0}, 143.140);
+  tl.set("#w360", {autoAlpha: 1}, 143.225); tl.set("#w360", {autoAlpha: 0}, 143.325);
+  tl.set("#w361", {autoAlpha: 1}, 143.345); tl.set("#w361", {autoAlpha: 0}, 143.500);
+  tl.set("#w362", {autoAlpha: 1}, 143.585); tl.set("#w362", {autoAlpha: 0}, 144.000);
+  tl.set("#w363", {autoAlpha: 1}, 144.085); tl.set("#w363", {autoAlpha: 0}, 144.500);
+  tl.set("#w364", {autoAlpha: 1}, 144.585); tl.set("#w364", {autoAlpha: 0}, 144.880);
+  tl.set("#w365", {autoAlpha: 1}, 144.965); tl.set("#w365", {autoAlpha: 0}, 145.215);
+  tl.set("#w366", {autoAlpha: 1}, 145.300); tl.set("#w366", {autoAlpha: 0}, 145.665);
+  tl.set("#w367", {autoAlpha: 1}, 145.750); tl.set("#w367", {autoAlpha: 0}, 145.945);
+  tl.set("#w368", {autoAlpha: 1}, 146.030); tl.set("#w368", {autoAlpha: 0}, 146.585);
+  tl.set("#w369", {autoAlpha: 1}, 146.670); tl.set("#w369", {autoAlpha: 0}, 147.125);
+  tl.set("#w370", {autoAlpha: 1}, 147.210); tl.set("#w370", {autoAlpha: 0}, 147.310);
+  tl.set("#w371", {autoAlpha: 1}, 147.390); tl.set("#w371", {autoAlpha: 0}, 147.525);
+  tl.set("#w372", {autoAlpha: 1}, 147.610); tl.set("#w372", {autoAlpha: 0}, 147.747);
+  tl.set("#w373", {autoAlpha: 1}, 147.832); tl.set("#w373", {autoAlpha: 0}, 148.127);
+  tl.set("#w374", {autoAlpha: 1}, 148.212); tl.set("#w374", {autoAlpha: 0}, 149.147);
+  tl.set("#w375", {autoAlpha: 1}, 149.232); tl.set("#w375", {autoAlpha: 0}, 149.847);
+  tl.set("#w376", {autoAlpha: 1}, 149.932); tl.set("#w376", {autoAlpha: 0}, 150.482);
+  tl.set("#w377", {autoAlpha: 1}, 150.567); tl.set("#w377", {autoAlpha: 0}, 150.772);
+  tl.set("#w378", {autoAlpha: 1}, 150.857); tl.set("#w378", {autoAlpha: 0}, 151.032);
+  tl.set("#w379", {autoAlpha: 1}, 151.117); tl.set("#w379", {autoAlpha: 0}, 151.452);
+  tl.set("#w380", {autoAlpha: 1}, 151.537); tl.set("#w380", {autoAlpha: 0}, 151.637);
+  tl.set("#w381", {autoAlpha: 1}, 151.717); tl.set("#w381", {autoAlpha: 0}, 151.817);
+  tl.set("#w382", {autoAlpha: 1}, 151.857); tl.set("#w382", {autoAlpha: 0}, 152.515);
+  tl.set("#w383", {autoAlpha: 1}, 152.600); tl.set("#w383", {autoAlpha: 0}, 153.005);
+  tl.set("#w384", {autoAlpha: 1}, 153.090); tl.set("#w384", {autoAlpha: 0}, 153.525);
+  tl.set("#w385", {autoAlpha: 1}, 153.610); tl.set("#w385", {autoAlpha: 0}, 153.905);
+  tl.set("#w386", {autoAlpha: 1}, 153.990); tl.set("#w386", {autoAlpha: 0}, 154.125);
+  tl.set("#w387", {autoAlpha: 1}, 154.210); tl.set("#w387", {autoAlpha: 0}, 154.782);
+  tl.set("#w388", {autoAlpha: 1}, 154.867); tl.set("#w388", {autoAlpha: 0}, 155.132);
+  tl.set("#w389", {autoAlpha: 1}, 155.217); tl.set("#w389", {autoAlpha: 0}, 155.452);
+  tl.set("#w390", {autoAlpha: 1}, 155.537); tl.set("#w390", {autoAlpha: 0}, 155.977);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.5}, 0.000);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.6}, 156.077);
+
+  rise("#bw1", 0.100); sink("#bw1", 2.190);
+  tl.fromTo("#mm1", {autoAlpha: 0, scale: .72, rotation: -7.5}, X({autoAlpha: 1, scale: 1, rotation: -2.5, duration: .28, ease: POP}), 39.708);
+  tl.to("#mm1", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, 40.678);
+  pop("#ph", 53.947);
+  tl.fromTo("#phi", {scale: 1}, X({scale: 1.8, duration: 2.35, ease: "power2.inOut"}), 54.298);
+  out("#ph", 56.900);
+
+        window.__timelines["main"] = tl;
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      else build();
+    </script>
+  </body>
+</html>

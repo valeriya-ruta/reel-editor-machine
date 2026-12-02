@@ -155,7 +155,7 @@ C.append(u"""
                 <div class="sp-day">2 дні тому</div>
               </div>
               <div id="err"><span>!</span>Минуло понад 24 години. Повідомлення не надіслано</div>
-              <div class="sp-in"><div id="inp"><span id="typ">%(msg)s</span><i id="caret"></i></div><div id="send">Надіслати</div></div>
+              <div class="sp-in"><div id="inp"><span id="typ" data-layout-allow-overflow>%(msg)s</span><i id="caret"></i></div><div id="send">Надіслати</div></div>
             </div>
           </div>
         </div>""" % {"sp": mark("sendpulse", 26), "msg": MSG})
@@ -282,7 +282,7 @@ g.meme(F, J, "33", E(u"знайду,", 69.6) + 0.08, dur=1.15)
 
 # 10 · CTA — «Підпишись» pill in the subtitle band -------------------------------------------------
 t_kor, t_pidp = S(u"корисно,", 72.8), S(u"підпишись.", 73.9)
-F.append(u'''        <div id="ctp" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
+F.append(u'''        <div id="ctp" class="pill hid" data-layout-allow-overlap style="left:0; right:0; margin:auto; width:max-content; top:1404px;
              font-size:46px; padding:28px 56px">Підпишись</div>''')
 js(u'  pop("#ctp", %.3f);' % (t_kor - 0.1))
 g.sfx("pop", t_kor - 0.1)
