@@ -41,7 +41,7 @@ def js(s):
 EXTRA = u""
 
 # 1 · BEHIND — «Перевір свій Usage», the cover frame ---------------------------------
-B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:410px; font-size:140px">Перевір свій<br>Usage</div>')
+B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:316px; font-size:132px">Перевір свій<br>Usage</div>')
 g.matte("b1", 0.0, 2.6)
 js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (0.12, S(u"Клоді", 2.81) - 0.2))
 g.sfx("whoosh-short", 0.12)

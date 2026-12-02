@@ -209,7 +209,7 @@ def cam(px, py, sc, cx=540, cy=760):
 
 WIDE = (1.25,) + cam(400, 270, 1.25)
 CHAT = (1.75,) + cam(515, 330, 1.75)      # the conversation, the input at the bottom
-INP = (1.85,) + cam(500, 440, 1.85)       # the input field, the Send button and the error above
+INP = (1.85,) + cam(500, 440, 1.85, cy=880)       # the input field, the Send button and the error above
 js(u"""
   gsap.set("#win", {transformOrigin: "400px 270px"});
   gsap.set("#win", {x: %(wx)s, y: %(wy)s + 220, scale: %(ws)s * .86, rotationX: 24, rotationY: -20, rotationZ: 5});
