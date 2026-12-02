@@ -62,8 +62,8 @@ EXTRA = u""
 # 1 · BEHIND — «9 годин у телефоні на день», the cover frame ---------------------------
 # her head top is high on this take (≈ y 490 on the wide shot): a big «9 годин» over a
 # smaller «у телефоні на день», whose lower edge her hair just overlaps.
-B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:286px; font-size:168px">9 годин<br>'
-         u'<span style="font-size:76px; letter-spacing:-0.02em">у телефоні на день</span></div>')
+B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:280px; font-size:140px">9 годин<br>'
+         u'<span style="font-size:66px; letter-spacing:-0.02em">у телефоні на день</span></div>')
 g.matte("b1", 0.0, 3.0)
 js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (0.10, S(u"залежності", 1.8) + 0.4))
 g.sfx("whoosh-short", 0.10)
