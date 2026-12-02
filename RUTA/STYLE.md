@@ -127,9 +127,11 @@ shape. None anywhere.
   new chip.
 - **Behind-me big text is part of every reel** (one or two words, the hook and
   a name).
-- **Covers must tell the reels apart** (her note 2026-12-02): the behind-me word is the
-  reel's own topic («MCP», «150 €», «24 години»), never a generic «Claude» / «AI-агент»,
-  and never the same word as another reel in the batch.
+- **Covers must tell the reels apart** (her notes 2026-12-02): the behind-me text is the
+  reel's own HOOK as a short question or phrase, 2-5 words, the way she'd say it —
+  «Що таке MCP?», «150 € — це д*хуя?» — not a bare keyword and never a generic «Claude» /
+  «AI-агент». No two reels in a batch share one. Two lines are fine (~150-190 px, white,
+  Google Sans 700, top ≥ 290, inside x 90-900), her hair may overlap the lower line a little.
 - **Real UI = a full-screen platform-ad sequence**: the screen floats in 3D,
   tilts, the camera zooms smoothly into the part she names, a control changes
   state on its word, zooms back out. Never a tiny screenshot on a panel. When
