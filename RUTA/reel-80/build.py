@@ -157,11 +157,11 @@ EXTRA += u"""
     #cc .chip { box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
     #cchat { color: #574142; }
     #strk { position: absolute; left: 18px; right: 18px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px;
-            background: #7A1424; transform-origin: 0 50%; transform: scaleX(0); }
+            background: #7A1424; transform-origin: 0 50%; }
 """
 js(u'''  pop("#cc", %.3f);
   tl.fromTo("#cchat", {autoAlpha: 0, x: -30}, X({autoAlpha: 1, x: 0, duration: .45, ease: POP}), %.3f);
-  tl.to("#strk", {scaleX: 1, duration: .3, ease: "power2.out"}, %.3f);
+  tl.fromTo("#strk", {scaleX: 0}, {scaleX: 1, duration: .3, ease: "power2.out"}, %.3f);
   tl.to("#cchat", {opacity: .55, duration: .3}, %.3f);
   tl.to("#ccode", {scale: 1.08, duration: .25, yoyo: true, repeat: 1}, %.3f);
   out("#cc", %.3f);''' % (t_kod - 0.1, t_chat2 - 0.35, t_chat2 + 0.05, t_chat2 + 0.3, S(u"код", 34.7), t_e6 - 0.1))
