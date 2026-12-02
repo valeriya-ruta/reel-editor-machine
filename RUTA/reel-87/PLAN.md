@@ -17,7 +17,7 @@ red X on «не залітають» → «з головою» behind her → CT
 
 | time | layer | what |
 |---|---|---|
-| 0.15–2.72 | behind (matte b1) | «Агенти 24/7 / — це міф», white, 125 px, two lines from y 290; captions out until «самі» |
+| 0.15–2.72 | behind (matte b1) | «Агенти 24/7 / — це міф», white, 110 px (her head top ≈ y 470), two lines from y 290; captions out until «самі» |
 | 6.9–8.0 | meme | **63** «шо за хуйня» — reacts to «Повна хуйня!» |
 | 10.37–14.1 | FULL | her 30-day summary card floats in, zooms to Followers/+142; outline on «органічно» |
 | 14.1–25.6 | — | her cuts only |

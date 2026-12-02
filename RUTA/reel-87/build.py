@@ -58,7 +58,7 @@ P.append(u'<svg class="sk" id="skP" data-layout-allow-occlusion width="1080" hei
 EXTRA = u""
 
 # 1 · BEHIND — the cover: «Агенти 24/7 — це міф» --------------------------------------
-B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:290px; font-size:125px">Агенти 24/7<br>— це міф</div>')
+B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:290px; font-size:110px">Агенти 24/7<br>— це міф</div>')
 g.matte("b1", 0.0, 3.0)
 js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (0.15, S(u"самі", 2.67) + 0.05))
 g.sfx("whoosh-short", 0.15)
