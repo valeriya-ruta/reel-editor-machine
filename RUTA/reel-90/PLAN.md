@@ -17,7 +17,6 @@ behind «24/7» -> meme side-eye on «це зовсім інше» -> the three 
 |---|---|---|
 | 0.1–3.0 | behind | «Хто така AI-асистентка Рути?» (cover, matte b1) |
 | 6.2–14.5 | full | her DM screenshot: wide -> date (дату) -> payment (посилання на оплату) -> signature ring (AI-асистентка) |
-| 29.1 | meme 54 «хто я?» | after «знімаю з себе звання автоматизаторки» |
 | 30.3–42.1 | half | Excalidraw: SendPulse + Google Календар + скіл + скрипт, «новий лід» -> |
 | 44.2–46.9 | above | glass chat pill, «Марина записалась /call» types in |
 | 47.3–62.0 | full | Claude's report: thumbnail/пошта (шукає) -> Календар (іде в календар) -> Instagram (повертається…пише) -> DM again (дякую…) -> signature (підписується) |
@@ -29,6 +28,6 @@ behind «24/7» -> meme side-eye on «це зовсім інше» -> the three 
 | 108.95–end | CTA | pill «Корисно? Підпишись», captions blacked out |
 
 ## Memes
-- 54 @29.1 — «хто я?» on «знімаю з себе звання автоматизаторки» (identity crisis, literal).
+- (meme 54 dropped: it overlapped half 1)
 - 39 @73.3 — «батя, я стараюсь» on «я все одно всіх обробляю власноруч і спілкуюсь з кожною сама».
 - 07 @99.1 — Cillian side-eye on «виїбуватись в Інстаграмі — одне, а реально користуватися — інше».

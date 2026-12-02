@@ -142,8 +142,7 @@ js(u'  tl.set("#dm", {autoAlpha: 0}, %.3f); tl.set("#sig", {opacity: 0}, %.3f);'
 g.sfx("whoosh-short", f0); g.sfx("notification", f0 + 0.6); g.sfx("whoosh-short", t_datu - 0.45)
 g.sfx("whoosh-short", t_opl - 0.2); g.sfx("click-soft", t_ai + 0.15); g.sfx("whoosh-short", f1)
 
-# 3 · MEME — «хто я?» on «знімаю з себе звання автоматизаторки» ------------------------------
-g.meme(F, J, "54", E(u"автоматизаторки.", 29.02) + 0.05, dur=1.05)
+# 3 · (meme 54 dropped: it overlapped half 1)
 
 # 4 · HALF 1 — the scheme: SendPulse + Google Календар + скіл зі скриптом; a new lead -> skill
 h1a = S(u"це насправді?", 30.52) - 0.2
