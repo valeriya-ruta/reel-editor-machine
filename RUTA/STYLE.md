@@ -128,7 +128,9 @@ shape. None anywhere.
 - **Behind-me big text is part of every reel** (one or two words, the hook and
   a name).
 - **Covers must tell the reels apart** (her notes 2026-12-02): the behind-me text is the
-  reel's own HOOK as a short question or phrase, 2-5 words, the way she'd say it —
+  reel's own HOOK as a short question or phrase, 2-6 words, the way she'd say it. Test: a
+  stranger scrolling her grid knows from these words alone what the reel is about
+  («Копія рілса» failed — "not understandable at all"; «Як повторити чужий рілс?» passes) —
   «Що таке MCP?», «150 € — це д*хуя?» — not a bare keyword and never a generic «Claude» /
   «AI-агент». No two reels in a batch share one. Two lines are fine (~150-190 px, white,
   Google Sans 700, top ≥ 290, inside x 90-900), her hair may overlap the lower line a little.

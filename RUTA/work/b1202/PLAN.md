@@ -25,19 +25,23 @@
 | 93 | 125318 | ? | | | |
 | 94 | 125530 | ? | | | |
 
-## Cover text (behind-me; her notes 2026-12-02: the reel's hook as a short question/phrase, all different)
+## Cover text (behind-me; her notes 2026-12-02)
+
+The cover's job: someone scrolling her grid understands from these words alone what THIS reel
+is about and wants to tap. The reel's own hook as a short question/phrase, 2-6 words, in her
+words. Not a keyword («Копія рілса» failed: "not understandable at all"), not «Claude»/«AI-агент».
 
 | reel | cover text |
 |---|---|
-| 73 | Скрін → CRM |
+| 73 | Скрін переписки → CRM |
 | 74 | 150 € — це д*хуя? |
-| 75 | Як скопіювати рілс? |
-| 76 | Звідки меми? |
-| 77 | Claude Duet — варто? |
-| 78 | 9 годин у телефоні |
-| 79 | Свій застосунок: з чого почати? |
-| 82 | Вікно 24 години |
+| 75 | Як повторити чужий рілс? |
+| 76 | Звідки в рілсах меми? |
+| 77 | Чи варто Claude Duet? |
+| 78 | 9 годин у телефоні на день |
+| 79 | Як навайбкодити свій застосунок? |
+| 82 | Чому бот не пише клієнту? |
 | 84 | Як не боятись камери? |
 | 85 | Що таке MCP? |
-| 89 | Що налаштувати першим? |
-| 91 | Мій додаток в плюсі |
+| 89 | Контент через Claude: що налаштувати? |
+| 91 | Мій додаток вийшов у плюс |
