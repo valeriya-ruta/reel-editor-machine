@@ -50,7 +50,7 @@ EXTRA = u""
 
 # 1 · BEHIND — «MCP», the cover frame ----------------------------------------------
 t_mcp, e_mcp = S(u"MCP.", 1.87), E(u"MCP.", 1.87)
-B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:425px; font-size:260px">MCP</div>')
+B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:290px; font-size:125px">Що таке<br>MCP?</div>')
 g.matte("b1", 0.0, 2.9)
 js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (0.15, S(u"Клод", 2.43) + 0.05))
 g.sfx("whoosh-short", 0.15)

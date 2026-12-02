@@ -53,3 +53,11 @@ Same as BUILD-BRIEF: ≤ 15 lines, never message Ruta, don't commit/push/post/to
 
 `assets/sfx/` is the stand-in kit from `tools/sfxsynth.py` (+ `tools/sfx.py synth` for kaching),
 already generated. Don't synthesize your own sounds; if a cue name is missing, use one that exists.
+
+## Cover text geometry (2026-12-02, learnt on reel 85)
+
+The cover is a 2-6 word phrase (table in PLAN.md), so it usually needs two lines. Measure HER head
+top in the plate at the cover moment (`ffmpeg -ss T -i assets/base.mp4 -frames:v 1`) — on wide shots
+it's ≈ y 480-540, not 640. Size the text so the top line starts at y ≥ 290 and her hair covers at most
+the bottom quarter of the LAST line (reel 85: `top:290px; font-size:125px`, two lines). A cover she
+can't read is a failed cover — check it on the render's first second.
