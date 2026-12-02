@@ -57,8 +57,8 @@ P.append(u'<svg class="sk" id="skP" data-layout-allow-occlusion width="1080" hei
 EXTRA = u""
 
 # 1 · BEHIND — the cover: «Хто така AI-асистентка Рути?» --------------------------------
-B.append(u'''        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:320px; font-size:150px">Хто така<br>
-          <span style="font-size:84px; letter-spacing:-0.03em">AI-асистентка Рути?</span></div>''')
+B.append(u'''        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:290px; font-size:130px">Хто така<br>
+          <span style="font-size:80px; letter-spacing:-0.03em">AI-асистентка Рути?</span></div>''')
 g.matte("b1", 0.0, 3.0)
 js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (0.12, S(u"а", 3.10) - 0.1))
 g.sfx("whoosh-short", 0.12)

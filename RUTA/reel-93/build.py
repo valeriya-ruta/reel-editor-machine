@@ -64,12 +64,12 @@ EXTRA = u"""
 """
 
 # 1 · BEHIND — the cover: «Що AI-монтаж робить погано?» -----------------------------
-# Her head top on this clip ≈ y 545 (the 1.10 framing): two lines at 108 px, the
-# last one ≈ 472-569, so her hair takes only its bottom quarter.
-B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="left:-30px; top:375px; font-size:108px">'
+# Her head top on this clip ≈ y 645-665 (measured on the plate): two lines at 108 px,
+# the last one ≈ 567-664, so her hair takes at most its bottom quarter.
+B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="left:-30px; top:470px; font-size:108px">'
          u'Що AI-монтаж<br>робить погано?</div>')
 g.matte("b1", 0.0, 4.2)
-js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (0.05, S(u"ви", 3.9) - 0.1))
+js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (0.05, S(u"і ви", 3.9) - 0.1))
 g.sfx("whoosh-short", 0.05)
 
 # 2 · ABOVE — problem 1: «довгі емоційні відео» ------------------------------------
@@ -101,7 +101,7 @@ js(u'''
   draw("r1", %(r)s, .35);
   erase("L1", %(e)s); erase("r1", %(e)s);
 ''' % {"l": "%.3f" % (t_56 - 0.35), "a": "%.3f" % (t_tryoh - 0.6), "q": "%.3f" % (t_dumku - 0.1),
-       "x": "%.3f" % (t_podil - 0.35), "r": "%.3f" % (t_na2 - 0.75), "e": "%.3f" % h1b})
+       "x": "%.3f" % (t_podil - 0.35), "r": "%.3f" % (t_podil - 0.05), "e": "%.3f" % h1b})
 g.sfx("whoosh-short", h1a); g.sfx("click-soft", t_56 - 0.35); g.sfx("click-soft", t_tryoh - 0.1)
 g.sfx("click", t_dumku); g.sfx("pop", t_na2 - 0.1)
 
@@ -252,17 +252,17 @@ js(u'''
   sketch("v2", "skP"); box("v2", 60, 320, 430, 130, {seed: 3, fill: true});
   label("v2", 275, 400, "нарізане відео", {size: 46});
   draw("v2", %(v)s);
-  sketch("k2", "skP"); arrow("k2", 500, 385, 700, 385, {seed: 5, bend: -.12});
-  box("k2", 710, 320, 290, 130, {seed: 7}); label("k2", 855, 403, "Клод", {size: 58});
-  draw("k2", %(k)s);
+  sketch("k2", "skP"); box("k2", 710, 320, 290, 130, {seed: 7}); label("k2", 855, 403, "Клод", {size: 58});
+  sketch("k3", "skP"); arrow("k3", 500, 385, 700, 385, {seed: 5, bend: -.12});
+  draw("k3", %(v)s + .55); draw("k2", %(k)s);
   sketch("w2", "skP"); arrow("w2", 840, 462, 610, 588, {seed: 9, bend: .15});
   draw("w2", %(w)s);
-''' % {"v": "%.3f" % (h2a + 0.5), "k": "%.3f" % (t_viddayu - 0.35), "w": "%.3f" % (t_dor - 0.55)})
+''' % {"v": "%.3f" % (h2a + 0.3), "k": "%.3f" % (h2a + 0.95), "w": "%.3f" % (t_dor - 0.55)})
 for oid, x, txt, t in OUT:
     js(u'  sketch("%s", "skP"); box("%s", %d, 600, 205, 100, {seed: %d}); label("%s", %d, 664, "%s", {size: 40}); draw("%s", %.3f, .3);'
        % (oid, oid, x, 11 + x % 17, oid, x + 102, txt, oid, t - 0.1))
     g.sfx("click-soft", t - 0.1)
-js(u'  ' + u" ".join(u'erase("%s", %.3f);' % (n, h2b) for n in [u"v2", u"k2", u"w2"] + [o[0] for o in OUT]))
+js(u'  ' + u" ".join(u'erase("%s", %.3f);' % (n, h2b) for n in [u"v2", u"k2", u"k3", u"w2"] + [o[0] for o in OUT]))
 g.sfx("whoosh-short", h2a)
 
 # 10 · MEME — «батя, я стараюсь» on «це додаткова робота і час» --------------------------
@@ -310,7 +310,7 @@ g.sfx("pop", t_nizh - 0.1); g.sfx("click", t_300 - 0.05); g.sfx("notification", 
 
 # 13 · BEHIND — «найкраще» -------------------------------------------------------------
 t_nk, e_nk = S(u"найкраще,", 81.6), E(u"найкраще,", 81.6)
-B.append(u'        <div id="bw2" class="big hid" data-layout-allow-occlusion style="top:400px; font-size:200px">найкраще</div>')
+B.append(u'        <div id="bw2" class="big hid" data-layout-allow-occlusion style="top:470px; font-size:200px">найкраще</div>')
 g.matte("b2", round(t_nk - 0.7, 3), round(E(u"блогом.", 82.9) - t_nk + 1.0, 3))
 js(u'  rise("#bw2", %.3f); sink("#bw2", %.3f);' % (t_nk - 0.45, E(u"блогом.", 82.9) - 0.05))
 g.sfx("whoosh-short", t_nk - 0.45)
