@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from gstyle import G, Words, load_caps, mark  # noqa: E402
 
 NN = "79"
-DUR = 105.617          # (3169 plate frames - 0.5) / 30, floored
+DUR = 104.350          # (3131 plate frames - 0.5) / 30, floored (first «якщо в тебе є» attempt cut 2026-12-03)
 g = G(dur=DUR, reel=NN)
 g.PANEL_TOP = 640      # panel captions: glyphs end ≈ 732, her pushed hair at ≈ 780 (in) / 835 (base)
 
@@ -45,6 +45,14 @@ CAPS = load_caps(NN, FIX)
 for c in CAPS:
     if c["w"] == u"Просто" and abs(c["s"] - 81.3) > 1:
         c["w"] = u"просто"
+# her restart «Якщо в тебе є питання» (2026-12-03 fix): the first attempt is cut, and the
+# restart's first words sit in a word-free hold clip (whisper merged both attempts), so
+# they go back in by hand
+for i, c in enumerate(CAPS):
+    if c["w"].startswith(u"питання") and c["s"] > 99:
+        CAPS[i:i] = [{"w": w, "s": a, "e": b, "src": "hand"} for w, a, b in
+                     [(u"Якщо", 99.36, 99.56), (u"в", 99.56, 99.62), (u"тебе", 99.62, 99.80), (u"є", 99.80, 100.05)]]
+        break
 W = Words(CAPS)
 S, E = W.s, W.e
 g.cta_start = S(u"Якщо", 99.3)
@@ -242,7 +250,7 @@ js(u'''
 g.sfx("whoosh-short", h1a); g.sfx("click-soft", t_nab); g.sfx("pop", t_zast - 0.1)
 
 # 7 · CTA — «Пиши питання в коментарі» pill in the subtitle band -----------------------------
-t_pyshy = S(u"пиши", 103.2)
+t_pyshy = S(u"пиши", 101.94)
 F.append(u'''        <div id="ctp" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
              font-size:46px; padding:28px 56px">Пиши питання в коментарі</div>''')
 js(u'  pop("#ctp", %.3f);' % (t_pyshy - 0.1))
