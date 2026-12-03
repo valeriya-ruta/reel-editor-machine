@@ -585,9 +585,15 @@ class G(object):
                 continue
             on_panel = any(a <= w["s"] < b for a, b in half)
             ink = on_panel or any(a <= w["s"] < b for a, b in full)
+            st = []
+            if on_panel:
+                st.append("top:%dpx" % self.PANEL_TOP)
+            fs = cap_size(w["w"].upper())        # her note 2026-12-03: long words ran off the screen
+            if fs < 90:
+                st.append("font-size:%dpx" % fs)
             H.append('<div class="wc%s" id="w%d"%s>%s</div>' % (
                 " inv" if ink else "", i,
-                (' style="top:%dpx"' % self.PANEL_TOP) if on_panel else "", esc(w["w"].upper())))
+                (' style="%s"' % "; ".join(st)) if st else "", esc(w["w"].upper())))
             J.append('  tl.set("#w%d", {autoAlpha: 1}, %.3f); tl.set("#w%d", {autoAlpha: 0}, %.3f);'
                      % (i, w["s"], i, w["e"]))
         if ws:
@@ -711,6 +717,26 @@ class Words(object):
     def e(self, word, near):
         return self.hit(word, near)["e"]
 
+
+
+# -- caption fit (her note 2026-12-03, reel 77: «СУПЕРПРОАКТИВНОСТІ:» ran off both edges) --
+# One word per caption at 90 px Product Sans Black; a long word is scaled down so it fits
+# CAP_MAX px (inside the safe box, clear of the left edge and the right action column).
+CAP_MAX = 780
+_CAP_FONT = []
+
+
+def cap_size(word, base=90):
+    if not _CAP_FONT:
+        try:
+            from PIL import ImageFont
+            here = os.path.dirname(os.path.abspath(__file__))
+            _CAP_FONT.append(ImageFont.truetype(os.path.join(here, "..", "assets", "fonts", "ProductSans-Black.woff"), base))
+        except Exception:
+            _CAP_FONT.append(None)
+    f = _CAP_FONT[0]
+    width = f.getlength(word) * 0.985 if f else len(word) * 0.62 * base   # letter-spacing -0.015em
+    return base if width <= CAP_MAX else int(base * CAP_MAX / width)
 
 def load_caps(nn, fix=None):
     """captions.json for reel nn, with a FIX dict applied (whisper's mangling
