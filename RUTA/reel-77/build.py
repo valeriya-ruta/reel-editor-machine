@@ -90,6 +90,32 @@ g.matte("b1", 0.0, round(t_skaz + 0.3, 3))
 js(u'  sink("#bw1", %.3f);' % (t_skaz - 0.2))
 BLACKOUT.append((S(u"Claude", 2.50) - 0.03, E(u"Duet,", 2.72)))     # the cover says «Claude Duet» as she does
 
+# 1b · ABOVE — the app itself, her ask 2026-12-03: its real icon (App Store artwork,
+# 1024 px) and its name in a Claude-like serif. Lands on «Claude Duet — це новий
+# застосунок від Claude» and once more on «Якщо в тебе вже був Claude Duet».
+EXTRA += u"""
+    @font-face { font-family: "DuetSerif"; src: url("assets/fonts/SourceSerif4-600.ttf"); font-weight: 600; }
+    .duet { position: absolute; left: 0; right: 0; margin: auto; top: 300px; width: max-content;
+            display: flex; align-items: center; gap: 26px; }
+    .duet img { width: 150px; height: 150px; border-radius: 34px; display: block;
+                box-shadow: 0 2px 6px rgba(20,12,12,.18), 0 16px 40px rgba(20,12,12,.28); }
+    .duet .nm { font-family: "DuetSerif", Georgia, serif; font-weight: 600; font-size: 92px; color: #fff;
+                letter-spacing: -0.02em; line-height: 1; overflow: hidden; padding: 6px 4px 12px 0;
+                text-shadow: 0 6px 30px rgba(20,12,12,.35), 0 2px 8px rgba(20,12,12,.25); }
+    .duet .nm span { display: inline-block; }
+"""
+def duet(i, t0, t1):
+    F.append(u'        <div id="du%d" class="duet hid"><img src="assets/claude-duet.png" alt=""><div class="nm"><span>Claude Duet</span></div></div>' % i)
+    js(u'''
+  tl.set("#du%(i)d", {autoAlpha: 1}, %(a).3f);
+  tl.fromTo("#du%(i)d img", {scale: .2, rotation: -25, autoAlpha: 0}, X({scale: 1, rotation: 0, autoAlpha: 1, duration: .6, ease: "back.out(1.7)"}), %(a).3f);
+  tl.fromTo("#du%(i)d .nm span", {xPercent: -105}, X({xPercent: 0, duration: .55, ease: "power3.out"}), %(a).3f + .22);
+  tl.to("#du%(i)d", {autoAlpha: 0, y: -40, duration: .35, ease: "power2.in"}, %(b).3f);
+''' % {"i": i, "a": t0, "b": t1})
+    g.sfx("pop", t0)
+duet(1, S(u"Claude", 7.25) - 0.05, E(u"проактивним.", 12.45) + 0.15)
+duet(2, S(u"Claude", 214.2) - 0.05, E(u"вражніми,", 216.3) - 0.1)
+
 # 2 · MEME — 62 «грандіозна робота, але вийшло погано» on «реалізація фігова» ----------
 t_fig = S(u"фігова.", 48.21) + 0.70     # its caption end runs on over the held second; the word itself is ~0.7 s
 t_m = t_fig
