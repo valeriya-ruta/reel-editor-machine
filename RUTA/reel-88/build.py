@@ -70,6 +70,43 @@ g.sfx("whoosh-short", 0.15)
 # 2 · MEME — «шо за хуйня» on «Це скам! Це фігня.» -----------------------------------
 g.meme(F, J, "63", E(u"фігня.", 12.54) + 0.05, dur=1.1)
 
+# 2a · FULL — the fake «swarm» program itself (her ask, 2026-12-03): the real reel she
+# found (instagram.com/reel/DfzgdWVzOpy, 12.0-17.2 s, cropped 1.5x onto the laptop so
+# the coloured cursors read), full screen while she describes it; she stays in the
+# lower-left corner as her own cut-out, still talking. Captions run on top.
+s0 = S(u"І", 6.30) - 0.12
+s1 = E(u"нарізають.", 10.30) + 0.25
+g.mattes.append(
+    u'      <video id="igclip" class="plate" src="assets/swarm-clip.mp4"\n'
+    u'             data-start="%.3f" data-duration="%.3f" data-media-start="0"\n'
+    u'             muted playsinline></video>' % (s0, s1 - s0))
+g.matte("pip", round(s0, 3), round(s1 - s0, 3))
+g.mattes[-1] = g.mattes[-1].replace(u'class="plate matte"', u'class="plate pip"')
+EXTRA += u"""
+    #igclip { opacity: 0; }
+    .pip { opacity: 0;
+           filter: drop-shadow(0 10px 28px rgba(0,0,0,.45)); }
+    .proof { position: absolute; left: 0; right: 0; margin: auto; top: 880px; width: 860px;
+             border-radius: 28px; background: #fff; padding: 10px;
+             box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 14px 40px rgba(36,25,25,.22); }
+    .proof img { display: block; width: 100%; border-radius: 20px; }
+"""
+js(u'''
+  tl.fromTo("#igclip", {opacity: 0, scale: 1.06}, X({opacity: 1, scale: 1, duration: .35, ease: "power2.out"}), %(a).3f);
+  gsap.set("#matte-pip", {transformOrigin: "0%% 100%%", x: 24, y: -360, scale: .42});
+  tl.fromTo("#matte-pip", {opacity: 0, y: -320}, X({opacity: 1, y: -360, duration: .4, ease: "back.out(1.4)"}), %(a).3f + .1);
+  tl.to("#igclip", {opacity: 0, duration: .25, ease: "power1.in"}, %(b).3f - .25);
+  tl.to("#matte-pip", {opacity: 0, duration: .2, ease: "power1.in"}, %(b).3f - .25);
+''' % {"a": s0, "b": s1})
+g.sfx("whoosh-short", s0)
+
+# 2b · PROOF — its real name, her screenshot of the store page (her ask, 2026-12-03) --
+p0 = S(u"виведу", 18.00) - 0.1
+p1 = S(u"Але", 19.80) - 0.15
+F.append(u'        <div id="proof" class="proof hid"><img src="assets/swarm-rebuild.jpg" alt=""></div>')
+js(u'  pop("#proof", %.3f); sink("#proof", %.3f);' % (p0, p1))
+g.sfx("pop", p0)
+
 # 3 · SHUFFLE — what it is NOT: офіційна інтеграція / конектор / MCP, each struck ------
 t_of, t_kon, t_mcp, t_tak = S(u"Офіційної", 22.10), S(u"конектора,", 25.76), S(u"MCP,", 26.80), E(u"такого.", 27.80)
 SH1 = [(u"of", u"<s>офіційна інтеграція</s>", t_of - 0.05, E(u"немає.", 24.93) - 0.35),

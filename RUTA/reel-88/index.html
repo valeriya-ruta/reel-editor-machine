@@ -141,6 +141,14 @@
     .shuf .chip .mark { color: #241919; }
     .shuf .chip b { font-weight: 700; color: #7A1424; }
 
+    #igclip { opacity: 0; }
+    .pip { opacity: 0;
+           filter: drop-shadow(0 10px 28px rgba(0,0,0,.45)); }
+    .proof { position: absolute; left: 0; right: 0; margin: auto; top: 880px; width: 860px;
+             border-radius: 28px; background: #fff; padding: 10px;
+             box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 14px 40px rgba(36,25,25,.22); }
+    .proof img { display: block; width: 100%; border-radius: 20px; }
+
     #cover { background: radial-gradient(120% 80% at 50% 35%, #FFFFFF 0%, #F6EFEF 70%, #F1E7E7 100%); }
     #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2200px; }
     #win { position: absolute; left: 0; top: 0; width: 800px; height: 540px; background: #FFFFFF;
@@ -196,6 +204,12 @@
       <video id="matte-b1" class="plate matte" src="assets/mattes/b1.webm"
              data-start="0.000" data-duration="3.033" data-media-start="0"
              muted playsinline></video>
+      <video id="igclip" class="plate" src="assets/swarm-clip.mp4"
+             data-start="6.180" data-duration="5.122" data-media-start="0"
+             muted playsinline></video>
+      <video id="matte-pip" class="plate pip" src="assets/mattes/pip.webm"
+             data-start="6.167" data-duration="5.167" data-media-start="0"
+             muted playsinline></video>
       <video id="matte-b2" class="plate matte" src="assets/mattes/b2.webm"
              data-start="130.833" data-duration="1.933" data-media-start="0"
              muted playsinline></video>
@@ -207,6 +221,7 @@
              muted playsinline></video>
       <div id="front" class="L">
         <div id="mm1" class="meme c hid"><img src="assets/memes/63-fish-sho-za-khujnia.jpg"></div>
+        <div id="proof" class="proof hid"><img src="assets/swarm-rebuild.jpg" alt=""></div>
         <div id="shof" class="shuf hid"><span class="chip"><s>офіційна інтеграція</s></span></div>
         <div id="shko" class="shuf hid"><span class="chip"><s>конектор</s></span></div>
         <div id="shmc" class="shuf hid"><span class="chip"><s>MCP</s></span></div>
@@ -1155,6 +1170,14 @@
   rise("#bw1", 0.150); sink("#bw1", 4.499);
   tl.fromTo("#mm1", {autoAlpha: 0, scale: .72, rotation: -7.5}, X({autoAlpha: 1, scale: 1, rotation: -2.5, duration: .28, ease: POP}), 13.098);
   tl.to("#mm1", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, 14.018);
+
+  tl.fromTo("#igclip", {opacity: 0, scale: 1.06}, X({opacity: 1, scale: 1, duration: .35, ease: "power2.out"}), 6.180);
+  gsap.set("#matte-pip", {transformOrigin: "0% 100%", x: 24, y: -360, scale: .42});
+  tl.fromTo("#matte-pip", {opacity: 0, y: -320}, X({opacity: 1, y: -360, duration: .4, ease: "back.out(1.4)"}), 6.180 + .1);
+  tl.to("#igclip", {opacity: 0, duration: .25, ease: "power1.in"}, 11.302 - .25);
+  tl.to("#matte-pip", {opacity: 0, duration: .2, ease: "power1.in"}, 11.302 - .25);
+
+  pop("#proof", 17.856); sink("#proof", 19.650);
   shuffle(["#shof", "#shko", "#shmc"], [22.050, 25.664, 26.754], 28.532);
   tl.fromTo("#shof s", {"--k": 0}, X({"--k": 1, duration: .3, ease: "power2.out"}), 24.989);
   tl.fromTo("#shko s", {"--k": 0}, X({"--k": 1, duration: .3, ease: "power2.out"}), 26.519);
