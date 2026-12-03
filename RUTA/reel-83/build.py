@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from gstyle import G, Words, load_caps, mark  # noqa: E402
 
 NN = "83"
-DUR = 78.55            # (2357 plate frames - 0.5) / 30, floored
+DUR = 78.217           # (2347 plate frames - 0.5) / 30, floored (end re-cut 2026-12-03)
 g = G(dur=DUR, reel=NN)
 g.PANEL_TOP = 730
 
@@ -38,7 +38,7 @@ FIX = {
 CAPS = load_caps(NN, FIX)
 W = Words(CAPS)
 S, E = W.s, W.e
-g.cta_start = S(u"Тому", 67.97)
+g.cta_start = S(u"Якщо", 67.97)
 
 B, P, F, C, J = [], [], [], [], []
 BLACKOUT, PLACE, HALF = [], [], []
