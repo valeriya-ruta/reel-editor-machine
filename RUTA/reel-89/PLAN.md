@@ -10,7 +10,7 @@ summary (insta-1201-174211), zoom to Followers / Net followers +142 on «рос�
 (insta-1201-174244 / 174253 / 174312), zoom to Views on «аналітику», fanned on «каналів» →
 shuffle «3 акаунти» → «10 постів у кожен» → meme «ніхуя собі» on «дуже щедро» → the steps through one
 slot (2 Tone of Voice, 3 Сценарист, 4 Дизайн-система, 5 Монтаж у Клоді, 6 Рутина щотижня) →
-Threads → Fathom → meme «боже поможи» on «я нічого не розумію» → behind «Рута» → HALF: Рута + Buffer +
+Threads → Fathom → meme «боже поможи» on «я нічого не розумію» → behind RUTA lockup (app icon + «RUTA») → HALF: RUTA + Buffer +
 Клод, circled on «Це все! Три додатки» → CTA pill «Пиши «+»» above her head.
 
 ## Beats
@@ -26,8 +26,8 @@ Threads → Fathom → meme «боже поможи» on «я нічого не 
 | 34.0–62.9 | above (shuffle) | steps 2–6, each on its word |
 | 65.5–77.5 | above (shuffle) | Threads → Fathom (marks) |
 | 82.6–83.7 | meme | **46** «боже поможи» |
-| 85.0–88.8 | behind (matte b2) | «Рута», 240 px |
-| 90.1–95.0 | HALF (matte half1) | Рута · Buffer · Клод boxes on their words, red ellipse round all three on «Це все!» |
+| 85.0–88.8 | behind (matte b2) | RUTA lockup: her app icon (176 px, radius 26 %) + «RUTA» Product Sans Bold 168 px, letter-spacing .14em (her note 2026-12-03) |
+| 90.1–95.0 | HALF (matte half1) | RUTA · Buffer · Клод boxes on their words, red ellipse round all three on «Це все!» |
 | 98.2–end | above (pill) | «Пиши «+»» |
 
 ## Memes (2 of max 3)

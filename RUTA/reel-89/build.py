@@ -10,7 +10,7 @@ screenshots fanned, zoom to Views on «аналітику» -> shuffle «3 ак�
 «по 10 постів» -> meme «ніхуя собі» on «дуже щедро» -> the setup steps through
 one slot (Tone of Voice, сценарист, дизайн-система, монтаж, рутина) -> Threads /
 Fathom through the slot -> meme «боже поможи» on «я нічого не розумію» ->
-behind «Рута» -> HALF: Рута + Buffer + Клод, circled on «Це все! Три додатки»
+behind RUTA lockup -> HALF: RUTA + Buffer + Клод, circled on «Це все! Три додатки»
 -> CTA pill «Пиши +».
 
 usage: python3 build.py   (then: sh work/b1021/mattes.sh 89; python3 tools/sfx.py mix 89)
@@ -34,6 +34,7 @@ FIX = {
     u"ідею,": u"ідеї,", u"це і": u"це і є", u"консертацій": u"консультацій,",
     u"більше": u"більшість", (u"з", 83.4): None, u"Ціп": u"Це", u"ця!": u"все!", (u"три", 94.6): u"Три", u"завдяки": u"завдяки якій",
     (u"з цим", 97.2): None, u"якогось": u"якої", u"процес.": u"процес.",
+    u"Рута.": u"RUTA.",          # her app's name is RUTA, in English caps (her note 2026-12-03)
 }
 CAPS = load_caps(NN, FIX)
 W = Words(CAPS)
@@ -178,9 +179,21 @@ for _, _, t in SH2:
 # 8 · MEME — «боже поможи» on «я нічого не розумію» ----------------------------------------
 g.meme(F, J, "46", E(u"не розумію»,", 81.9) + 0.05, dur=1.1)
 
-# 9 · BEHIND — «Рута», her app -----------------------------------------------------------
-t_ruta = S(u"Рута.", 85.2)
-B.append(u'        <div id="bw2" class="big hid" data-layout-allow-occlusion style="top:300px; font-size:240px">Рута</div>')
+# 9 · BEHIND — the RUTA lockup (her real logo, ruta.media/ruta-app): app icon + «RUTA» ----
+# her note 2026-12-03: the app is RUTA in English caps, shown as the site sets it —
+# Product Sans Bold 700, letter-spacing .14em, white; the 192 px icon shown at <= 190 px.
+t_ruta = S(u"RUTA.", 85.2)
+B.append(u'        <div id="bw2" class="big hid lockup" data-layout-allow-occlusion style="top:330px">'
+         u'<img src="assets/ruta-app.png" alt=""><span>RUTA</span></div>')
+EXTRA += u"""
+    @font-face { font-family: "ProductSansB"; font-weight: 700; font-display: block;
+                 src: url("assets/fonts/ProductSans-Bold.ttf") format("truetype"); }
+    .lockup { display: flex; align-items: center; justify-content: center; gap: 38px; }
+    .lockup img { width: 176px; height: 176px; border-radius: 26%; flex: none;
+                  box-shadow: 0 6px 24px rgba(36,25,25,.18); }
+    .lockup span { font-family: "ProductSansB", "Google Sans", sans-serif; font-weight: 700;
+                   font-size: 168px; letter-spacing: .14em; line-height: 1; margin-right: -.14em; }
+"""
 g.matte("b2", round(t_ruta - 0.6, 3), 4.6)
 js(u'  rise("#bw2", %.3f); sink("#bw2", %.3f);' % (t_ruta - 0.15, t_ruta + 3.6))
 g.sfx("whoosh-short", t_ruta - 0.15)
@@ -191,7 +204,7 @@ h1b = E(u"додатки.", 94.9) + 0.15
 HALF.append((h1a, h1b))
 t_buf, t_klod, t_tse = S(u"Buffer", 91.0), S(u"Клоді.", 93.5), S(u"Це", 94.0)
 js(u'''
-  sketch("a1", "skP"); box("a1", 60, 400, 280, 130, {seed: 3, fill: true}); label("a1", 200, 483, "Рута", {size: 58});
+  sketch("a1", "skP"); box("a1", 60, 400, 280, 130, {seed: 3, fill: true}); label("a1", 200, 483, "RUTA", {size: 58});
   sketch("a2", "skP"); box("a2", 400, 400, 280, 130, {seed: 7}); label("a2", 540, 483, "Buffer", {size: 56});
   sketch("a3", "skP"); box("a3", 740, 400, 280, 130, {seed: 9}); label("a3", 880, 483, "Клод", {size: 58});
   sketch("p1", "skP"); label("p1", 370, 485, "+", {size: 64}); label("p1", 710, 485, "+", {size: 64});
