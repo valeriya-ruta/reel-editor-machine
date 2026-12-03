@@ -114,7 +114,7 @@ def duet(i, t0, t1):
 ''' % {"i": i, "a": t0, "b": t1})
     g.sfx("pop", t0)
 duet(1, S(u"Claude", 7.25) - 0.05, E(u"проактивним.", 12.45) + 0.15)
-duet(2, S(u"Claude", 214.2) - 0.05, E(u"вражніми,", 216.3) - 0.1)
+duet(2, S(u"Claude", 214.2) - 0.05, E(u"враженнями,", 216.3) - 0.1)
 
 # 2 · MEME — 62 «грандіозна робота, але вийшло погано» on «реалізація фігова» ----------
 t_fig = S(u"фігова.", 48.21) + 0.70     # its caption end runs on over the held second; the word itself is ~0.7 s
