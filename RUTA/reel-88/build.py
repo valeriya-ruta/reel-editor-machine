@@ -86,7 +86,7 @@ EXTRA += u"""
     #igclip { opacity: 0; }
     .pip { opacity: 0;
            filter: drop-shadow(0 10px 28px rgba(0,0,0,.45)); }
-    .proof { position: absolute; left: 0; right: 0; margin: auto; top: 880px; width: 860px;
+    .proof { position: absolute; left: 0; right: 0; margin: auto; top: 300px; width: 640px;
              border-radius: 28px; background: #fff; padding: 10px;
              box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 14px 40px rgba(36,25,25,.22); }
     .proof img { display: block; width: 100%; border-radius: 20px; }
