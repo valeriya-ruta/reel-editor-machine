@@ -6,8 +6,10 @@ browsing the images. Captions are transcribed exactly as burned into the image.
 
 ## Rules for placing one (her rules, updated 2026-11-23)
 
-- **Comic relief, after the beat lands.** A meme reacts to the line she just said; don't cover a
-  line she is still in the middle of. About 1-1.4 s: a quick pop in (0.28 s), a quick drop out.
+- **Support the text, not a reaction after it (her change, 2026-12-04).** The meme comes up
+  *while she is saying* the line it fits, so it backs up her words, not a beat after them. Keep it
+  on screen longer than before, because at 1-1.4 s nobody could see it: hold it for the whole phrase
+  it supports. Quick pop in (0.28 s), quick drop out.
 - **Max 3 per reel** (counted as images). **Two at once is allowed** (a pair, slots `l` + `r` in
   `g.meme`), but only when it really makes sense AND there is a long break between animations
   (no behind-me word, card, half or full screen for a few seconds either side).
@@ -21,7 +23,11 @@ browsing the images. Captions are transcribed exactly as burned into the image.
   Use the sharper copy (01, 57, 62); the other is a spare.
 - Image sizes are mixed (320 px up to ~1200 px). The small ones (01, 02, 37) get blurry in the
   full slot: give them slot `l`/`r` or skip them.
-- In the build: `g.meme(F, J, "42", t_word_end + 0.1, dur=1.2)`, from `tools/gstyle.py`. It copies the file
+- **Keep clear of her face and the subtitles (her change, 2026-12-04).** Avoid the face; a meme can
+  sit in a corner or anywhere else, but it must never cover the subtitles or her face.
+- **Show the image exactly as uploaded (her change, 2026-12-04).** No white border, no rounded
+  corners, no skew or tilt: keep it straight and unchanged.
+- In the build: `g.meme(F, J, "42", t_phrase_start, dur=<the whole phrase>)`, from `tools/gstyle.py`. It copies the file
   into `reel-NN/assets/memes/` and refuses a 4th meme, one touching the CTA, or a stray overlap.
 
 ## Index
