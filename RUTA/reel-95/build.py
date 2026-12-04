@@ -73,7 +73,7 @@ g.mattes.append(
 g.matte("pip", round(T0, 3), round(T1 - T0, 3))
 g.mattes[-1] = g.mattes[-1].replace(u'class="plate matte"', u'class="plate pip"')
 js(u'''
-  gsap.set("#matte-pip", {transformOrigin: "0%% 0%%", x: 40, y: 114, scale: .38});
+  gsap.set("#matte-pip", {transformOrigin: "0%% 100%%", x: 40, y: -420, scale: .38});
   tl.fromTo("#phoneb", {opacity: 0, y: 60, scale: .96}, X({opacity: 1, y: 0, scale: 1, duration: .5, ease: "power3.out"}), %(a).3f);
   tl.fromTo("#scr", {opacity: 0, y: 60, scale: .96}, X({opacity: 1, y: 0, scale: 1, duration: .5, ease: "power3.out"}), %(a).3f);
   tl.fromTo("#matte-pip", {opacity: 0}, X({opacity: 1, duration: .35, ease: "power2.out"}), %(a).3f + .25);
