@@ -361,16 +361,16 @@ JS = r"""
 
 
 MEME_CSS = """
-    /* comic-relief memes (assets/memes/MEMES.md): a white-framed sticker over her footage,
-       under the captions. c = one big, l / r = a pair. Inside the no-go zones' margins. */
+    /* comic-relief memes (assets/memes/MEMES.md): the image exactly as uploaded over her
+       footage, under the captions: no border, no rounded corners, no tilt (her note 2026-12-04).
+       c = one big, l / r = a pair. Inside the no-go zones' margins. */
     .meme { position: absolute; display: flex; align-items: center; justify-content: center; }
-    .meme img { display: block; max-width: 100%; max-height: 100%; border: 10px solid #fff;
-                border-radius: 30px; box-shadow: 0 2px 6px rgba(20,12,12,.18), 0 18px 46px rgba(20,12,12,.28); }
+    .meme img { display: block; max-width: 100%; max-height: 100%; }
     .meme.c { left: 180px; top: 330px; width: 720px; height: 900px; }
     .meme.l { left: 100px; top: 400px; width: 400px; height: 500px; }
     .meme.r { left: 500px; top: 560px; width: 400px; height: 500px; }
 """
-MEME_SLOTS = {"c": -2.5, "l": -4.0, "r": 3.0}      # slot -> resting tilt, degrees
+MEME_SLOTS = {"c", "l", "r"}                        # straight, never tilted
 MEME_MAX = 3                                        # images per reel (her rule 2026-11-23)
 
 
@@ -383,14 +383,15 @@ class G(object):
         self.cta_start = None      # set to the CTA line's start: no meme may touch it
 
     # -- comic relief (assets/memes/MEMES.md for what to pick) ----------------
-    def meme(self, front, js, num, t, dur=1.1, slot="c", tilt=None, sfx="pop"):
+    def meme(self, front, js, num, t, dur=1.1, slot="c", sfx="pop"):
         """Put meme `num` (its NN in MEMES.md, e.g. "42") on screen at t for dur s.
 
         Her rules (2026-11-23): at most MEME_MAX per reel; two at once only as a
         pair (slot "l" + "r", the same t) and only when the stretch around it is
         free of other animations — that part is YOUR call, check the beat table;
         never on the CTA (set g.cta_start); first 3 s is allowed; profanity is
-        allowed. `front` / `js` are the build's F / J lists."""
+        allowed. Start it while she says the line it supports and hold it for the
+        whole phrase (2026-12-04), off her face and the captions. `front` / `js` are the build's F / J lists."""
         if len(self.memes) >= MEME_MAX:
             raise ValueError("meme %s: that is already %d memes; her cap is %d per reel" % (num, len(self.memes), MEME_MAX))
         if slot not in MEME_SLOTS:
@@ -410,13 +411,12 @@ class G(object):
         src = os.path.basename(files[0])
         slot_ids = sum(1 for m in self.memes) + 1
         sid = "mm%d" % slot_ids
-        rest = MEME_SLOTS[slot] if tilt is None else tilt
         self.memes.append((src, t, t + dur))
         self._slot_log = getattr(self, "_slot_log", {})
         self._slot_log[round(t, 2)] = slot
         front.append(u'        <div id="%s" class="meme %s hid"><img src="assets/memes/%s"></div>' % (sid, slot, src))
-        js.append(u'  tl.fromTo("#%s", {autoAlpha: 0, scale: .72, rotation: %.1f}, X({autoAlpha: 1, scale: 1, rotation: %.1f, duration: .28, ease: POP}), %.3f);'
-                  % (sid, rest - 5, rest, t))
+        js.append(u'  tl.fromTo("#%s", {autoAlpha: 0, scale: .72}, X({autoAlpha: 1, scale: 1, duration: .28, ease: POP}), %.3f);'
+                  % (sid, t))
         js.append(u'  tl.to("#%s", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, %.3f);' % (sid, t + dur - 0.18))
         if sfx:
             self.sfx(sfx, t)

@@ -33,10 +33,14 @@ reel pick **1-3 moments** (cap 3 images) where a meme *is* the feeling of what s
 don't ship a reel with none unless truly nothing fits.
 
 - `g.cta_start = <the CTA line's first word time>` right after `g = G(...)`; then
-  `g.meme(F, J, "42", t, dur=1.2)` per meme (`slot="l"` + `slot="r"` at the same `t` for a pair).
+  `g.meme(F, J, "42", t, dur=<whole phrase>)` per meme (`slot="l"` + `slot="r"` at the same `t` for a pair).
   The kit refuses a 4th image, one touching the CTA, or an unplanned overlap, and
   copies the files into `reel-NN/assets/memes/`.
-- Place it just after the word/phrase it reacts to (`E(word) + 0.1`), never mid-line.
+- Place it *while* she says the word/phrase it supports (start at the phrase's first word, hold for the
+  whole phrase): it supports the text, it is not a reaction after it. Keep it on longer than the old
+  1-1.4 s, which was too short to see (her change, 2026-12-04).
+- Keep it off her face and off the subtitles (a corner or anywhere else is fine). Show the image
+  exactly as uploaded: no white border, no rounded corners, no skew.
 - A pair only with a long clear stretch around it. Memes sit under captions and over her footage;
   keep them off beats that already have a behind-me word, card, half or full screen.
 - First 3 s allowed if it fits; profanity allowed; English reel -> caption-free memes only.
