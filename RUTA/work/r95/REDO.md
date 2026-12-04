@@ -2,14 +2,14 @@
 
 She did not like v1. Rebuild the layout; keep the cut, speed map and captions alignment.
 Source: raw camera /home/user/raw-1203/20261203_120415.mp4, screen /home/user/raw-1203/screen.mp4
-(Drive folder 1cBVnnqEUh72oEOCzRq-v2YUjzh4tyflv has only these two files — no separate screenshot).
+(Stats screenshot is in app-screenshots/b1202, see 2.)
 
 1. **0 → ~23.4 s: her, full screen** (talking head), no screen, until «…як це зробити.».
 2. **Proof of the reel that worked**: when she says «всі рілси, які в мене спрацювали … OpenRouter … класно
-   залетів, як бачите» (~25–36 s), show the Instagram stats of that reel: ~8,400 views, 71 follows.
-   Take it from the screen recording (the insights screen, ~25–36 s) as a still, crop to the reel + numbers,
-   card style like reel 88's proof (rounded, shadow), numbers highlighted. If the numbers aren't in the
-   recording, ask her for the screenshot instead of inventing one.
+   залетів, як бачите» (~25–36 s), show HER screenshot `app-screenshots/b1202/insta-1201-174244.jpg`
+   (IG insights: 8,425 views, 6,534 viewers, 24s avg watch, 71 follows, + 193/11/2/124/375 row).
+   Card style like reel 88's proof (rounded, shadow), pop in; highlight Views 8,425 and Follows 71
+   (ring/marker). This is the exact screenshot she picked — use it, don't take one from the recording.
 3. **Screen parts layout — NO matte cut-out** (she hates the halo/background showing through).
    Screen recording big and fully visible; her in a **small circle** (circular crop of the raw camera,
    white ring, ~300–340 px) at the bottom, tutorial style. The circle must never cover a button she taps
