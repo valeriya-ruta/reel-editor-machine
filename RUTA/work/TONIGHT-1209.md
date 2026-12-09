@@ -34,3 +34,7 @@ Keep everything else. The punch-ins stay removed.
 2. Punch-in zooms: her eyes stay at the same screen height in and out of a zoom (anchor the zoom on the
    eye line, no vertical jump). Check one zoom pair.
 3. Keep the length ≤180 s. Everything else stays.
+
+## All reels: NEVER cut profanity (Ruta: "those are load-bearing profanities")
+Reel 97: put back «це піз*ець як страшно» (~481 s in the raw), captioned as she says it, uncensored.
+Check that 95 and 96 dropped no swear words either.
