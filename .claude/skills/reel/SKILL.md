@@ -29,6 +29,8 @@ STYLE.md is the *look*.
   `tools/phrasecaps.py` exactly (STYLE.md §2c): same look, 68 px, 3-4 words,
   gentle pause trim. Don't restyle it. One word at a time stays the default.
 - 30 fps from reel 4 onward.
+- **Never cut her profanity** ("load-bearing"), never censor it in captions, and never cut a line
+  or blur a screen "for privacy" unless she asks. Keep client names she says on camera.
 - Output: `REEL-NN.mp4` on her Desktop plus a small `REEL-NN-preview.mp4`.
 
 ## Silence
