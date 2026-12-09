@@ -9,14 +9,14 @@ def inwin(i): t=i/FPS; return any(a<=t<=b for a,b in WIN)
 B=[None]*N
 for i in range(N):
     if not inwin(i): continue
-    cand=[boxes[j] for j in range(max(0,i-3),min(N,i+4)) if boxes[j] and inwin(j)]
+    cand=[boxes[j] for j in range(max(0,i-2),min(N,i+3)) if boxes[j] and inwin(j)]
     if not cand:
         for j in range(i-1,max(-1,i-11),-1):
             if boxes[j]: cand=[boxes[j]];break
     if cand:
         x0=min(c[0] for c in cand);y0=min(c[1] for c in cand);x1=max(c[2] for c in cand);y1=max(c[3] for c in cand)
         w,h=x1-x0,y1-y0
-        B[i]=[max(0,int((x0-.10*w)*4)),max(0,int((y0-.08*h)*4)),min(W,int((x1+.10*w)*4)),min(H,int((y1+.08*h)*4))]
+        B[i]=[max(0,int((x0-.04*w)*4)),max(0,int((y0-.03*h)*4)),min(W,int((x1+.04*w)*4)),min(H,int((y1+.03*h)*4))]
 # zoom windows: (t0,t1,peak) ease in/out 0.35s
 ZW=[(25.0,27.6,1.22),(38.4,41.6,1.38)]
 def zoom(i):
@@ -48,7 +48,12 @@ while True:
     f=np.frombuffer(b,np.uint8).reshape(H,W,3).copy()
     if B[i]:
         x0,y0,x1,y1=B[i]
-        r=Image.fromarray(f[y0:y1,x0:x1]).filter(ImageFilter.GaussianBlur(30)); f[y0:y1,x0:x1]=np.asarray(r)
+        reg=f[y0:y1,x0:x1]
+        r=np.asarray(Image.fromarray(reg).filter(ImageFilter.GaussianBlur(30))).astype(np.float32)
+        hh,ww=reg.shape[:2]
+        yy=np.minimum(np.arange(hh),np.arange(hh)[::-1])[:,None]; xx=np.minimum(np.arange(ww),np.arange(ww)[::-1])[None,:]
+        a=np.clip(np.minimum(yy,xx)/24.0,0,1)[...,None]
+        f[y0:y1,x0:x1]=(r*a+reg.astype(np.float32)*(1-a)).astype(np.uint8)
     z=zoom(i)
     if z>1.001:
         cw,ch=W/z,H/z

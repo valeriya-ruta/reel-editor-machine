@@ -31,9 +31,9 @@ def js(s):
 
 
 # 1 · cover hook, her own words, first 1.6 s (readable on the 3:4 grid: y 240-1680) -----------------
-F.append(u'''        <div id="hook" class="hid" style="position:absolute; left:0; right:0; top:520px; text-align:center;">
-          <div style="display:inline-block; padding:34px 52px 40px; border-radius:44px; background:rgba(36,25,25,.82);
-               font-family:'ProductSans',sans-serif; font-weight:900; font-size:136px; line-height:1.06; letter-spacing:-0.02em;
+F.append(u'''        <div id="hook" class="hid" style="position:absolute; left:0; right:0; top:300px; text-align:center;">
+          <div style="display:inline-block; padding:26px 40px 32px; border-radius:40px; background:rgba(36,25,25,.82);
+               font-family:'ProductSans',sans-serif; font-weight:900; font-size:92px; line-height:1.08; letter-spacing:-0.02em;
                color:#fff; box-shadow:0 18px 50px rgba(36,25,25,.35)">ДЗВОНЮ В ХОЛОДНУ<br>САЛОНАМ В США</div>
         </div>''')
 js(u'  tl.fromTo("#hook", {autoAlpha: 0, scale: .86}, {autoAlpha: 1, scale: 1, duration: .22, ease: "back.out(1.7)"}, 0.0);')
@@ -46,6 +46,7 @@ F.append(u'''        <div id="card" class="hid" style="position:absolute; left:0
              font-size:150px; color:#fff; letter-spacing:-0.02em">ПІЗНІШЕ…</div>''')
 js(u'  tl.set("#card", {autoAlpha: 1}, %.3f); tl.set("#card", {autoAlpha: 0}, %.3f);' % (c0, c1))
 js(u'  tl.fromTo("#card div, #card", {scale: 1}, {scale: 1.0, duration: .01}, %.3f);' % c0)
+js(u'  tl.set("#caps", {autoAlpha: 0}, %.3f); tl.set("#caps", {autoAlpha: 1}, %.3f);' % (c0 - 0.02, c1))
 g.sfx("whoosh-short", c0 - 0.05)
 
 # 3 · memes ----------------------------------------------------------------------------------------

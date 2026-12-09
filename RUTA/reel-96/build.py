@@ -42,10 +42,8 @@ EXTRA = u"""
 
 # 1 · BEHIND — the cover hook ---------------------------------------------------------------
 t_cov = 2.7
-B.append(u'        <div id="bw1" class="big" data-layout-allow-occlusion style="top:300px; font-size:122px; line-height:1.0">Скрін → CRM:<br>показую наживо</div>')
-g.matte("b1", 0.0, t_cov + 0.5)
+F.append(u'        <div id="bw1" class="big" style="top:262px; font-size:104px; line-height:1.02">Скрін → CRM:<br>показую наживо</div>')
 js(u'  sink("#bw1", %.3f);' % t_cov)
-BLACKOUT.append((0.0, 0.0))
 
 # 2 · the slash command, rebuilt clean (no client data on it) ---------------------------------
 t_sl, e_sl = S(u"slash", 25.0), E(u"call.", 25.4)
@@ -58,8 +56,8 @@ STEPS = [(u"CRM", S(u"CRM-систему,", 38.4), 250, 320), (u"Фінанси"
          (u"Календар", S(u"в Google-календар.", 47.4), 250, 410), (u"SendPulse", S(u"SendPulse", 56.2) - 0.05, 590, 410)]
 t_end = S(u"Ось", 60.6) - 0.1
 for i, (txt, t, x, y) in enumerate(STEPS):
-    F.append(u'        <div id="st%d" class="stp hid" style="left:%dpx; top:%dpx; transform:translateX(-50%%)">'
-             u'<span class="ck"></span>%s ✓</div>'.replace(u" ✓", u"") % (i, x + 90, y, txt))
+    F.append(u'        <div id="st%d" class="stp hid" style="left:%dpx; top:%dpx; width:360px; justify-content:center">'
+             u'<span class="ck"></span>%s ✓</div>'.replace(u" ✓", u"") % (i, x + 90 - 180, y, txt))
     js(u'  pop("#st%d", %.3f);' % (i, t))
     g.sfx("pop", t)
 ids = ",".join('"#st%d"' % i for i in range(len(STEPS)))
