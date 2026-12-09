@@ -49,17 +49,18 @@ def js(s):
 EXTRA = u"""
     #bgs { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0;
            background: linear-gradient(180deg, #F4F0EB 0%, #EAE4DD 100%); }
-    #scr { position: absolute; left: 198px; top: 90px; width: 684px; height: 1481px; border-radius: 40px;
-           object-fit: fill; opacity: 0; box-shadow: 0 0 0 2px rgba(36,25,25,.08), 0 18px 50px rgba(36,25,25,.28); }
-    #cam { position: absolute; left: 380px; top: 1550px; width: 320px; height: 320px; border-radius: 50%; overflow: hidden;
+    #scr { position: absolute; left: 90px; top: 220px; width: 544px; height: 1060px; border-radius: 36px; overflow: hidden;
+           opacity: 0; box-shadow: 0 0 0 2px rgba(36,25,25,.08), 0 18px 50px rgba(36,25,25,.28); }
+    #scrv { position: absolute; left: 0; top: -50.1px; width: 544.3px; height: 1178.9px; max-width: none; object-fit: fill; }
+    #cam { position: absolute; left: 700px; top: 560px; width: 290px; height: 290px; border-radius: 50%; overflow: hidden;
            border: 9px solid #fff; box-shadow: 0 10px 34px rgba(36,25,25,.38); opacity: 0; background: #ddd; }
-    #camv { position: absolute; left: -90px; top: -330px; width: 494px; height: 879px; max-width: none; }
+    #camv { position: absolute; left: -90px; top: -330px; width: 445px; height: 791px; max-width: none; }
     .spd { position: absolute; left: 60px; top: 300px; padding: 14px 30px 14px 24px; border-radius: 40px; background: #fff;
            display: flex; align-items: center; gap: 12px;
            color: #7A1424; font-weight: 700; font-size: 52px; letter-spacing: -0.02em;
            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 10px 30px rgba(36,25,25,.2); }
     .spd svg { width: 54px; height: 54px; fill: #7A1424; }
-    .tap { position: absolute; width: 92px; height: 92px; border-radius: 50%; border: 7px solid #7A1424;
+    .tap { position: absolute; width: 76px; height: 76px; border-radius: 50%; border: 6px solid #7A1424;
            background: rgba(255,255,255,.35); box-shadow: 0 0 0 4px rgba(255,255,255,.85), 0 4px 16px rgba(36,25,25,.3); }
     .proof { position: absolute; left: 0; right: 0; margin: auto; top: 300px; width: 780px;
              border-radius: 32px; background: #fff; padding: 12px;
@@ -67,7 +68,7 @@ EXTRA = u"""
     .proof img { display: block; width: 100%; border-radius: 22px; }
     .hl { position: absolute; border: 6px solid #7A1424; border-radius: 22px; opacity: 0; }
 """
-SX, SY, SS = 198.0, 90.0, 0.9          # screen recording (760x1646) -> canvas
+SX, SY, SS = 90.0, 220.0 - 70 * 0.7162, 0.7162   # screen recording (760x1646, rows 70..1550 shown) -> canvas; safe zone 60-1020 x 220-1500
 
 # 1 · BEHIND — the cover: «Карусель з рілса?» behind her, then she is full screen until the screen part -----
 T0 = S(u"для того,", 4.5) - 0.12
@@ -81,8 +82,8 @@ BLACKOUT.append((S(u"RUTA", 4.2) - 0.03, E(u"RUTA", 4.2)))
 SECS = [(E(u"зробити.", 23.4) + 0.08, 46.85), (65.95, min(E(u"запостити.", 121.8) + 0.1, S(u"На", 122.6) - 0.04))]
 g.mattes.append(u'      <div id="bgs"></div>')
 g.mattes.append(
-    u'      <video id="scr" src="assets/screen.mp4" data-start="0" data-duration="%.3f" data-media-start="0"\n'
-    u'             muted playsinline></video>' % DUR)
+    u'      <div id="scr"><video id="scrv" src="assets/screen.mp4" data-start="0" data-duration="%.3f" data-media-start="0"\n'
+    u'             muted playsinline></video></div>' % DUR)
 g.mattes.append(
     u'      <div id="cam"><video id="camv" src="assets/base.mp4" data-start="0" data-duration="%.3f" data-media-start="0"\n'
     u'             muted playsinline></video></div>' % DUR)
@@ -102,7 +103,7 @@ FACE = [(24, 525, 975), (28, 545, 1000), (33, 440, 1000), (38, 485, 1025), (43, 
         (67, 495, 1025), (72, 440, 1000), (77, 510, 1050), (80, 530, 1025), (85, 475, 1130), (90, 470, 1080),
         (95, 490, 1080), (100, 485, 1075), (105, 430, 1150), (110, 475, 1205), (114, 445, 1160),
         (118, 440, 1125), (121, 610, 1140), (123, 610, 1140)]
-_k = 302.0 / 660
+_k = 272.0 / 660
 def _pos(cx, cy):
     return -(cx - 330) * _k, -(cy + 55 - 330) * _k
 _x, _y = _pos(FACE[0][1], FACE[0][2])
@@ -112,13 +113,13 @@ for (t0, x0, y0), (t1, x1, y1) in zip(FACE, FACE[1:]):
     js(u'  tl.to("#camv", {left: %.1f, top: %.1f, duration: %.2f, ease: "none", immediateRender: false}, %.2f);' % (xx, yy, t1 - t0, t0))
 
 # 2b · PROOF — her IG-insights screenshot (Views + Follows ringed) ------------------------------------
-p0, p1 = 26.55, 32.3
+p0, p1 = S(u"в мене", 12.0) - 0.05, E(u"OpenRouter.", 14.9) + 0.45
 F.append(u'        <div id="proof" class="proof hid"><img src="assets/proof-insights.jpg" alt="">'
          u'<div id="hl1" class="hl" style="left:7%; top:59.5%; width:18%; height:10.5%"></div>'
          u'<div id="hl2" class="hl" style="left:53%; top:84.5%; width:12%; height:10%"></div></div>')
 js(u'  pop("#proof", %.3f); sink("#proof", %.3f);' % (p0, p1))
-js(u'  tl.fromTo("#hl1", {opacity: 0, scale: 1.5}, X({opacity: 1, scale: 1, duration: .4, ease: POP}), %.3f);' % (p0 + 2.2))
-js(u'  tl.fromTo("#hl2", {opacity: 0, scale: 1.5}, X({opacity: 1, scale: 1, duration: .4, ease: POP}), %.3f);' % (p0 + 4.3))
+js(u'  tl.fromTo("#hl1", {opacity: 0, scale: 1.5}, X({opacity: 1, scale: 1, duration: .4, ease: POP}), %.3f);' % (p0 + 0.75))
+js(u'  tl.fromTo("#hl2", {opacity: 0, scale: 1.5}, X({opacity: 1, scale: 1, duration: .4, ease: POP}), %.3f);' % (p0 + 2.1))
 g.sfx("pop", p0)
 
 # 3 · TAPS — one ring per press (screen px of the 760x1646 recording) -----------------------------
@@ -135,7 +136,7 @@ TAPXY = []
 for i, (t, x, y, what) in enumerate(TAPS):
     cx, cy = SX + SS * x, SY + SS * y
     TAPXY.append((t, cx, cy, what))
-    F.append(u'        <div id="tp%d" class="tap hid" style="left:%.0fpx; top:%.0fpx"></div>' % (i, cx - 46, cy - 46))
+    F.append(u'        <div id="tp%d" class="tap hid" style="left:%.0fpx; top:%.0fpx"></div>' % (i, cx - 38, cy - 38))
     js(u'  tl.fromTo("#tp%d", {autoAlpha: 0, scale: .35}, X({autoAlpha: 1, scale: 1, duration: .16, ease: "power2.out"}), %.3f);' % (i, t))
     js(u'  tl.to("#tp%d", {autoAlpha: 0, scale: 1.55, duration: .4, ease: "power1.in"}, %.3f);' % (i, t + 0.24))
     if not any(a <= t <= b for a, b in SECS):
@@ -182,6 +183,7 @@ for t, cx, cy, what in TAPXY:
 
 
 def main():
+    PLACE.append((0, 999, "bottom", 1500))      # captions: below the screen, inside the IG safe zone
     chunks = g.chunks(CAPS, place=PLACE)
     doc = g.document(title=u"Reel 95 — Карусель з рілса", plate="assets/base.mp4",
                      behind="\n".join(B), panel="\n".join(P), front="\n".join(F), cover="\n".join(C),
