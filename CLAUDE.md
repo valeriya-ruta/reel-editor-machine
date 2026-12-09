@@ -16,6 +16,9 @@ Ruta's usage is limited, and a long thread re-sends its whole history every turn
   session at that file. That way nothing depends on this thread's memory.
 - **Hand off early.** When the current thread is already long, say so in one line and continue in a new
   session with a brief. Don't keep piling on here.
+- **Mind the setup cost.** A fresh container has no raw footage, plates, mattes or render tools, which are
+  big untracked files. It has to download the raws from Drive and reinstall hyperframes. So hand off a
+  whole new reel or batch, not a small fix on a reel whose files exist only in the current container.
 - **Stay small for quick jobs.** A single upload, a Notion edit or a one-line answer is cheaper in place.
 - **Prefer new over resumed.** A fresh small brief is often cheaper than resuming a big stopped subagent,
   which reloads its whole history.
