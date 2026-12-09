@@ -35,7 +35,7 @@ EXTRA = u"""
     .stp .ck { width: 38px; height: 38px; border-radius: 50%; background: #7A1424; position: relative; flex: none; }
     .stp .ck::after { content: ""; position: absolute; left: 13px; top: 6px; width: 9px; height: 18px;
                       border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(45deg); }
-    .slash { position: absolute; left: 0; right: 0; margin: auto; width: max-content; top: 330px; padding: 16px 38px;
+    .slash { position: absolute; left: 0; right: 0; margin: auto; width: max-content; top: 268px; padding: 12px 34px;
              border-radius: 28px; font-size: 56px; font-weight: 700; color: #241919; letter-spacing: -0.01em; }
     .slash small { display: block; font-size: 26px; font-weight: 500; color: #574142; letter-spacing: 0; margin-bottom: 2px; }
 """

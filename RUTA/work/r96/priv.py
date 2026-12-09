@@ -18,7 +18,7 @@ for i in range(N):
         w,h=x1-x0,y1-y0
         B[i]=[max(0,int((x0-.04*w)*4)),max(0,int((y0-.03*h)*4)),min(W,int((x1+.04*w)*4)),min(H,int((y1+.03*h)*4))]
 # zoom windows: (t0,t1,peak) ease in/out 0.35s
-ZW=[(25.0,27.6,1.22),(38.4,41.6,1.38)]
+ZW=[]
 def zoom(i):
     t=i/FPS
     for a,b,p in ZW:
