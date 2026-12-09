@@ -53,7 +53,7 @@ EXTRA = u"""
            object-fit: fill; opacity: 0; box-shadow: 0 0 0 2px rgba(36,25,25,.08), 0 18px 50px rgba(36,25,25,.28); }
     #cam { position: absolute; left: 380px; top: 1550px; width: 320px; height: 320px; border-radius: 50%; overflow: hidden;
            border: 9px solid #fff; box-shadow: 0 10px 34px rgba(36,25,25,.38); opacity: 0; background: #ddd; }
-    #camv { position: absolute; left: -132px; top: -362px; width: 626px; height: 1113px; max-width: none; }
+    #camv { position: absolute; left: -90px; top: -330px; width: 494px; height: 879px; max-width: none; }
     .spd { position: absolute; left: 60px; top: 300px; padding: 14px 30px 14px 24px; border-radius: 40px; background: #fff;
            display: flex; align-items: center; gap: 12px;
            color: #7A1424; font-weight: 700; font-size: 52px; letter-spacing: -0.02em;
@@ -95,6 +95,21 @@ for i, (a, b) in enumerate(SECS):
     g.sfx("whoosh-short", a)
     js(u"  // full(%.3f, %.3f)" % (a - 0.45, b - 0.40))      # ink captions over the light screen (kit regex)
 js(u'  gsap.set("#cam", {transformOrigin: "50%% 50%%"}); gsap.set(["#bgs", "#scr"], {transformOrigin: "50%% 50%%"});')
+
+
+# camera crop follows her face (source px of the 1080x1920 plate; 660 px square -> 302 px circle)
+FACE = [(24, 525, 975), (28, 545, 1000), (33, 440, 1000), (38, 485, 1025), (43, 430, 1000), (46, 450, 1000),
+        (67, 495, 1025), (72, 440, 1000), (77, 510, 1050), (80, 530, 1025), (85, 475, 1130), (90, 470, 1080),
+        (95, 490, 1080), (100, 485, 1075), (105, 430, 1150), (110, 475, 1205), (114, 445, 1160),
+        (118, 440, 1125), (121, 610, 1140), (123, 610, 1140)]
+_k = 302.0 / 660
+def _pos(cx, cy):
+    return -(cx - 330) * _k, -(cy + 55 - 330) * _k
+_x, _y = _pos(FACE[0][1], FACE[0][2])
+js(u'  gsap.set("#camv", {left: %.1f, top: %.1f});' % (_x, _y))
+for (t0, x0, y0), (t1, x1, y1) in zip(FACE, FACE[1:]):
+    xx, yy = _pos(x1, y1)
+    js(u'  tl.to("#camv", {left: %.1f, top: %.1f, duration: %.2f, ease: "none", immediateRender: false}, %.2f);' % (xx, yy, t1 - t0, t0))
 
 # 2b · PROOF — her IG-insights screenshot (Views + Follows ringed) ------------------------------------
 p0, p1 = 26.55, 32.3
