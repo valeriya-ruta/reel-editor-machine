@@ -33,8 +33,7 @@ for w in EN_ALL:
               "GoodBeautyChicago.": "Good Beauty Chicago.", "Chicago's": "Chicago's"}.get(w["w"], w["w"])
 KEL = load_en(W + "/kelly.json", 0.0)
 for w in KEL:                                            # her brief: «Sure, no problem»
-    if w["w"].startswith("Okay"): w["w"] = "Sure,"
-    elif w["w"] in ("at", "all."): w["w"] = None
+    if False: pass
     elif w["w"] == "Spa" and 7.0 < w["s"] < 7.25: w["w"] = None    # whisper doubled "Spa Spa's"
 
 FIX_UK = {
