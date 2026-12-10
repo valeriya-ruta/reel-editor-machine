@@ -38,7 +38,7 @@ for w in KEL:                                            # her brief: «Sure, no
 
 FIX_UK = {
     "обзиванювати": "обдзвонювати", "сірем": "CRM", "клоуд": "Клод", "кашку": "картку", "задачи": "задачі",
-    "Qo": "Quo", "потрануватися,": "потренуватися,", "закриву": "закрию", "клада,": "Клода,",
+    "Qo": "Quo", "підец": "піздець", "потрануватися,": "потренуватися,", "закриву": "закрию", "клада,": "Клода,",
     "кліентів": "клієнтів", "систему": "систему", "сетап,": "сетап,",
 }
 def clean(w):
@@ -124,14 +124,6 @@ EDL = [
  ("plan2", "uk", 49.58, 54.4, None, ""),
  ("plan3", "uk", 57.14, 61.95, None, ""),
  ("plan4", "uk", 66.26, 70.9, None, ""),
- ("setup", "uk", 85.06, 87.3, None, ""),
- ("tech",  "uk", 89.66, 91.3, 1.28, ""),
- ("crm1",  "uk", 93.2, 95.5, 1.0, "ns"),
- ("crm2",  "uk", 113.04, 118.7, 1.0, "ns"),
- ("crm3",  "uk", 119.26, 121.5, 1.0, "ns"),
- ("crm4",  "uk", 121.62, 124.3, 1.0, "ns"),
- ("quo",   "uk", 137.92, 140.6, 1.0, "ns"),
- ("call",  "uk", 145.16, 148.95, 1.0, "ns"),
  ("scary", "uk", 152.74, 154.95, 1.2, ""),
  ("sleep", "uk", 160.60, 164.9, None, ""),
  ("nosnd1","uk", 168.97, 171.9, None, ""),
@@ -159,7 +151,7 @@ EDL = [
  ("vm1",   "en", 453.1, 455.6, 1.12, ""),
  ("vm2",   "en", 462.0, 463.4, None, ""),
  ("first", "uk", 469.59, 474.0, None, ""),
- ("next",  "uk", 478.85, 480.9, None, ""),
+ ("next",  "uk", 478.85, 482.89, None, ""),
  ("ashley","en", 484.1, 485.6, 1.12, ""),
  ("have30b","en",490.9, 491.9, None, ""),
  ("fin1",  "uk", 492.19, 496.5, 1.12, ""),
@@ -168,6 +160,7 @@ EDL = [
  ("CARD",  "card", 0, 1.6, 1.0, ""),
  ("kelly", "ke", 2.16, 12.9, 1.0, "nk"),
 ]
+EYE_Y = 880
 FACE = {"default": (0.56, 0.42)}
 def face_for(a):
     if a < 92: return (0.50, 0.43)
@@ -213,7 +206,9 @@ def vf(sub, fl, lang, a):
         f = "scale=1080:1920"
     else:
         cw, ch = 1080 / z, 1920 / z
-        cx = min(max(fx * 1080 - cw / 2, 0), 1080 - cw); cy = min(max(fy * 1920 - ch / 2, 0), 1920 - ch)
+        cx = min(max(fx * 1080 - cw / 2, 0), 1080 - cw)
+        cy = EYE_Y * (1 - 1.0 / z)          # anchor on the eye line: eyes stay at EYE_Y in and out of a zoom
+        cy = min(max(cy, 0), 1920 - ch)
         f = "crop=%.2f:%.2f:%.2f:%.2f,scale=1080:1920:flags=lanczos" % (cw, ch, cx, cy)
     return f + ",fps=30,format=yuv420p"
 
@@ -260,8 +255,8 @@ def blur_box(x, y, w, h, x2=None, y2=None, s=22):
         return ("split[bA][bB];[bB]crop=%d:%d:'%s':'%s',gblur=sigma=%d,format=yuv420p[bC];[bA][bC]overlay='%s':'%s'" % (w, h, ex, ey, s, ex, ey))
     return f
 
-BLURS = {}
-if os.path.exists(W + "/blurs.py"):
+BLURS = {}  # no blur anywhere (CRM part cut)
+if False:
     exec(open(W + "/blurs.py").read())
 
 if __name__ == "__main__":

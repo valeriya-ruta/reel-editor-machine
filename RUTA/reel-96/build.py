@@ -13,11 +13,11 @@ NN = "96"
 DUR = float(open(os.path.join(HERE, "DUR.txt")).read())
 g = G(dur=DUR, reel=NN)
 FIX = {k: v for k, v in json.load(open(os.path.join(ROOT, "work", "r96", "fix.json"), encoding="utf-8")).items() if not k.startswith("(")}
-FIX[(u"в", 69.6)] = u"в Клоді,"
+FIX[(u"в", 71.3)] = u"в Клоді,"
 CAPS = load_caps(NN, FIX)
 W = Words(CAPS)
 S, E = W.s, W.e
-g.cta_start = S(u"то пиши", 69.9)
+g.cta_start = S(u"то пиши", 71.667)
 
 B, P, F, C, J = [], [], [], [], []
 BLACKOUT, PLACE = [], []
@@ -46,15 +46,15 @@ F.append(u'        <div id="bw1" class="big" style="top:262px; font-size:104px; 
 js(u'  sink("#bw1", %.3f);' % t_cov)
 
 # 2 · the slash command, rebuilt clean (no client data on it) ---------------------------------
-t_sl, e_sl = S(u"slash", 25.0), E(u"call.", 25.4)
+t_sl, e_sl = S(u"slash", 26.767), E(u"call.", 27.167)
 F.append(u'        <div id="sl" class="glass slash hid"><small>команда</small>/call</div>')
 js(u'  rise("#sl", %.3f); sink("#sl", %.3f);' % (t_sl - 0.05, e_sl + 1.0))
-g.sfx("click", t_sl + 0.15); g.sfx("whoosh-short", 25.0)
+g.sfx("click", t_sl + 0.15); g.sfx("whoosh-short", 26.767)
 
 # 3 · step labels as the list goes -----------------------------------------------------------
-STEPS = [(u"CRM", S(u"CRM-систему,", 38.4), 250, 320), (u"Фінанси", S(u"фінанси.", 42.4) - 0.2, 590, 320),
-         (u"Календар", S(u"в Google-календар.", 47.4), 250, 410), (u"SendPulse", S(u"SendPulse", 56.2) - 0.05, 590, 410)]
-t_end = S(u"Ось", 60.6) - 0.1
+STEPS = [(u"CRM", S(u"CRM-систему,", 40.167), 250, 320), (u"Фінанси", S(u"фінанси.", 44.167) - 0.2, 590, 320),
+         (u"Календар", S(u"в Google-календар.", 49.167), 250, 410), (u"SendPulse", S(u"SendPulse", 57.967) - 0.05, 590, 410)]
+t_end = S(u"Ось", 62.367) - 0.1
 for i, (txt, t, x, y) in enumerate(STEPS):
     F.append(u'        <div id="st%d" class="stp hid" style="left:%dpx; top:%dpx; width:360px; justify-content:center">'
              u'<span class="ck"></span>%s ✓</div>'.replace(u" ✓", u"") % (i, x + 90 - 180, y, txt))
@@ -62,13 +62,13 @@ for i, (txt, t, x, y) in enumerate(STEPS):
     g.sfx("pop", t)
 ids = ",".join('"#st%d"' % i for i in range(len(STEPS)))
 js(u'  tl.to([%s], {autoAlpha: 0, y: -30, duration: .35, ease: "power2.in"}, %.3f);' % (ids, t_end))
-g.sfx("whoosh-short", 38.4)
+g.sfx("whoosh-short", 40.167)
 
 # 4 · meme -----------------------------------------------------------------------------------
-g.meme(F, J, "20", E(u"статус.", 46.0) + 0.05, dur=1.1, slot="r")
+g.meme(F, J, "20", E(u"статус.", 47.767) + 0.05, dur=1.1, slot="r")
 
 # 5 · CTA ------------------------------------------------------------------------------------
-t_pyshy = S(u"то пиши", 69.9) + 0.25
+t_pyshy = S(u"то пиши", 71.667) + 0.25
 F.append(u'''        <div id="ctp" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
              font-size:44px; padding:28px 52px">Пиши «плюс» — запис на консультацію</div>''')
 js(u'  pop("#ctp", %.3f);' % (t_pyshy - 0.1))

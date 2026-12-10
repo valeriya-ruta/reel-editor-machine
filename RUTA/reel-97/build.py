@@ -50,21 +50,19 @@ js(u'  tl.set("#caps", {autoAlpha: 0}, %.3f); tl.set("#caps", {autoAlpha: 1}, %.
 g.sfx("whoosh-short", c0 - 0.05)
 
 # 3 · memes ----------------------------------------------------------------------------------------
-g.meme(F, J, "31", E(u"дивитися", 68.0) + 0.1, dur=1.3)
-g.meme(F, J, "46", E(u"звуку", 73.1) + 0.1, dur=1.2)
-g.meme(F, J, "07", E(u"можу", 91.0) + 0.05, dur=1.2)
-g.meme(F, J, "12", E(u"удачі", 123.7) + 0.1, dur=1.3)
-g.meme(F, J, "06", E(u"жах", 154.3) + 0.05, dur=0.85)
+g.meme(F, J, "31", E(u"дивитися", 44.0) + 0.1, dur=1.3)
+g.meme(F, J, "46", E(u"звуку", 49.1) + 0.1, dur=1.2)
+g.meme(F, J, "07", E(u"можу", 67.0) + 0.05, dur=1.2)
+g.meme(F, J, "12", E(u"удачі", 99.7) + 0.1, dur=1.3)
+g.meme(F, J, "06", E(u"жах", 132.2) + 0.05, dur=0.85)
 
 # 4 · sound: comic beats ---------------------------------------------------------------------------
 g.sfx("boom", S(u"страшне", 4.0) - 0.05)
-g.sfx("scratch", S(u"британський", 97.8) - 0.05)
-g.sfx("sad", E(u"смілива", 153.0) + 0.03, db=-3)
-g.sfx("notification", S(u"Hi", 124.3) - 0.35)
-g.sfx("ping", S(u"Okay", 167.2) - 0.02)
-g.sfx("pop", S(u"CRM-система", 43.6))
-g.sfx("pop", S(u"Quo", 57.2))
-g.sfx("pop", S(u"Hi", 157.7) - 0.05)
+g.sfx("scratch", S(u"британський", 73.8) - 0.05)
+g.sfx("sad", E(u"смілива", 130.9) + 0.03, db=-3)
+g.sfx("notification", S(u"Hi", 100.3) - 0.35)
+g.sfx("ping", S(u"Okay", 145.1) - 0.02)
+g.sfx("pop", S(u"Hi", 135.6) - 0.05)
 
 # 5 · the last second: a slow push-in on her reaction ----------------------------------------------
 js(u'  gsap.set("#vid", {transformOrigin: "560px 760px"});')
