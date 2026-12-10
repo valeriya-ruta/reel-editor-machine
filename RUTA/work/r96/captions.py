@@ -29,11 +29,25 @@ SHIFT = 25 / 30.0
 out = [dict(x, s=round(max(x["s"] - SHIFT, 0.05), 3), e=round(x["e"] - SHIFT, 3)) for x in out if x["s"] >= 0.7]
 m = []
 for x in out:                                   # «в Google-календар.» was one caption token
-    if m and m[-1]["w"] == "Google" and x["w"].startswith("календар"):
-        m[-1]["w"] = "Google-календар."; m[-1]["e"] = x["e"]
+    if m and m[-1]["w"] in ("Google", "в Google") and x["w"].startswith("календар"):
+        m[-1]["w"] = "в Google-календар."; m[-1]["e"] = x["e"]
     elif m and m[-1]["w"] == "в" and x["w"] == "Google": m[-1]["w"] = "в Google"; m[-1]["e"] = x["e"]
     else: m.append(x)
 out = [dict(x, w="в Google-календар.") if x["w"] == "в Google-календар." else x for x in m]
+m = []
+for x in out:                                   # «то пиши» was one caption token (the CTA anchor)
+    if m and m[-1]["w"] == "то" and x["w"] == "пиши": m[-1]["w"] = "то пиши"; m[-1]["e"] = x["e"]
+    else: m.append(x)
+out = m
+m = []
+for x in out:                                   # delivered spelling: «в фінансову систему» -> «у фінанси.»
+    if m and m[-1]["w"] == "фінансову" and x["w"].startswith("систему"):
+        m[-1]["w"] = "фінанси."; m[-1]["e"] = x["e"]
+        if len(m) > 1 and m[-2]["w"] == "в": m[-2]["w"] = "у"
+    elif x["w"] == "фінансову": m.append(x)
+    elif m and m[-1]["w"] == "в" and x["w"] == "фінансову": m[-1]["w"] = "у"; m.append(dict(x))
+    else: m.append(x)
+out = m
 # sentence-case the first word and keep lowercase otherwise (the kit upper-cases on output)
 json.dump({"words": out}, open(H + "captions.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print(len(out)); print(" ".join("%s@%.1f" % (x["w"], x["s"]) for x in out))
