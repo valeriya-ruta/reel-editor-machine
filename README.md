@@ -18,3 +18,5 @@ Moved 2026-11-17: everything of Ruta's used to sit at the root. Footage and
 renders are gitignored, so on a machine that still has them under the old
 `reel-NN/assets/` paths they stay where they were — move them by hand into
 `RUTA/reel-NN/assets/` if an old reel needs re-rendering.
+
+Cutting token spend (rules, evidence, and a paste-in block for clients): [`TOKEN-SAVING.md`](TOKEN-SAVING.md).
