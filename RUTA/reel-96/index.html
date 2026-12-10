@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <title>Reel 96 — Скрін → CRM наживо</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/rough-4.6.6.js"></script>
+    <style>
+    @font-face { font-family: "Google Sans"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/GoogleSans-400.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 500; font-display: block;
+                 src: url("assets/fonts/GoogleSans-500.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 700; font-display: block;
+                 src: url("assets/fonts/GoogleSans-700.ttf") format("truetype"); }
+    @font-face { font-family: "ProductSans"; font-weight: 900; font-display: block;
+                 src: url("assets/fonts/ProductSans-Black.woff") format("woff"); }
+    @font-face { font-family: "Pangolin"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/Pangolin.ttf") format("truetype"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+            background: #fff; font-family: "Google Sans", system-ui, sans-serif;
+            color: #241919;
+            --primary: #7A1424; --on-surface: #241919; --on-surface-var: #574142;
+            --outline-var: #DEBFBF; --container-low: #FFF0F0; --chip: #FFF8F7; }
+    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             object-fit: cover; }
+    .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+         pointer-events: none; }
+    .hid { opacity: 0; visibility: hidden; }
+
+    /* §00.3.1 above me */
+    .card { position: absolute; background: #FFFFFF; border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10);
+            padding: 36px 40px; }
+    .card .lbl { display: block; font-weight: 500; font-size: 28px;
+                 color: var(--on-surface-var); margin-bottom: 20px; }
+    .card .ttl { display: block; font-weight: 700; font-size: 56px; line-height: 1.08;
+                 letter-spacing: -0.02em; color: var(--on-surface); }
+    .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+    .chip { display: inline-flex; align-items: center; gap: 12px;
+            border: 2px solid var(--outline-var); border-radius: 16px;
+            padding: 14px 24px; font-weight: 500; font-size: 36px;
+            color: var(--on-surface); background: var(--chip); }
+    .chip i { width: 16px; height: 16px; border-radius: 50%; background: var(--primary);
+              display: inline-block; flex: none; }
+    .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.on i { background: #fff; }
+    .pill { position: absolute; display: inline-flex; align-items: center; gap: 16px;
+            background: var(--primary); color: #fff; border-radius: 999px;
+            padding: 30px 54px; font-weight: 500; font-size: 46px; white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 10px 30px rgba(122,20,36,.22); }
+    .pill.light { background: #fff; color: var(--on-surface);
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10); }
+    .num { font-weight: 700; letter-spacing: -0.04em; color: var(--primary); line-height: 1; }
+    .row { display: flex; align-items: center; gap: 18px; }
+    .check { width: 44px; height: 44px; border-radius: 12px; flex: none;
+             border: 3px solid var(--outline-var); background: #fff; position: relative; }
+    .check.on { background: var(--primary); border-color: var(--primary); }
+    .check.on::after { content: ""; position: absolute; left: 13px; top: 5px; width: 11px;
+                       height: 22px; border: solid #fff; border-width: 0 5px 5px 0;
+                       transform: rotate(45deg); }
+    .line { display: block; height: 18px; border-radius: 9px; background: #EFE3E3; }
+    .logo { width: 64px; height: 64px; flex: none; }
+    .logo path { fill: var(--primary); }
+    .mark { display: block; }
+    .mark path { fill: currentColor; }
+
+    /* glass (her review of 61): frosted white over her footage, a hairline rim */
+    .glass { position: absolute; border-radius: 36px; background: rgba(255,255,255,.62);
+             -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.45),
+                         0 12px 36px rgba(36,25,25,.16); }
+    /* shuffle slot: one item at a time, centred above her head */
+    /* her note: a plain white card, no glass around it */
+    .shuf { position: absolute; left: 0; right: 0; margin: auto; width: max-content; top: 340px;
+            transform-origin: 50% 100%; }
+    .shuf .chip { font-size: 40px; padding: 16px 28px; background: #fff; border-color: #fff;
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
+
+    /* §00.3.2 behind me */
+    .big { position: absolute; left: 0; width: 1080px; text-align: center;
+           font-weight: 700; line-height: 0.9; letter-spacing: -0.04em;
+           /* white, her call 2026-10-21: the red read badly over the room */
+           color: #FFFFFF; white-space: nowrap;
+           text-shadow: 0 6px 40px rgba(20,12,12,.30), 0 2px 8px rgba(20,12,12,.22); }
+
+    /* §00.3.3 half screen. Its parked position (up, off frame) is set from JS
+       with gsap.set: a CSS translate here would be parsed by GSAP as a px offset
+       and then stacked under yPercent, and the panel stalls a quarter of the
+       way in (reel 41's first snapshot). Same for #cover. */
+    #panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1240px;
+             background: #FFFFFF; }
+    /* §00.3.4 full screen */
+    #cover { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             background: #FFFFFF; }
+
+    /* §00.5 sketches */
+    .sk { position: absolute; left: 0; top: 0; overflow: visible; }
+    .sk text, .hand { font-family: "Pangolin", cursive; fill: #1E1E1E; color: #1E1E1E; }
+    #front .sk { filter: drop-shadow(0 3px 10px rgba(20,12,12,.22)); }
+    .hand { position: absolute; white-space: nowrap; }
+
+    /* captions — exactly as before §00 (her call 2026-10-21, over the boxed
+       phrases of the spec): kit.py's rail, word by word, upper case */
+    #scrim { position: absolute; left: 20px; top: 1247px; width: 1040px; height: 450px;
+             background-image: url("assets/underlay.png"); background-size: 100% 100%;
+             background-repeat: no-repeat; opacity: 0; visibility: hidden; pointer-events: none; }
+    .wc { position: absolute; left: 0; width: 1080px; top: 1413px; height: 118px;
+          line-height: 118px; text-align: center; color: #fff;
+          font-family: "ProductSans", system-ui, sans-serif; font-size: 90px; font-weight: 900;
+          letter-spacing: -0.015em; white-space: nowrap; opacity: 0; visibility: hidden; }
+    .wc.inv { color: #241919; }
+    /* §00.2 boxed phrase captions (spec; not in use — see .wc) */
+    #caps { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+            pointer-events: none; }
+    .cap { position: absolute; left: 0; width: 1080px; display: flex;
+           justify-content: center; opacity: 0; visibility: hidden; }
+    .cap .box { display: inline-block; max-width: 720px; text-align: center;
+                background: rgba(255,255,255,.94); border-radius: 28px; padding: 16px 30px;
+                font-weight: 500; font-size: 54px; line-height: 1.25; letter-spacing: -0.01em;
+                color: #241919; box-shadow: 0 2px 10px rgba(36,25,25,.10);
+                text-wrap: balance; }
+    .cap .k { position: relative; display: inline-block; padding: 0 .32em; }
+    .cap .kb { position: absolute; inset: 0; border-radius: 999px; background: #7A1424;
+               opacity: 0; }
+    .cap .kt { position: relative; }
+
+    /* comic-relief memes (assets/memes/MEMES.md): a white-framed sticker over her footage,
+       under the captions. c = one big, l / r = a pair. Inside the no-go zones' margins. */
+    .meme { position: absolute; display: flex; align-items: center; justify-content: center; }
+    .meme img { display: block; max-width: 100%; max-height: 100%; border: 10px solid #fff;
+                border-radius: 30px; box-shadow: 0 2px 6px rgba(20,12,12,.18), 0 18px 46px rgba(20,12,12,.28); }
+    .meme.c { left: 180px; top: 330px; width: 720px; height: 900px; }
+    .meme.l { left: 100px; top: 400px; width: 400px; height: 500px; }
+    .meme.r { left: 500px; top: 560px; width: 400px; height: 500px; }
+
+    .stp { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
+           border-radius: 999px; background: #fff; color: #241919; font-weight: 700; font-size: 38px;
+           letter-spacing: -0.01em; white-space: nowrap;
+           box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
+    .stp .ck { width: 38px; height: 38px; border-radius: 50%; background: #7A1424; position: relative; flex: none; }
+    .stp .ck::after { content: ""; position: absolute; left: 13px; top: 6px; width: 9px; height: 18px;
+                      border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+    .slash { position: absolute; left: 0; right: 0; margin: auto; width: max-content; top: 268px; padding: 12px 34px;
+             border-radius: 28px; font-size: 56px; font-weight: 700; color: #241919; letter-spacing: -0.01em; }
+    .slash small { display: block; font-size: 26px; font-weight: 500; color: #574142; letter-spacing: 0; margin-bottom: 2px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0"
+         data-width="1080" data-height="1920" data-duration="72.833" data-fps="30">
+
+      <video id="vid" class="plate" src="assets/base.mp4"
+             data-start="0" data-duration="72.833" data-media-start="0"
+             muted playsinline></video>
+      <div id="behind" class="L">
+
+      </div>
+      <div id="panel">
+
+      </div>
+
+      <div id="front" class="L">
+        <div id="bw1" class="big" style="top:262px; font-size:104px; line-height:1.02">Скрін → CRM:<br>показую наживо</div>
+        <div id="sl" class="glass slash hid"><small>команда</small>/call</div>
+        <div id="st0" class="stp hid" style="left:160px; top:320px; width:360px; justify-content:center"><span class="ck"></span>CRM</div>
+        <div id="st1" class="stp hid" style="left:500px; top:320px; width:360px; justify-content:center"><span class="ck"></span>Фінанси</div>
+        <div id="st2" class="stp hid" style="left:160px; top:410px; width:360px; justify-content:center"><span class="ck"></span>Календар</div>
+        <div id="st3" class="stp hid" style="left:500px; top:410px; width:360px; justify-content:center"><span class="ck"></span>SendPulse</div>
+        <div id="mm1" class="meme r hid"><img src="assets/memes/20-dog-glasses-phone-treba-zh-take.jpg"></div>
+        <div id="ctp" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
+             font-size:44px; padding:28px 52px">Пиши «плюс» — запис на консультацію</div>
+      </div>
+      <div id="cover">
+
+      </div>
+      <div id="scrim"></div>
+      <div id="caps">
+      <div class="wc" id="w0">ПАМ'ЯТАЄТЕ</div>
+      <div class="wc" id="w1">ОСЬ</div>
+      <div class="wc" id="w2">ЦЕЙ</div>
+      <div class="wc" id="w3">РІЛС,</div>
+      <div class="wc" id="w4">ЯКОМУ</div>
+      <div class="wc" id="w5">Я</div>
+      <div class="wc" id="w6">РОЗПОВІДАЛА,</div>
+      <div class="wc" id="w7">ЩО</div>
+      <div class="wc" id="w8">Я</div>
+      <div class="wc" id="w9">МОЖУ</div>
+      <div class="wc" id="w10">НАДІСЛАТИ</div>
+      <div class="wc" id="w11">СКРИНШОТ</div>
+      <div class="wc" id="w12">КЛОДУ</div>
+      <div class="wc" id="w13">І</div>
+      <div class="wc" id="w14">ВІН</div>
+      <div class="wc" id="w15">ВНЕСЕ</div>
+      <div class="wc" id="w16">ВСІ</div>
+      <div class="wc" id="w17">ДАНІ</div>
+      <div class="wc" id="w18">В</div>
+      <div class="wc" id="w19">CRM-СИСТЕМУ,</div>
+      <div class="wc" id="w20">СТВОРИТЬ</div>
+      <div class="wc" id="w21">ЗАПИС</div>
+      <div class="wc" id="w22">В</div>
+      <div class="wc" id="w23">ТАБЛИЦІ,</div>
+      <div class="wc" id="w24">В</div>
+      <div class="wc" id="w25">КАЛЕНДАРІ</div>
+      <div class="wc" id="w26">І</div>
+      <div class="wc" id="w27">ВІДПРАВИТЬ</div>
+      <div class="wc" id="w28" style="font-size:88px">ПІДТВЕРДЖЕННЯ.</div>
+      <div class="wc" id="w29">ТАК</div>
+      <div class="wc" id="w30">ОТ,</div>
+      <div class="wc" id="w31">В</div>
+      <div class="wc" id="w32">МЕНЕ</div>
+      <div class="wc" id="w33">Є</div>
+      <div class="wc" id="w34">МОЖЛИВІСТЬ</div>
+      <div class="wc" id="w35">ПОКАЗАТИ</div>
+      <div class="wc" id="w36">ВАМ,</div>
+      <div class="wc" id="w37">ЯК</div>
+      <div class="wc" id="w38">ЦЕ</div>
+      <div class="wc" id="w39">РЕАЛЬНО</div>
+      <div class="wc" id="w40">ПРАЦЮЄ,</div>
+      <div class="wc" id="w41">ТОМУ</div>
+      <div class="wc" id="w42">ЩО</div>
+      <div class="wc" id="w43">В</div>
+      <div class="wc" id="w44">МЕНЕ</div>
+      <div class="wc" id="w45">Є</div>
+      <div class="wc" id="w46">НОВИЙ</div>
+      <div class="wc" id="w47">ЗАПИС</div>
+      <div class="wc" id="w48">НА</div>
+      <div class="wc" id="w49">КОНСУЛЬТАЦІЮ.</div>
+      <div class="wc" id="w50">ПРИВІТ,</div>
+      <div class="wc" id="w51">ІРИНА.</div>
+      <div class="wc" id="w52">ТОМУ</div>
+      <div class="wc" id="w53">Я</div>
+      <div class="wc" id="w54">ЗАРАЗ</div>
+      <div class="wc" id="w55">ПОКАЗУЮ.</div>
+      <div class="wc" id="w56">ОТЖЕ,</div>
+      <div class="wc" id="w57">ОСЬ</div>
+      <div class="wc" id="w58">ПЕРЕПИСКА,</div>
+      <div class="wc" id="w59">Я</div>
+      <div class="wc" id="w60">ЇЇ</div>
+      <div class="wc" id="w61">ВАМ</div>
+      <div class="wc" id="w62">НЕ</div>
+      <div class="wc" id="w63">ПОКАЖУ.</div>
+      <div class="wc" id="w64">Я</div>
+      <div class="wc" id="w65">РОБЛЮ</div>
+      <div class="wc" id="w66">СКРИНШОТ.</div>
+      <div class="wc" id="w67">ТЕПЕР</div>
+      <div class="wc" id="w68">ВІДКРИВАЮ</div>
+      <div class="wc" id="w69">КЛОД,</div>
+      <div class="wc" id="w70">ЗВИЧАЙНИЙ</div>
+      <div class="wc" id="w71">ЧАТ.</div>
+      <div class="wc" id="w72">ВІДПРАВЛЯЮ</div>
+      <div class="wc" id="w73">ТУДИ</div>
+      <div class="wc" id="w74">СКРИНШОТ</div>
+      <div class="wc" id="w75">І</div>
+      <div class="wc" id="w76">ПИШУ</div>
+      <div class="wc" id="w77">SLASH</div>
+      <div class="wc" id="w78">CALL.</div>
+      <div class="wc" id="w79">ОСЬ</div>
+      <div class="wc" id="w80">ТАК.</div>
+      <div class="wc" id="w81">ТЕПЕР</div>
+      <div class="wc" id="w82">ВІДПРАВЛЯЮ.</div>
+      <div class="wc" id="w83">І</div>
+      <div class="wc" id="w84">ТЕПЕР</div>
+      <div class="wc" id="w85">МЕНІ</div>
+      <div class="wc" id="w86">ДОСТАТНЬО</div>
+      <div class="wc" id="w87">ПОЧЕКАТИ</div>
+      <div class="wc" id="w88">ДЕКІЛЬКА</div>
+      <div class="wc" id="w89">ХВИЛИН.</div>
+      <div class="wc" id="w90">ЩО</div>
+      <div class="wc" id="w91">ВІН</div>
+      <div class="wc" id="w92">РОБИТЬ?</div>
+      <div class="wc" id="w93">ВІН</div>
+      <div class="wc" id="w94">БЕРЕ</div>
+      <div class="wc" id="w95">ІНФОРМАЦІЮ</div>
+      <div class="wc" id="w96">ЗІ</div>
+      <div class="wc" id="w97">СКРИНШОТА:</div>
+      <div class="wc" id="w98">ІМ'Я</div>
+      <div class="wc" id="w99">ЛЮДИНИ,</div>
+      <div class="wc" id="w100">ПРО</div>
+      <div class="wc" id="w101">ЩО</div>
+      <div class="wc" id="w102">МИ</div>
+      <div class="wc" id="w103">ДОМОВЛЯЛИСЯ,</div>
+      <div class="wc" id="w104">ЇЇ</div>
+      <div class="wc" id="w105">ПОШТУ</div>
+      <div class="wc" id="w106">І</div>
+      <div class="wc" id="w107">ТАК</div>
+      <div class="wc" id="w108">ДАЛІ.</div>
+      <div class="wc" id="w109">ДАЛІ</div>
+      <div class="wc" id="w110">ВІН</div>
+      <div class="wc" id="w111">ВНОСИТЬ</div>
+      <div class="wc" id="w112">ВСІ</div>
+      <div class="wc" id="w113">ЦІ</div>
+      <div class="wc" id="w114">ДАНІ</div>
+      <div class="wc" id="w115">В</div>
+      <div class="wc" id="w116">CRM-СИСТЕМУ,</div>
+      <div class="wc" id="w117">ЩОБ</div>
+      <div class="wc" id="w118">Я</div>
+      <div class="wc" id="w119">НЕ</div>
+      <div class="wc" id="w120">ЗАГУБИЛА</div>
+      <div class="wc" id="w121">ЛЮДИНУ.</div>
+      <div class="wc" id="w122">ВНОСИТЬ</div>
+      <div class="wc" id="w123">ЗАПИС</div>
+      <div class="wc" id="w124">У</div>
+      <div class="wc" id="w125">ФІНАНСИ.</div>
+      <div class="wc" id="w126">АЛЕ</div>
+      <div class="wc" id="w127">ВІН</div>
+      <div class="wc" id="w128">ЗНАЄ,</div>
+      <div class="wc" id="w129">ЩО</div>
+      <div class="wc" id="w130">ЩЕ</div>
+      <div class="wc" id="w131">НЕМАЄ</div>
+      <div class="wc" id="w132">ОПЛАТИ,</div>
+      <div class="wc" id="w133">ТОМУ</div>
+      <div class="wc" id="w134">ВІН</div>
+      <div class="wc" id="w135">ДОДАЄ</div>
+      <div class="wc" id="w136">ЦЕЙ</div>
+      <div class="wc" id="w137">СТАТУС.</div>
+      <div class="wc" id="w138">ДАЛІ</div>
+      <div class="wc" id="w139">ВІН</div>
+      <div class="wc" id="w140">ЙДЕ</div>
+      <div class="wc" id="w141" style="font-size:67px">В GOOGLE-КАЛЕНДАР.</div>
+      <div class="wc" id="w142">СТВОРЮЄ</div>
+      <div class="wc" id="w143">ТАМ</div>
+      <div class="wc" id="w144">НОВИЙ</div>
+      <div class="wc" id="w145">ЗАПИС</div>
+      <div class="wc" id="w146">НА</div>
+      <div class="wc" id="w147">ЛЮДИНУ</div>
+      <div class="wc" id="w148">З</div>
+      <div class="wc" id="w149">ЦІЄЮ</div>
+      <div class="wc" id="w150">ПОШТОЮ</div>
+      <div class="wc" id="w151">І</div>
+      <div class="wc" id="w152">ПОТІМ</div>
+      <div class="wc" id="w153">ВІН</div>
+      <div class="wc" id="w154">ПИШЕ</div>
+      <div class="wc" id="w155">ПОВІДОМЛЕННЯ</div>
+      <div class="wc" id="w156">ЗА</div>
+      <div class="wc" id="w157">МОЇМ</div>
+      <div class="wc" id="w158">СКРИПТОМ</div>
+      <div class="wc" id="w159">І</div>
+      <div class="wc" id="w160">ВІДПРАВЛЯЄ</div>
+      <div class="wc" id="w161">ЧЕРЕЗ</div>
+      <div class="wc" id="w162">SENDPULSE</div>
+      <div class="wc" id="w163">ЦІЙ</div>
+      <div class="wc" id="w164">ЛЮДИНІ.</div>
+      <div class="wc" id="w165">ЩО,</div>
+      <div class="wc" id="w166">МОВЛЯВ,</div>
+      <div class="wc" id="w167">ДЯКУЮ</div>
+      <div class="wc" id="w168">ЗА</div>
+      <div class="wc" id="w169">РЕЄСТРАЦІЮ,</div>
+      <div class="wc" id="w170">ОСЬ</div>
+      <div class="wc" id="w171">ПОСИЛАННЯ,</div>
+      <div class="wc" id="w172">ЗА</div>
+      <div class="wc" id="w173">ЯКИМ</div>
+      <div class="wc" id="w174">МИ</div>
+      <div class="wc" id="w175">ЗУСТРІНЕМОСЯ.</div>
+      <div class="wc" id="w176">ОСЬ</div>
+      <div class="wc" id="w177">ПОСИЛАННЯ</div>
+      <div class="wc" id="w178">ДЛЯ</div>
+      <div class="wc" id="w179">ОПЛАТИ,</div>
+      <div class="wc" id="w180">ДО</div>
+      <div class="wc" id="w181">ЗУСТРІЧІ.</div>
+      <div class="wc" id="w182">ТОМУ</div>
+      <div class="wc" id="w183">ТЕПЕР</div>
+      <div class="wc" id="w184">МЕНІ</div>
+      <div class="wc" id="w185">ТРЕБА</div>
+      <div class="wc" id="w186">ПРОСТО</div>
+      <div class="wc" id="w187">ПОЧЕКАТИ</div>
+      <div class="wc" id="w188">ДЕКІЛЬКА</div>
+      <div class="wc" id="w189">ХВИЛИН.</div>
+      <div class="wc" id="w190">І</div>
+      <div class="wc" id="w191">ЯКЩО</div>
+      <div class="wc" id="w192">ТИ</div>
+      <div class="wc" id="w193">ХОЧЕШ</div>
+      <div class="wc" id="w194">ТАКУ</div>
+      <div class="wc" id="w195">САМУ</div>
+      <div class="wc" id="w196" style="font-size:86px">АВТОМАТИЗАЦІЮ</div>
+      <div class="wc" id="w197">В</div>
+      <div class="wc" id="w198">КЛОДІ,</div>
+      <div class="wc" id="w199">ТО ПИШИ</div>
+      </div>
+
+      <audio id="vo" src="assets/base.mp4"
+             data-start="0" data-duration="72.833" data-media-start="0"></audio>
+    </div>
+
+    <script>
+      function build() {
+        var tl = gsap.timeline({paused: true});
+
+  function bez(x1, y1, x2, y2) {
+    function a(p1, p2) { return 1 - 3 * p2 + 3 * p1; }
+    function b(p1, p2) { return 3 * p2 - 6 * p1; }
+    function c(p1) { return 3 * p1; }
+    function at(t, p1, p2) { return ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t; }
+    function slope(t, p1, p2) { return 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1); }
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var t = x;
+      for (var i = 0; i < 8; i++) {
+        var s = slope(t, x1, x2); if (Math.abs(s) < 1e-6) break;
+        t -= (at(t, x1, x2) - x) / s;
+      }
+      t = Math.min(1, Math.max(0, t));
+      return at(t, y1, y2);
+    };
+  }
+  var POP = bez(.34, 1.56, .64, 1), RISE = bez(.2, .9, .25, 1), SLIDE = bez(.65, 0, .25, 1);
+  var PUSH = "#vid, .matte";
+  gsap.set("#panel", {yPercent: -101}); gsap.set("#cover", {yPercent: 101});
+  var NO = {immediateRender: false};
+  function X(o) { for (var k in NO) o[k] = NO[k]; return o; }
+
+  // arrivals (§00.7): pops 0.5-0.6 s, rise-ins 0.7 s; exits quicker, easing in
+  function pop(sel, t, d) {
+    tl.fromTo(sel, {autoAlpha: 0, scale: .6}, X({autoAlpha: 1, scale: 1, duration: d || .55, ease: POP}), t);
+  }
+  function rise(sel, t, dy) {
+    tl.fromTo(sel, {autoAlpha: 0, y: dy || 60}, X({autoAlpha: 1, y: 0, duration: .7, ease: RISE}), t);
+  }
+  function fadein(sel, t, d) { tl.fromTo(sel, {autoAlpha: 0}, X({autoAlpha: 1, duration: d || .4}), t); }
+  function out(sel, t) { tl.to(sel, {autoAlpha: 0, scale: .9, duration: .3, ease: "power2.in"}, t); }
+  function sink(sel, t) { tl.to(sel, {autoAlpha: 0, y: 40, duration: .35, ease: "power2.in"}, t); }
+
+  // shuffle (her idea on reel 61, 2026-11-23): a list through ONE slot, like
+  // cards — each item rises in from below on its word, the last one leaves
+  // upward as the next arrives. sels: ["#a", "#b", ...], times: their words,
+  // end: when the last one goes. Markup: '<div id="a" class="shuf hid">
+  // <span class="chip"><i></i>…</span></div>' (any element works).
+  function shuffle(sels, times, end) {
+    sels.forEach(function (sel, i) {
+      tl.fromTo(sel, {autoAlpha: 0, y: 90, scale: .92, rotationX: -35},
+                X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .55, ease: "back.out(1.4)"}), times[i]);
+      var out = i + 1 < sels.length ? times[i + 1] : end;
+      tl.to(sel, {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .4, ease: "power2.in"}, out - .05);
+    });
+  }
+
+  // §00.3.3 half screen: the panel comes down as the video goes down
+  function half(t0, t1) {
+    tl.fromTo("#panel", {yPercent: -101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.fromTo(PUSH, {y: 0}, X({y: 330, duration: .85, ease: SLIDE}), t0);
+    tl.to("#panel", {yPercent: -101, duration: .85, ease: SLIDE}, t1);
+    tl.to(PUSH, {y: 0, duration: .85, ease: SLIDE}, t1);
+  }
+  // §00.3.4 full screen: white up from the bottom over everything
+  function full(t0, t1) {
+    tl.fromTo("#cover", {yPercent: 101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.to("#cover", {yPercent: 101, duration: .85, ease: SLIDE}, t1);
+  }
+
+  // ---- §00.5 Excalidraw sketches (rough.js), drawn on stroke by stroke ----
+  // roughness 1 ≈ Excalidraw's own default — 2.4 was "too sloppy" (her review of 41)
+  var SKO = {roughness: 1.0, bowing: 1.0, strokeWidth: 4.5, stroke: "#1E1E1E",
+             disableMultiStroke: false, preserveVertices: false};
+  var HACH = {fill: "#F2C7CA", fillStyle: "hachure", hachureGap: 16, hachureAngle: -41,
+              fillWeight: 2.5};
+  var _ink = "#1E1E1E";
+  function opt(o, seed) { var r = {}; for (var k in SKO) r[k] = SKO[k]; r.stroke = _ink;
+    for (var k2 in (o || {})) r[k2] = o[k2]; r.seed = seed; return r; }
+  function hatch(o) { var r = {}; for (var k in HACH) r[k] = HACH[k];
+    for (var k2 in (o || {})) r[k2] = o[k2]; return r; }
+  function rrectD(x, y, w, h, r) {
+    return "M" + (x + r) + " " + y + " H" + (x + w - r) + " A" + r + " " + r + " 0 0 1 " + (x + w) + " " + (y + r) +
+           " V" + (y + h - r) + " A" + r + " " + r + " 0 0 1 " + (x + w - r) + " " + (y + h) +
+           " H" + (x + r) + " A" + r + " " + r + " 0 0 1 " + x + " " + (y + h - r) +
+           " V" + (y + r) + " A" + r + " " + r + " 0 0 1 " + (x + r) + " " + y + " Z";
+  }
+  var SK = {};
+  // a sketch is a named group of rough shapes inside one <svg class="sk">
+  function sketch(name, svgId) {
+    var svg = document.getElementById(svgId);
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("id", "sk-" + name); svg.appendChild(g);
+    // Over her footage (her review of 41, "not passing even AA"): a thin line
+    // of any one colour fails against her light room — white included. So
+    // over the footage closed shapes are solid white stickers with the dark
+    // Excalidraw outline, and open strokes and free labels are dark ink with a
+    // thick white halo, which reads on light and dark ground alike. On the
+    // white panel and cover nothing changes. Explicit colours win.
+    var foot = !!(svg.closest && svg.closest("#front"));
+    SK[name] = {g: g, rc: rough.svg(svg), shapes: [], foot: foot, boxes: [], ink: "#1E1E1E"};
+    return SK[name];
+  }
+  function _add(s, node, kind, o) {   // o.halo === false: a stroke over a white card / pill (a strike-through) needs none
+    s.g.appendChild(node);
+    var paths = [].slice.call(node.querySelectorAll ? node.querySelectorAll("path") : []);
+    if (node.tagName === "path") paths = [node];
+    paths.forEach(function (p) {
+      var f = p.getAttribute("fill");
+      if (f && f !== "none") { p.style.opacity = 0; p.dataset.fill = "1"; return; }  // a solid fill fades in
+      var L = 0; try { L = p.getTotalLength(); } catch (e) {}
+      if (s.foot && !(o && o.halo === false)) {   // the white halo under a stroke over the footage
+        var h = p.cloneNode(false);
+        h.setAttribute("stroke", "#FFFFFF");
+        h.setAttribute("stroke-width", (parseFloat(p.getAttribute("stroke-width")) || 4.5) + 8);
+        p.parentNode.insertBefore(h, p);
+        p._halo = h;
+      }
+      [p, p._halo].forEach(function (q) { if (!q) return;
+        q.style.strokeDasharray = L + " " + (L + 2); q.style.strokeDashoffset = L + 1;
+        q.style.strokeLinecap = "round"; q.style.strokeLinejoin = "round"; });
+    });
+    s.shapes.push({paths: paths, kind: kind || "stroke"});
+  }
+  // a closed shape over the footage: solid white with a dark outline (see sketch())
+  function _closed(s, oo, o, x, y, w, h) {
+    if (s.foot && !(o && o.fill === false)) {
+      oo.fill = "#FFFFFF"; oo.fillStyle = "solid";
+      if (!(o && o.stroke)) oo.stroke = "#1E1E1E";
+      s.boxes.push([x, y, x + w, y + h]);
+    }
+    return oo;
+  }
+  function box(name, x, y, w, h, o) { _ink = SK[name].ink;      // rounded rough box, radius 28 (§00.5.2)
+    var s = SK[name], r = (o && o.r) || 28;
+    var oo = opt(o, (o && o.seed) || 7);
+    if (o && o.fill) { var f = hatch(o.fill === true ? {} : {fill: o.fill}); for (var k in f) oo[k] = f[k]; }
+    else _closed(s, oo, o, x, y, w, h);
+    _add(s, s.rc.path(rrectD(x, y, w, h, r), oo));
+  }
+  function ell(name, cx, cy, w, h, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.ellipse(cx, cy, w, h, _closed(s, opt(o, (o && o.seed) || 11), o, cx - w / 2, cy - h / 2, w, h))); }
+  // any closed hand-drawn outline (a cloud…): d is an SVG path, bbox its bounds
+  function blob(name, d, bbox, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.path(d, _closed(s, opt(o, (o && o.seed) || 23), o, bbox[0], bbox[1], bbox[2], bbox[3]))); }
+  function ln(name, x1, y1, x2, y2, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.line(x1, y1, x2, y2, opt(o, (o && o.seed) || 13)), null, o); }
+  function under(name, x1, y, x2, o) { _ink = SK[name].ink; var s = SK[name];      // a hand underline
+    _add(s, s.rc.curve([[x1, y + 4], [(x1 + x2) / 2, y - 6], [x2, y + 2]], opt(o, (o && o.seed) || 17)), null, o); }
+  function arrow(name, x1, y1, x2, y2, o) { _ink = SK[name].ink;
+    var s = SK[name], oo = opt(o, (o && o.seed) || 19), bend = (o && o.bend != null) ? o.bend : .12;
+    var mx = (x1 + x2) / 2 + (y2 - y1) * bend, my = (y1 + y2) / 2 - (x2 - x1) * bend;
+    _add(s, s.rc.curve([[x1, y1], [mx, my], [x2, y2]], oo), null, o);
+    var ang = Math.atan2(y2 - my, x2 - mx), L = 38, sp = .5;
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang - sp), y2 - L * Math.sin(ang - sp), oo), "head", o);
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang + sp), y2 - L * Math.sin(ang + sp), oo), "head", o);
+  }
+  function label(name, x, y, txt, o) {   // Pangolin, fades in after its shapes
+    var s = SK[name], t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", (o && o.anchor) || "middle");
+    t.setAttribute("font-size", (o && o.size) || 50);
+    var inside = s.boxes.some(function (b) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] + 20; });
+    t.style.fill = (o && o.color) || "#1E1E1E";
+    if (s.foot && !inside) {         // a free label over the footage gets the white halo too
+      t.style.stroke = "#FFFFFF"; t.style.strokeWidth = "12px"; t.style.paintOrder = "stroke";
+      t.style.strokeLinejoin = "round";
+    }
+    t.textContent = txt; t.style.opacity = 0; s.g.appendChild(t);
+    s.shapes.push({text: t});
+  }
+  // draw a sketch on from time t: each stroke 0.7 s, in sequence (the next one
+  // starts as the last is two-thirds done); a label fades in after its box.
+  function draw(name, t, per) {
+    var s = SK[name], at = t; per = per || .7;
+    s.shapes.forEach(function (sh) {
+      if (sh.text) { tl.to(sh.text, {opacity: 1, duration: .35}, at + .05); return; }
+      // an arrowhead is a flick, not a stroke: the arrow reads as one gesture
+      if (sh.kind === "head") {
+        sh.paths.forEach(function (p) { tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: .18, ease: "power1.out"}, at); });
+        at += .12; return;
+      }
+      sh.paths.forEach(function (p, i) {
+        if (p.dataset.fill) { tl.to(p, {opacity: 1, duration: .3}, at); return; }
+        tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: per, ease: "power1.inOut"}, at + i * .12);
+      });
+      at += per * .66 + (sh.paths.length - 1) * .12;
+    });
+    return at;
+  }
+  function erase(name, t) { tl.to("#sk-" + name, {autoAlpha: 0, duration: .3, ease: "power2.in"}, t); }
+
+  gsap.set(PUSH, {transformOrigin: "540px 900px"});
+  tl.fromTo(PUSH, {scale: 1}, {scale: 1.045, duration: 72.833, ease: "none"}, 0);
+
+  tl.set("#w0", {autoAlpha: 1}, 0.050); tl.set("#w0", {autoAlpha: 0}, 0.582);
+  tl.set("#w1", {autoAlpha: 1}, 0.667); tl.set("#w1", {autoAlpha: 0}, 0.767);
+  tl.set("#w2", {autoAlpha: 1}, 0.787); tl.set("#w2", {autoAlpha: 0}, 0.887);
+  tl.set("#w3", {autoAlpha: 1}, 0.967); tl.set("#w3", {autoAlpha: 0}, 1.122);
+  tl.set("#w4", {autoAlpha: 1}, 1.207); tl.set("#w4", {autoAlpha: 0}, 1.322);
+  tl.set("#w5", {autoAlpha: 1}, 1.407); tl.set("#w5", {autoAlpha: 0}, 1.507);
+  tl.set("#w6", {autoAlpha: 1}, 1.507); tl.set("#w6", {autoAlpha: 0}, 2.002);
+  tl.set("#w7", {autoAlpha: 1}, 2.087); tl.set("#w7", {autoAlpha: 0}, 2.187);
+  tl.set("#w8", {autoAlpha: 1}, 2.207); tl.set("#w8", {autoAlpha: 0}, 2.307);
+  tl.set("#w9", {autoAlpha: 1}, 2.367); tl.set("#w9", {autoAlpha: 0}, 2.542);
+  tl.set("#w10", {autoAlpha: 1}, 2.627); tl.set("#w10", {autoAlpha: 0}, 2.922);
+  tl.set("#w11", {autoAlpha: 1}, 3.007); tl.set("#w11", {autoAlpha: 0}, 3.362);
+  tl.set("#w12", {autoAlpha: 1}, 3.447); tl.set("#w12", {autoAlpha: 0}, 3.782);
+  tl.set("#w13", {autoAlpha: 1}, 3.867); tl.set("#w13", {autoAlpha: 0}, 3.967);
+  tl.set("#w14", {autoAlpha: 1}, 3.987); tl.set("#w14", {autoAlpha: 0}, 4.087);
+  tl.set("#w15", {autoAlpha: 1}, 4.147); tl.set("#w15", {autoAlpha: 0}, 4.562);
+  tl.set("#w16", {autoAlpha: 1}, 4.647); tl.set("#w16", {autoAlpha: 0}, 4.747);
+  tl.set("#w17", {autoAlpha: 1}, 4.827); tl.set("#w17", {autoAlpha: 0}, 4.962);
+  tl.set("#w18", {autoAlpha: 1}, 5.047); tl.set("#w18", {autoAlpha: 0}, 5.147);
+  tl.set("#w19", {autoAlpha: 1}, 5.147); tl.set("#w19", {autoAlpha: 0}, 5.822);
+  tl.set("#w20", {autoAlpha: 1}, 5.907); tl.set("#w20", {autoAlpha: 0}, 6.242);
+  tl.set("#w21", {autoAlpha: 1}, 6.327); tl.set("#w21", {autoAlpha: 0}, 6.427);
+  tl.set("#w22", {autoAlpha: 1}, 6.507); tl.set("#w22", {autoAlpha: 0}, 6.622);
+  tl.set("#w23", {autoAlpha: 1}, 6.707); tl.set("#w23", {autoAlpha: 0}, 7.202);
+  tl.set("#w24", {autoAlpha: 1}, 7.287); tl.set("#w24", {autoAlpha: 0}, 7.762);
+  tl.set("#w25", {autoAlpha: 1}, 7.847); tl.set("#w25", {autoAlpha: 0}, 8.422);
+  tl.set("#w26", {autoAlpha: 1}, 8.507); tl.set("#w26", {autoAlpha: 0}, 8.607);
+  tl.set("#w27", {autoAlpha: 1}, 8.647); tl.set("#w27", {autoAlpha: 0}, 8.922);
+  tl.set("#w28", {autoAlpha: 1}, 9.007); tl.set("#w28", {autoAlpha: 0}, 9.342);
+  tl.set("#w29", {autoAlpha: 1}, 9.427); tl.set("#w29", {autoAlpha: 0}, 9.662);
+  tl.set("#w30", {autoAlpha: 1}, 9.747); tl.set("#w30", {autoAlpha: 0}, 9.862);
+  tl.set("#w31", {autoAlpha: 1}, 9.947); tl.set("#w31", {autoAlpha: 0}, 10.047);
+  tl.set("#w32", {autoAlpha: 1}, 10.067); tl.set("#w32", {autoAlpha: 0}, 10.167);
+  tl.set("#w33", {autoAlpha: 1}, 10.247); tl.set("#w33", {autoAlpha: 0}, 10.347);
+  tl.set("#w34", {autoAlpha: 1}, 10.347); tl.set("#w34", {autoAlpha: 0}, 10.622);
+  tl.set("#w35", {autoAlpha: 1}, 10.707); tl.set("#w35", {autoAlpha: 0}, 10.982);
+  tl.set("#w36", {autoAlpha: 1}, 11.067); tl.set("#w36", {autoAlpha: 0}, 11.202);
+  tl.set("#w37", {autoAlpha: 1}, 11.287); tl.set("#w37", {autoAlpha: 0}, 11.622);
+  tl.set("#w38", {autoAlpha: 1}, 11.707); tl.set("#w38", {autoAlpha: 0}, 11.807);
+  tl.set("#w39", {autoAlpha: 1}, 11.867); tl.set("#w39", {autoAlpha: 0}, 11.967);
+  tl.set("#w40", {autoAlpha: 1}, 12.047); tl.set("#w40", {autoAlpha: 0}, 12.462);
+  tl.set("#w41", {autoAlpha: 1}, 12.547); tl.set("#w41", {autoAlpha: 0}, 12.647);
+  tl.set("#w42", {autoAlpha: 1}, 12.687); tl.set("#w42", {autoAlpha: 0}, 12.787);
+  tl.set("#w43", {autoAlpha: 1}, 12.827); tl.set("#w43", {autoAlpha: 0}, 12.927);
+  tl.set("#w44", {autoAlpha: 1}, 12.927); tl.set("#w44", {autoAlpha: 0}, 13.027);
+  tl.set("#w45", {autoAlpha: 1}, 13.027); tl.set("#w45", {autoAlpha: 0}, 13.127);
+  tl.set("#w46", {autoAlpha: 1}, 13.187); tl.set("#w46", {autoAlpha: 0}, 13.362);
+  tl.set("#w47", {autoAlpha: 1}, 13.447); tl.set("#w47", {autoAlpha: 0}, 13.662);
+  tl.set("#w48", {autoAlpha: 1}, 13.747); tl.set("#w48", {autoAlpha: 0}, 13.902);
+  tl.set("#w49", {autoAlpha: 1}, 13.987); tl.set("#w49", {autoAlpha: 0}, 14.662);
+  tl.set("#w50", {autoAlpha: 1}, 14.747); tl.set("#w50", {autoAlpha: 0}, 15.022);
+  tl.set("#w51", {autoAlpha: 1}, 15.107); tl.set("#w51", {autoAlpha: 0}, 15.362);
+  tl.set("#w52", {autoAlpha: 1}, 15.447); tl.set("#w52", {autoAlpha: 0}, 15.722);
+  tl.set("#w53", {autoAlpha: 1}, 15.807); tl.set("#w53", {autoAlpha: 0}, 15.907);
+  tl.set("#w54", {autoAlpha: 1}, 15.907); tl.set("#w54", {autoAlpha: 0}, 16.062);
+  tl.set("#w55", {autoAlpha: 1}, 16.147); tl.set("#w55", {autoAlpha: 0}, 16.622);
+  tl.set("#w56", {autoAlpha: 1}, 16.707); tl.set("#w56", {autoAlpha: 0}, 17.082);
+  tl.set("#w57", {autoAlpha: 1}, 17.167); tl.set("#w57", {autoAlpha: 0}, 17.282);
+  tl.set("#w58", {autoAlpha: 1}, 17.367); tl.set("#w58", {autoAlpha: 0}, 17.882);
+  tl.set("#w59", {autoAlpha: 1}, 17.967); tl.set("#w59", {autoAlpha: 0}, 18.067);
+  tl.set("#w60", {autoAlpha: 1}, 18.067); tl.set("#w60", {autoAlpha: 0}, 18.167);
+  tl.set("#w61", {autoAlpha: 1}, 18.167); tl.set("#w61", {autoAlpha: 0}, 18.267);
+  tl.set("#w62", {autoAlpha: 1}, 18.267); tl.set("#w62", {autoAlpha: 0}, 18.367);
+  tl.set("#w63", {autoAlpha: 1}, 18.427); tl.set("#w63", {autoAlpha: 0}, 18.882);
+  tl.set("#w64", {autoAlpha: 1}, 18.967); tl.set("#w64", {autoAlpha: 0}, 19.282);
+  tl.set("#w65", {autoAlpha: 1}, 19.367); tl.set("#w65", {autoAlpha: 0}, 19.582);
+  tl.set("#w66", {autoAlpha: 1}, 19.667); tl.set("#w66", {autoAlpha: 0}, 20.182);
+  tl.set("#w67", {autoAlpha: 1}, 20.267); tl.set("#w67", {autoAlpha: 0}, 20.582);
+  tl.set("#w68", {autoAlpha: 1}, 20.667); tl.set("#w68", {autoAlpha: 0}, 21.122);
+  tl.set("#w69", {autoAlpha: 1}, 21.207); tl.set("#w69", {autoAlpha: 0}, 21.502);
+  tl.set("#w70", {autoAlpha: 1}, 21.587); tl.set("#w70", {autoAlpha: 0}, 22.022);
+  tl.set("#w71", {autoAlpha: 1}, 22.107); tl.set("#w71", {autoAlpha: 0}, 23.002);
+  tl.set("#w72", {autoAlpha: 1}, 23.087); tl.set("#w72", {autoAlpha: 0}, 23.402);
+  tl.set("#w73", {autoAlpha: 1}, 23.487); tl.set("#w73", {autoAlpha: 0}, 23.842);
+  tl.set("#w74", {autoAlpha: 1}, 23.927); tl.set("#w74", {autoAlpha: 0}, 24.442);
+  tl.set("#w75", {autoAlpha: 1}, 24.527); tl.set("#w75", {autoAlpha: 0}, 24.642);
+  tl.set("#w76", {autoAlpha: 1}, 24.727); tl.set("#w76", {autoAlpha: 0}, 25.202);
+  tl.set("#w77", {autoAlpha: 1}, 25.287); tl.set("#w77", {autoAlpha: 0}, 25.762);
+  tl.set("#w78", {autoAlpha: 1}, 25.847); tl.set("#w78", {autoAlpha: 0}, 26.422);
+  tl.set("#w79", {autoAlpha: 1}, 26.507); tl.set("#w79", {autoAlpha: 0}, 26.682);
+  tl.set("#w80", {autoAlpha: 1}, 26.767); tl.set("#w80", {autoAlpha: 0}, 26.867);
+  tl.set("#w81", {autoAlpha: 1}, 26.947); tl.set("#w81", {autoAlpha: 0}, 27.382);
+  tl.set("#w82", {autoAlpha: 1}, 27.467); tl.set("#w82", {autoAlpha: 0}, 28.082);
+  tl.set("#w83", {autoAlpha: 1}, 28.167); tl.set("#w83", {autoAlpha: 0}, 28.402);
+  tl.set("#w84", {autoAlpha: 1}, 28.487); tl.set("#w84", {autoAlpha: 0}, 28.622);
+  tl.set("#w85", {autoAlpha: 1}, 28.707); tl.set("#w85", {autoAlpha: 0}, 28.842);
+  tl.set("#w86", {autoAlpha: 1}, 28.927); tl.set("#w86", {autoAlpha: 0}, 29.222);
+  tl.set("#w87", {autoAlpha: 1}, 29.307); tl.set("#w87", {autoAlpha: 0}, 29.702);
+  tl.set("#w88", {autoAlpha: 1}, 29.787); tl.set("#w88", {autoAlpha: 0}, 30.042);
+  tl.set("#w89", {autoAlpha: 1}, 30.127); tl.set("#w89", {autoAlpha: 0}, 30.462);
+  tl.set("#w90", {autoAlpha: 1}, 30.547); tl.set("#w90", {autoAlpha: 0}, 30.762);
+  tl.set("#w91", {autoAlpha: 1}, 30.847); tl.set("#w91", {autoAlpha: 0}, 30.947);
+  tl.set("#w92", {autoAlpha: 1}, 30.967); tl.set("#w92", {autoAlpha: 0}, 31.262);
+  tl.set("#w93", {autoAlpha: 1}, 31.347); tl.set("#w93", {autoAlpha: 0}, 31.722);
+  tl.set("#w94", {autoAlpha: 1}, 31.807); tl.set("#w94", {autoAlpha: 0}, 31.942);
+  tl.set("#w95", {autoAlpha: 1}, 32.027); tl.set("#w95", {autoAlpha: 0}, 32.562);
+  tl.set("#w96", {autoAlpha: 1}, 32.647); tl.set("#w96", {autoAlpha: 0}, 32.762);
+  tl.set("#w97", {autoAlpha: 1}, 32.847); tl.set("#w97", {autoAlpha: 0}, 33.262);
+  tl.set("#w98", {autoAlpha: 1}, 33.347); tl.set("#w98", {autoAlpha: 0}, 33.582);
+  tl.set("#w99", {autoAlpha: 1}, 33.667); tl.set("#w99", {autoAlpha: 0}, 34.082);
+  tl.set("#w100", {autoAlpha: 1}, 34.167); tl.set("#w100", {autoAlpha: 0}, 34.267);
+  tl.set("#w101", {autoAlpha: 1}, 34.327); tl.set("#w101", {autoAlpha: 0}, 34.427);
+  tl.set("#w102", {autoAlpha: 1}, 34.467); tl.set("#w102", {autoAlpha: 0}, 34.567);
+  tl.set("#w103", {autoAlpha: 1}, 34.587); tl.set("#w103", {autoAlpha: 0}, 35.202);
+  tl.set("#w104", {autoAlpha: 1}, 35.287); tl.set("#w104", {autoAlpha: 0}, 35.387);
+  tl.set("#w105", {autoAlpha: 1}, 35.447); tl.set("#w105", {autoAlpha: 0}, 35.642);
+  tl.set("#w106", {autoAlpha: 1}, 35.727); tl.set("#w106", {autoAlpha: 0}, 35.827);
+  tl.set("#w107", {autoAlpha: 1}, 35.827); tl.set("#w107", {autoAlpha: 0}, 35.927);
+  tl.set("#w108", {autoAlpha: 1}, 35.927); tl.set("#w108", {autoAlpha: 0}, 36.027);
+  tl.set("#w109", {autoAlpha: 1}, 36.027); tl.set("#w109", {autoAlpha: 0}, 36.462);
+  tl.set("#w110", {autoAlpha: 1}, 36.547); tl.set("#w110", {autoAlpha: 0}, 36.647);
+  tl.set("#w111", {autoAlpha: 1}, 36.707); tl.set("#w111", {autoAlpha: 0}, 37.202);
+  tl.set("#w112", {autoAlpha: 1}, 37.287); tl.set("#w112", {autoAlpha: 0}, 37.402);
+  tl.set("#w113", {autoAlpha: 1}, 37.487); tl.set("#w113", {autoAlpha: 0}, 37.622);
+  tl.set("#w114", {autoAlpha: 1}, 37.707); tl.set("#w114", {autoAlpha: 0}, 37.962);
+  tl.set("#w115", {autoAlpha: 1}, 38.047); tl.set("#w115", {autoAlpha: 0}, 38.147);
+  tl.set("#w116", {autoAlpha: 1}, 38.167); tl.set("#w116", {autoAlpha: 0}, 38.982);
+  tl.set("#w117", {autoAlpha: 1}, 39.067); tl.set("#w117", {autoAlpha: 0}, 39.182);
+  tl.set("#w118", {autoAlpha: 1}, 39.267); tl.set("#w118", {autoAlpha: 0}, 39.367);
+  tl.set("#w119", {autoAlpha: 1}, 39.367); tl.set("#w119", {autoAlpha: 0}, 39.467);
+  tl.set("#w120", {autoAlpha: 1}, 39.507); tl.set("#w120", {autoAlpha: 0}, 39.822);
+  tl.set("#w121", {autoAlpha: 1}, 39.907); tl.set("#w121", {autoAlpha: 0}, 40.502);
+  tl.set("#w122", {autoAlpha: 1}, 40.587); tl.set("#w122", {autoAlpha: 0}, 41.062);
+  tl.set("#w123", {autoAlpha: 1}, 41.147); tl.set("#w123", {autoAlpha: 0}, 41.442);
+  tl.set("#w124", {autoAlpha: 1}, 41.527); tl.set("#w124", {autoAlpha: 0}, 41.627);
+  tl.set("#w125", {autoAlpha: 1}, 41.707); tl.set("#w125", {autoAlpha: 0}, 42.522);
+  tl.set("#w126", {autoAlpha: 1}, 42.607); tl.set("#w126", {autoAlpha: 0}, 42.722);
+  tl.set("#w127", {autoAlpha: 1}, 42.807); tl.set("#w127", {autoAlpha: 0}, 42.907);
+  tl.set("#w128", {autoAlpha: 1}, 42.987); tl.set("#w128", {autoAlpha: 0}, 43.342);
+  tl.set("#w129", {autoAlpha: 1}, 43.427); tl.set("#w129", {autoAlpha: 0}, 43.527);
+  tl.set("#w130", {autoAlpha: 1}, 43.547); tl.set("#w130", {autoAlpha: 0}, 43.647);
+  tl.set("#w131", {autoAlpha: 1}, 43.667); tl.set("#w131", {autoAlpha: 0}, 43.902);
+  tl.set("#w132", {autoAlpha: 1}, 43.987); tl.set("#w132", {autoAlpha: 0}, 44.262);
+  tl.set("#w133", {autoAlpha: 1}, 44.347); tl.set("#w133", {autoAlpha: 0}, 44.447);
+  tl.set("#w134", {autoAlpha: 1}, 44.527); tl.set("#w134", {autoAlpha: 0}, 44.642);
+  tl.set("#w135", {autoAlpha: 1}, 44.727); tl.set("#w135", {autoAlpha: 0}, 44.922);
+  tl.set("#w136", {autoAlpha: 1}, 45.007); tl.set("#w136", {autoAlpha: 0}, 45.662);
+  tl.set("#w137", {autoAlpha: 1}, 45.747); tl.set("#w137", {autoAlpha: 0}, 46.202);
+  tl.set("#w138", {autoAlpha: 1}, 46.287); tl.set("#w138", {autoAlpha: 0}, 46.762);
+  tl.set("#w139", {autoAlpha: 1}, 46.847); tl.set("#w139", {autoAlpha: 0}, 46.947);
+  tl.set("#w140", {autoAlpha: 1}, 46.987); tl.set("#w140", {autoAlpha: 0}, 47.087);
+  tl.set("#w141", {autoAlpha: 1}, 47.167); tl.set("#w141", {autoAlpha: 0}, 48.022);
+  tl.set("#w142", {autoAlpha: 1}, 48.107); tl.set("#w142", {autoAlpha: 0}, 48.882);
+  tl.set("#w143", {autoAlpha: 1}, 48.967); tl.set("#w143", {autoAlpha: 0}, 49.162);
+  tl.set("#w144", {autoAlpha: 1}, 49.247); tl.set("#w144", {autoAlpha: 0}, 49.722);
+  tl.set("#w145", {autoAlpha: 1}, 49.807); tl.set("#w145", {autoAlpha: 0}, 50.062);
+  tl.set("#w146", {autoAlpha: 1}, 50.147); tl.set("#w146", {autoAlpha: 0}, 50.622);
+  tl.set("#w147", {autoAlpha: 1}, 50.707); tl.set("#w147", {autoAlpha: 0}, 51.462);
+  tl.set("#w148", {autoAlpha: 1}, 51.547); tl.set("#w148", {autoAlpha: 0}, 51.647);
+  tl.set("#w149", {autoAlpha: 1}, 51.647); tl.set("#w149", {autoAlpha: 0}, 51.762);
+  tl.set("#w150", {autoAlpha: 1}, 51.847); tl.set("#w150", {autoAlpha: 0}, 52.162);
+  tl.set("#w151", {autoAlpha: 1}, 52.247); tl.set("#w151", {autoAlpha: 0}, 52.622);
+  tl.set("#w152", {autoAlpha: 1}, 52.707); tl.set("#w152", {autoAlpha: 0}, 53.022);
+  tl.set("#w153", {autoAlpha: 1}, 53.107); tl.set("#w153", {autoAlpha: 0}, 53.207);
+  tl.set("#w154", {autoAlpha: 1}, 53.247); tl.set("#w154", {autoAlpha: 0}, 53.502);
+  tl.set("#w155", {autoAlpha: 1}, 53.587); tl.set("#w155", {autoAlpha: 0}, 54.182);
+  tl.set("#w156", {autoAlpha: 1}, 54.267); tl.set("#w156", {autoAlpha: 0}, 54.367);
+  tl.set("#w157", {autoAlpha: 1}, 54.367); tl.set("#w157", {autoAlpha: 0}, 54.467);
+  tl.set("#w158", {autoAlpha: 1}, 54.547); tl.set("#w158", {autoAlpha: 0}, 54.902);
+  tl.set("#w159", {autoAlpha: 1}, 54.987); tl.set("#w159", {autoAlpha: 0}, 55.087);
+  tl.set("#w160", {autoAlpha: 1}, 55.167); tl.set("#w160", {autoAlpha: 0}, 55.602);
+  tl.set("#w161", {autoAlpha: 1}, 55.687); tl.set("#w161", {autoAlpha: 0}, 55.802);
+  tl.set("#w162", {autoAlpha: 1}, 55.887); tl.set("#w162", {autoAlpha: 0}, 56.182);
+  tl.set("#w163", {autoAlpha: 1}, 56.267); tl.set("#w163", {autoAlpha: 0}, 56.462);
+  tl.set("#w164", {autoAlpha: 1}, 56.547); tl.set("#w164", {autoAlpha: 0}, 56.862);
+  tl.set("#w165", {autoAlpha: 1}, 56.947); tl.set("#w165", {autoAlpha: 0}, 57.142);
+  tl.set("#w166", {autoAlpha: 1}, 57.227); tl.set("#w166", {autoAlpha: 0}, 57.722);
+  tl.set("#w167", {autoAlpha: 1}, 57.807); tl.set("#w167", {autoAlpha: 0}, 58.102);
+  tl.set("#w168", {autoAlpha: 1}, 58.187); tl.set("#w168", {autoAlpha: 0}, 58.382);
+  tl.set("#w169", {autoAlpha: 1}, 58.467); tl.set("#w169", {autoAlpha: 0}, 60.022);
+  tl.set("#w170", {autoAlpha: 1}, 60.107); tl.set("#w170", {autoAlpha: 0}, 60.522);
+  tl.set("#w171", {autoAlpha: 1}, 60.607); tl.set("#w171", {autoAlpha: 0}, 60.962);
+  tl.set("#w172", {autoAlpha: 1}, 61.047); tl.set("#w172", {autoAlpha: 0}, 61.147);
+  tl.set("#w173", {autoAlpha: 1}, 61.147); tl.set("#w173", {autoAlpha: 0}, 61.302);
+  tl.set("#w174", {autoAlpha: 1}, 61.387); tl.set("#w174", {autoAlpha: 0}, 61.487);
+  tl.set("#w175", {autoAlpha: 1}, 61.487); tl.set("#w175", {autoAlpha: 0}, 62.062);
+  tl.set("#w176", {autoAlpha: 1}, 62.147); tl.set("#w176", {autoAlpha: 0}, 62.247);
+  tl.set("#w177", {autoAlpha: 1}, 62.327); tl.set("#w177", {autoAlpha: 0}, 62.622);
+  tl.set("#w178", {autoAlpha: 1}, 62.707); tl.set("#w178", {autoAlpha: 0}, 62.807);
+  tl.set("#w179", {autoAlpha: 1}, 62.847); tl.set("#w179", {autoAlpha: 0}, 63.262);
+  tl.set("#w180", {autoAlpha: 1}, 63.347); tl.set("#w180", {autoAlpha: 0}, 63.502);
+  tl.set("#w181", {autoAlpha: 1}, 63.587); tl.set("#w181", {autoAlpha: 0}, 63.962);
+  tl.set("#w182", {autoAlpha: 1}, 64.047); tl.set("#w182", {autoAlpha: 0}, 64.222);
+  tl.set("#w183", {autoAlpha: 1}, 64.307); tl.set("#w183", {autoAlpha: 0}, 64.562);
+  tl.set("#w184", {autoAlpha: 1}, 64.647); tl.set("#w184", {autoAlpha: 0}, 64.747);
+  tl.set("#w185", {autoAlpha: 1}, 64.807); tl.set("#w185", {autoAlpha: 0}, 64.962);
+  tl.set("#w186", {autoAlpha: 1}, 65.047); tl.set("#w186", {autoAlpha: 0}, 65.147);
+  tl.set("#w187", {autoAlpha: 1}, 65.227); tl.set("#w187", {autoAlpha: 0}, 65.682);
+  tl.set("#w188", {autoAlpha: 1}, 65.767); tl.set("#w188", {autoAlpha: 0}, 66.082);
+  tl.set("#w189", {autoAlpha: 1}, 66.167); tl.set("#w189", {autoAlpha: 0}, 66.462);
+  tl.set("#w190", {autoAlpha: 1}, 66.547); tl.set("#w190", {autoAlpha: 0}, 66.782);
+  tl.set("#w191", {autoAlpha: 1}, 66.867); tl.set("#w191", {autoAlpha: 0}, 66.967);
+  tl.set("#w192", {autoAlpha: 1}, 67.027); tl.set("#w192", {autoAlpha: 0}, 67.127);
+  tl.set("#w193", {autoAlpha: 1}, 67.127); tl.set("#w193", {autoAlpha: 0}, 67.302);
+  tl.set("#w194", {autoAlpha: 1}, 67.387); tl.set("#w194", {autoAlpha: 0}, 68.742);
+  tl.set("#w195", {autoAlpha: 1}, 68.827); tl.set("#w195", {autoAlpha: 0}, 69.002);
+  tl.set("#w196", {autoAlpha: 1}, 69.087); tl.set("#w196", {autoAlpha: 0}, 69.722);
+  tl.set("#w197", {autoAlpha: 1}, 69.807); tl.set("#w197", {autoAlpha: 0}, 69.907);
+  tl.set("#w198", {autoAlpha: 1}, 69.907); tl.set("#w198", {autoAlpha: 0}, 70.242);
+  tl.set("#w199", {autoAlpha: 1}, 70.327); tl.set("#w199", {autoAlpha: 0}, 70.962);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.5}, 0.000);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.6}, 72.787);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 70.327);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 72.833);
+
+  sink("#bw1", 2.847);
+  rise("#sl", 25.237); sink("#sl", 27.327);
+  pop("#st0", 38.167);
+  pop("#st1", 41.507);
+  pop("#st2", 47.167);
+  pop("#st3", 55.837);
+  tl.to(["#st0","#st1","#st2","#st3"], {autoAlpha: 0, y: -30, duration: .35, ease: "power2.in"}, 60.007);
+  tl.fromTo("#mm1", {autoAlpha: 0, scale: .72, rotation: -2.0}, X({autoAlpha: 1, scale: 1, rotation: 3.0, duration: .28, ease: POP}), 46.137);
+  tl.to("#mm1", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, 47.057);
+  pop("#ctp", 70.477);
+
+        window.__timelines["main"] = tl;
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      else build();
+    </script>
+  </body>
+</html>

@@ -29,6 +29,8 @@ STYLE.md is the *look*.
   `tools/phrasecaps.py` exactly (STYLE.md §2c): same look, 68 px, 3-4 words,
   gentle pause trim. Don't restyle it. One word at a time stays the default.
 - 30 fps from reel 4 onward.
+- **Never cut her profanity** ("load-bearing"), never censor it in captions, and never cut a line
+  or blur a screen "for privacy" unless she asks. Keep client names she says on camera.
 - Output: `REEL-NN.mp4` on her Desktop plus a small `REEL-NN-preview.mp4`.
 
 ## Silence
@@ -105,6 +107,16 @@ Non-negotiable, and cheap:
   ±0.4 s — `BUILD-BRIEF.md` step 10)
 
 ## Deliver
+
+**More reels than Buffer slots (her standing rule, 2026-12-02).** Buffer's free plan
+holds 10 scheduled posts at once. Schedule what fits in plan-date order; every reel
+that doesn't fit is a *leftover*: upload it to her Cloudinary (`reels/`) anyway, add a
+row to the Notion database **«Reels leftovers (Buffer overflow)»**
+(https://app.notion.com/p/42a91df4181d814e904bfa5afc44f41b, data source
+`collection://42a91df4-181d-8174-b1a5-000b14f6d9cb`: Reel, Reel #, Planned date,
+Status=Waiting, Cloudinary, Caption, RUTA id), and create a scheduled task that comes
+back as slots free up, schedules the next leftovers in Buffer and flips their rows to
+Scheduled. RUTA status of every built reel goes to `ready` either way.
 
 Post through Buffer from her Cloudinary (see `BUILD-BRIEF.md`, "After the
 render"), keep RUTA's status and dates in step, add the reel to the review
