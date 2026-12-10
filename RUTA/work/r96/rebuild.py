@@ -17,7 +17,7 @@ _a = np.frombuffer(_pcm, np.int16).astype(float)
 _m = len(_a) // 320
 db = 20 * np.log10(np.sqrt((_a[:_m * 320].reshape(_m, 320) ** 2).mean(1)) + 1)   # 20 ms energy of the raw take
 sp = db > np.percentile(db, 10) + 8.0
-DROP = [(78.40, 80.35)]
+DROP = [(1.0, 2.5), (78.40, 80.35)]      # 1.3-1.84 is a false start: the take proper opens at 3.1
 GAP_KEEP = 0.5                                       # silences shorter than this stay as they are
 
 runs, i, m = [], 0, len(sp)
@@ -35,6 +35,7 @@ for r in runs:
     else: spans.append(list(r))
 segs = [(round(max(a - 0.12, 0), 3), round(b + 0.16, 3)) for a, b in spans]
 # a drop that fell inside a span (start of a kept run) is handled by the run filter above
+FIRST = 0
 clips, t = [], 0.0
 for k, (a, b) in enumerate(segs):
     n = max(1, int(round((b - a) * FPS)))

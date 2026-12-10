@@ -15,7 +15,34 @@ g = G(dur=DUR, reel=NN)
 FIX = {k: v for k, v in json.load(open(os.path.join(ROOT, "work", "r96", "fix.json"), encoding="utf-8")).items() if not k.startswith("(")}
 FIX[(u"в", 71.3)] = u"в Клоді,"
 CAPS = load_caps(NN, FIX)
-W = Words(CAPS)
+# The plate was rebuilt unblurred on 2026-12-10 (work/r96/rebuild.py), so the anchor times below are the OLD plate's.
+# M() maps an old time onto the new plate through the words both caption lists share.
+import difflib, re as _re
+_old = json.load(open(os.path.join(ROOT, "work", "r96", "old-captions.json"), encoding="utf-8"))
+_n = lambda w: _re.sub(r"[^\w]", "", w.lower().replace("'", ""))
+_o = [(_n(p), c["s"]) for c in _old for p in c["w"].split()]
+_pairs = []
+for blk in difflib.SequenceMatcher(None, [x[0] for x in _o], [_n(c["w"]) for c in CAPS], autojunk=False).get_matching_blocks():
+    for k in range(blk.size):
+        _pairs.append((_o[blk.a + k][1], CAPS[blk.b + k]["s"]))
+
+
+def M(t):
+    ps = _pairs
+    if t <= ps[0][0]:
+        return t + ps[0][1] - ps[0][0]
+    for (a0, b0), (a1, b1) in zip(ps, ps[1:]):
+        if a0 <= t <= a1:
+            return b0 + (b1 - b0) * (t - a0) / max(a1 - a0, 1e-6)
+    return t + ps[-1][1] - ps[-1][0]
+
+
+class MW(Words):
+    def hit(self, word, near):
+        return Words.hit(self, word, M(near))
+
+
+W = MW(CAPS)
 S, E = W.s, W.e
 g.cta_start = S(u"то пиши", 71.667)
 
@@ -41,7 +68,7 @@ EXTRA = u"""
 """
 
 # 1 · BEHIND — the cover hook ---------------------------------------------------------------
-t_cov = 2.7
+t_cov = M(2.7)
 F.append(u'        <div id="bw1" class="big" style="top:262px; font-size:104px; line-height:1.02">Скрін → CRM:<br>показую наживо</div>')
 js(u'  sink("#bw1", %.3f);' % t_cov)
 
@@ -49,7 +76,7 @@ js(u'  sink("#bw1", %.3f);' % t_cov)
 t_sl, e_sl = S(u"slash", 26.767), E(u"call.", 27.167)
 F.append(u'        <div id="sl" class="glass slash hid"><small>команда</small>/call</div>')
 js(u'  rise("#sl", %.3f); sink("#sl", %.3f);' % (t_sl - 0.05, e_sl + 1.0))
-g.sfx("click", t_sl + 0.15); g.sfx("whoosh-short", 26.767)
+g.sfx("click", t_sl + 0.15); g.sfx("whoosh-short", M(26.767))
 
 # 3 · step labels as the list goes -----------------------------------------------------------
 STEPS = [(u"CRM", S(u"CRM-систему,", 40.167), 250, 320), (u"Фінанси", S(u"фінанси.", 44.167) - 0.2, 590, 320),
@@ -62,7 +89,7 @@ for i, (txt, t, x, y) in enumerate(STEPS):
     g.sfx("pop", t)
 ids = ",".join('"#st%d"' % i for i in range(len(STEPS)))
 js(u'  tl.to([%s], {autoAlpha: 0, y: -30, duration: .35, ease: "power2.in"}, %.3f);' % (ids, t_end))
-g.sfx("whoosh-short", 40.167)
+g.sfx("whoosh-short", M(40.167))
 
 # 4 · meme -----------------------------------------------------------------------------------
 g.meme(F, J, "20", E(u"статус.", 47.767) + 0.05, dur=1.1, slot="r")
