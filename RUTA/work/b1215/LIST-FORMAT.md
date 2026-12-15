@@ -17,8 +17,12 @@ Reference: app-screenshots/list-format/reference.jpg (her screenshot of another 
 - 74 (40 vibecoding words): do NOT force one per word. Only the easy ones, small and quick: GitHub = logo,
   RLS = tiny 3-row table with a padlock, Supabase/Vercel = logo, API = two boxes + arrow, etc.
 - 87 (what I automated): logos of the tools named (assets/*logo*), small, quick.
-- Images: use what is in the repo (assets/: logos, emoji, memes; app-screenshots/). Google Drive is NOT reachable
-  from a scheduled session; build anything else in HTML/CSS.
+- Images: first the repo (assets/: logos, emoji, memes; app-screenshots/). Then her Google Drive, reachable by link
+  with no login: `python3 work/b1215/drive_ls.py 1OlsTGi9HKdvc3t0pkSpf-vUK0FHuEL0A 3` lists everything
+  (Memes, Photos, Screenshots, Raw materials...), and
+  `curl -sL -o F "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"` downloads one.
+  Filenames are not descriptive: pick by folder name, download a candidate set, look at ONE contact sheet
+  (PIL grid of thumbnails), not image by image. Anything still missing: build it in HTML/CSS.
 
 ## Token rule (hers)
 No redo loops on these four. If something is really blocking (missing asset, the format will not fit, a check
