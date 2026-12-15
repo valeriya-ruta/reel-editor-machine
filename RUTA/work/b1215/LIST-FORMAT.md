@@ -16,7 +16,8 @@ Reference: app-screenshots/list-format/reference.jpg (her screenshot of another 
   IG safe zone on the frame; "zoom" = zoom; etc. Each ~1-2 s, list stays visible (dim it at most).
 - 74 (40 vibecoding words): do NOT force one per word. Only the easy ones, small and quick: GitHub = logo,
   RLS = tiny 3-row table with a padlock, Supabase/Vercel = logo, API = two boxes + arrow, etc.
-- 92 (40 AI-editing techniques): like 85, illustrate on her video where it is easy; skip the rest, fast.
+- 92 (40 AI-editing techniques): fewer examples, NOT full-video. Like the reference's bottom row: small mockup cards
+  (phone-frame thumbnails, ~1/4 width) popping up in the lower part of the frame for a few items, 1-2 s each.
 - 87 (what I automated): NO tool logos (she names no tools). Simple icon animations that say the item literally,
   e.g. "call → CRM" = a phone icon flying into a small table icon; "reminder" = a bell; build in HTML/CSS, quick.
 - Images: first the repo (assets/: logos, emoji, memes; app-screenshots/). Then her Google Drive, reachable by link
