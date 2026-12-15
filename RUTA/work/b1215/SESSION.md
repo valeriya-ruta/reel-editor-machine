@@ -4,7 +4,7 @@ You were started by a scheduled task with a reel number NN. Ruta is asleep: neve
 her anything, never wait for her. Keep tokens low: you orchestrate, one builder subagent builds.
 
 1. `cd RUTA` (repo root is the working dir). Pull the batch files from the planning branch:
-   `git fetch origin claude/dreamy-gauss-jkd5we && git checkout FETCH_HEAD -- work/b1215 work/b1005/utt_env.py app-screenshots/widgets tools work/rNN`
+   `git fetch origin claude/dreamy-gauss-jkd5we && git checkout FETCH_HEAD -- work/b1215 work/b1005/utt_env.py app-screenshots/widgets app-screenshots/founder tools work/rNN`
    (work/rNN holds script.txt, her RUTA script saved on 12-15, and maybe NOTE.md with the format idea.)
 2. Find row NN in `work/b1215/PLAN.md` → STEM, DRIVE id, RUTA id.
 3. `sh work/b1215/setup.sh` (installs whisper/rembg/hyperframes + sound kit, ~5-8 min).
