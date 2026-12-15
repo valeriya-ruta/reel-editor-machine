@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <title>Reel 73 — віджети в Claude</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/rough-4.6.6.js"></script>
+    <style>
+    @font-face { font-family: "Google Sans"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/GoogleSans-400.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 500; font-display: block;
+                 src: url("assets/fonts/GoogleSans-500.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 700; font-display: block;
+                 src: url("assets/fonts/GoogleSans-700.ttf") format("truetype"); }
+    @font-face { font-family: "ProductSans"; font-weight: 900; font-display: block;
+                 src: url("assets/fonts/ProductSans-Black.woff") format("woff"); }
+    @font-face { font-family: "Pangolin"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/Pangolin.ttf") format("truetype"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+            background: #fff; font-family: "Google Sans", system-ui, sans-serif;
+            color: #241919;
+            --primary: #7A1424; --on-surface: #241919; --on-surface-var: #574142;
+            --outline-var: #DEBFBF; --container-low: #FFF0F0; --chip: #FFF8F7; }
+    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             object-fit: cover; }
+    .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+         pointer-events: none; }
+    .hid { opacity: 0; visibility: hidden; }
+
+    /* §00.3.1 above me */
+    .card { position: absolute; background: #FFFFFF; border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10);
+            padding: 36px 40px; }
+    .card .lbl { display: block; font-weight: 500; font-size: 28px;
+                 color: var(--on-surface-var); margin-bottom: 20px; }
+    .card .ttl { display: block; font-weight: 700; font-size: 56px; line-height: 1.08;
+                 letter-spacing: -0.02em; color: var(--on-surface); }
+    .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+    .chip { display: inline-flex; align-items: center; gap: 12px;
+            border: 2px solid var(--outline-var); border-radius: 16px;
+            padding: 14px 24px; font-weight: 500; font-size: 36px;
+            color: var(--on-surface); background: var(--chip); }
+    .chip i { width: 16px; height: 16px; border-radius: 50%; background: var(--primary);
+              display: inline-block; flex: none; }
+    .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.on i { background: #fff; }
+    .pill { position: absolute; display: inline-flex; align-items: center; gap: 16px;
+            background: var(--primary); color: #fff; border-radius: 999px;
+            padding: 30px 54px; font-weight: 500; font-size: 46px; white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 10px 30px rgba(122,20,36,.22); }
+    .pill.light { background: #fff; color: var(--on-surface);
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10); }
+    .num { font-weight: 700; letter-spacing: -0.04em; color: var(--primary); line-height: 1; }
+    .row { display: flex; align-items: center; gap: 18px; }
+    .check { width: 44px; height: 44px; border-radius: 12px; flex: none;
+             border: 3px solid var(--outline-var); background: #fff; position: relative; }
+    .check.on { background: var(--primary); border-color: var(--primary); }
+    .check.on::after { content: ""; position: absolute; left: 13px; top: 5px; width: 11px;
+                       height: 22px; border: solid #fff; border-width: 0 5px 5px 0;
+                       transform: rotate(45deg); }
+    .line { display: block; height: 18px; border-radius: 9px; background: #EFE3E3; }
+    .logo { width: 64px; height: 64px; flex: none; }
+    .logo path { fill: var(--primary); }
+    .mark { display: block; }
+    .mark path { fill: currentColor; }
+
+    /* glass (her review of 61): frosted white over her footage, a hairline rim */
+    .glass { position: absolute; border-radius: 36px; background: rgba(255,255,255,.62);
+             -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.45),
+                         0 12px 36px rgba(36,25,25,.16); }
+    /* shuffle slot: one item at a time, centred above her head */
+    /* her note: a plain white card, no glass around it */
+    .shuf { position: absolute; left: 0; right: 0; margin: auto; width: max-content; top: 340px;
+            transform-origin: 50% 100%; }
+    .shuf .chip { font-size: 40px; padding: 16px 28px; background: #fff; border-color: #fff;
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
+
+    /* §00.3.2 behind me */
+    .big { position: absolute; left: 0; width: 1080px; text-align: center;
+           font-weight: 700; line-height: 0.9; letter-spacing: -0.04em;
+           /* white, her call 2026-10-21: the red read badly over the room */
+           color: #FFFFFF; white-space: nowrap;
+           text-shadow: 0 6px 40px rgba(20,12,12,.30), 0 2px 8px rgba(20,12,12,.22); }
+
+    /* §00.3.3 half screen. Its parked position (up, off frame) is set from JS
+       with gsap.set: a CSS translate here would be parsed by GSAP as a px offset
+       and then stacked under yPercent, and the panel stalls a quarter of the
+       way in (reel 41's first snapshot). Same for #cover. */
+    #panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1240px;
+             background: #FFFFFF; }
+    /* §00.3.4 full screen */
+    #cover { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             background: #FFFFFF; }
+
+    /* §00.5 sketches */
+    .sk { position: absolute; left: 0; top: 0; overflow: visible; }
+    .sk text, .hand { font-family: "Pangolin", cursive; fill: #1E1E1E; color: #1E1E1E; }
+    #front .sk { filter: drop-shadow(0 3px 10px rgba(20,12,12,.22)); }
+    .hand { position: absolute; white-space: nowrap; }
+
+    /* captions — exactly as before §00 (her call 2026-10-21, over the boxed
+       phrases of the spec): kit.py's rail, word by word, upper case */
+    #scrim { position: absolute; left: 20px; top: 1247px; width: 1040px; height: 450px;
+             background-image: url("assets/underlay.png"); background-size: 100% 100%;
+             background-repeat: no-repeat; opacity: 0; visibility: hidden; pointer-events: none; }
+    .wc { position: absolute; left: 0; width: 1080px; top: 1413px; height: 118px;
+          line-height: 118px; text-align: center; color: #fff;
+          font-family: "ProductSans", system-ui, sans-serif; font-size: 90px; font-weight: 900;
+          letter-spacing: -0.015em; white-space: nowrap; opacity: 0; visibility: hidden; }
+    .wc.inv { color: #241919; }
+    /* §00.2 boxed phrase captions (spec; not in use — see .wc) */
+    #caps { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+            pointer-events: none; }
+    .cap { position: absolute; left: 0; width: 1080px; display: flex;
+           justify-content: center; opacity: 0; visibility: hidden; }
+    .cap .box { display: inline-block; max-width: 720px; text-align: center;
+                background: rgba(255,255,255,.94); border-radius: 28px; padding: 16px 30px;
+                font-weight: 500; font-size: 54px; line-height: 1.25; letter-spacing: -0.01em;
+                color: #241919; box-shadow: 0 2px 10px rgba(36,25,25,.10);
+                text-wrap: balance; }
+    .cap .k { position: relative; display: inline-block; padding: 0 .32em; }
+    .cap .kb { position: absolute; inset: 0; border-radius: 999px; background: #7A1424;
+               opacity: 0; }
+    .cap .kt { position: relative; }
+
+    /* comic-relief memes (assets/memes/MEMES.md): a white-framed sticker over her footage,
+       under the captions. c = one big, l / r = a pair. Inside the no-go zones' margins. */
+    .meme { position: absolute; display: flex; align-items: center; justify-content: center; }
+    .meme img { display: block; max-width: 100%; max-height: 100%; border: 10px solid #fff;
+                border-radius: 30px; box-shadow: 0 2px 6px rgba(20,12,12,.18), 0 18px 46px rgba(20,12,12,.28); }
+    .meme.c { left: 180px; top: 330px; width: 720px; height: 900px; }
+    .meme.l { left: 100px; top: 400px; width: 400px; height: 500px; }
+    .meme.r { left: 500px; top: 560px; width: 400px; height: 500px; }
+
+    .prompt { left: 110px; top: 330px; width: 860px; height: 116px; border-radius: 58px; padding: 0 20px 0 40px;
+              display: flex; align-items: center; gap: 18px; font-size: 36px; font-weight: 500; color: #241919; }
+    .prompt .tx { flex: 1; white-space: nowrap; overflow: hidden; }
+    .prompt .tx span { display: inline-block; }
+    .prompt .cur { display: inline-block; width: 3px; height: 40px; background: #7A1424; vertical-align: middle; margin-left: 2px; }
+    .prompt .send { width: 76px; height: 76px; border-radius: 50%; background: #7A1424; flex: none; position: relative; }
+    .prompt .send::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -6px 0 0 -11px;
+                           border-left: 6px solid #fff; border-top: 6px solid #fff; transform: rotate(45deg); }
+    .chip .no { width: 40px; height: 40px; border-radius: 50%; border: 5px solid #B3261E; position: relative; flex: none; box-sizing: border-box; }
+    .chip .no::after { content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 5px; margin-top: -2.5px;
+                       background: #B3261E; transform: rotate(-45deg); }
+    .chip .ok { width: 40px; height: 40px; border-radius: 50%; background: #7A1424; position: relative; flex: none; }
+    .chip .ok::after { content: ""; position: absolute; left: 13px; top: 8px; width: 10px; height: 18px;
+                       border-right: 5px solid #fff; border-bottom: 5px solid #fff; transform: rotate(45deg); }
+    .shuf .chip { display: inline-flex; align-items: center; gap: 16px; }
+    .seg { display: inline-flex; border-radius: 40px; background: #fff; padding: 8px; gap: 8px;
+           box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
+    .seg b { font-size: 40px; font-weight: 500; padding: 14px 40px; border-radius: 32px; position: relative; }
+    .seg .on { background: #7A1424; color: #fff; }
+    .seg .off { color: #574142; }
+    .seg .off i { position: absolute; left: 24px; right: 24px; top: 50%; height: 5px; margin-top: -2px; background: #B3261E;
+                  border-radius: 3px; transform-origin: 0 50%; transform: scaleX(0); }
+    .rf { left: 0; right: 0; margin: auto; top: 330px; width: 170px; height: 170px; border-radius: 50%; }
+    .rf svg { position: absolute; left: 35px; top: 35px; }
+
+    #cover { background: radial-gradient(120% 80% at 50% 35%, #FFFFFF 0%, #F6EFEF 70%, #F1E7E7 100%); }
+    /* a frosted strip under the ink captions while the phone fills the frame */
+    #capbar { position: absolute; left: 70px; right: 70px; top: 1398px; height: 148px; border-radius: 48px;
+              background: rgba(255,255,255,.82); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+              box-shadow: 0 8px 30px rgba(36,25,25,.14); }
+    #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2600px; }
+    #win { position: absolute; left: 0; top: 0; width: 1048px; height: 2208px; border-radius: 110px; background: #141214;
+           padding: 24px; box-sizing: border-box; font-family: "Google Sans", sans-serif;
+           box-shadow: 0 4px 10px rgba(36,25,25,.12), 0 40px 100px rgba(36,25,25,.28); will-change: transform; }
+    #scr { position: absolute; left: 24px; top: 24px; width: 1000px; height: 2160px; border-radius: 88px; overflow: hidden;
+           background: linear-gradient(170deg, #F7E9EA 0%, #EBD3D7 55%, #D9B9C0 100%); }
+    #scr div { position: absolute; }
+    .wg { transform-origin: 0 0; box-shadow: 0 6px 24px rgba(36,25,25,.12); overflow: hidden; }
+    .wg div { position: absolute; }
+    .wg .row { left: 33px; width: 900px; height: 226px; border-radius: 52px; background: #F4EDF1; }
+    .wg .row i { position: absolute; left: 38px; top: 56px; width: 114px; height: 114px; border-radius: 50%; display: flex;
+                 align-items: center; justify-content: center; }
+    .wg .row i.ck { background: #E6DCE4; }
+    .wg .row i.ck::after { content: ""; width: 18px; height: 34px; border-right: 5px solid #260B1A; border-bottom: 5px solid #260B1A;
+                           transform: rotate(45deg) translate(-4px,-4px); }
+    .wg .row b { position: absolute; left: 185px; top: 30px; width: 680px; font-size: 39px; font-weight: 500; color: #260B1A; line-height: 1.28; }
+    .wg .row span { position: absolute; left: 185px; bottom: 26px; font-size: 34px; font-weight: 500; color: #6E5F68; }
+    .wg .lr { left: 55px; width: 860px; height: 120px; }
+    .wg .lr i { position: absolute; left: 0; top: 18px; width: 64px; height: 64px; border-radius: 50%; border: 5px solid #1B2D79; box-sizing: border-box; }
+    .wg .lr i.on { background: #1B2D79; }
+    .wg .lr i.on::after { content: ""; position: absolute; left: 20px; top: 9px; width: 12px; height: 26px;
+                          border-right: 5px solid #fff; border-bottom: 5px solid #fff; transform: rotate(45deg); }
+    .wg .lr b { position: absolute; left: 107px; top: 0; font-size: 40px; font-weight: 500; color: #121C45; white-space: nowrap; }
+    .wg .lr span { position: absolute; left: 107px; top: 56px; font-size: 33px; color: #5A6075; white-space: nowrap; }
+    .ap i { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 44px; display: block; }
+    .ap span { position: absolute; left: -20px; top: 162px; width: 190px; text-align: center; font-size: 28px; font-weight: 500; color: #241919; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0"
+         data-width="1080" data-height="1920" data-duration="74.583" data-fps="30">
+
+      <video id="vid" class="plate" src="assets/base.mp4"
+             data-start="0" data-duration="74.583" data-media-start="0"
+             muted playsinline></video>
+      <div id="behind" class="L">
+        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:282px; font-size:175px">ВІДЖЕТИ</div>
+        <div id="bw2" class="big hid" data-layout-allow-occlusion style="top:290px; font-size:205px">30–60 хв</div>
+      </div>
+      <div id="panel">
+
+      </div>
+      <video id="matte-b1" class="plate matte" src="assets/mattes/b1.webm"
+             data-start="0.000" data-duration="3.667" data-media-start="0"
+             muted playsinline></video>
+      <video id="matte-b2" class="plate matte" src="assets/mattes/b2.webm"
+             data-start="35.967" data-duration="2.533" data-media-start="0"
+             muted playsinline></video>
+      <div id="front" class="L">
+        <div id="mm1" class="meme c hid"><img src="assets/memes/59-cockatiel-alividerchi.jpg"></div>
+        <div id="pr" class="glass prompt hid"><div class="tx"><span id="prt">Зроби мені віджет на головний екран</span><i class="cur"></i></div><div class="send"></div></div>
+        <div id="ls0" class="shuf hid"><span class="chip">чекліст</span></div>
+        <div id="ls1" class="shuf hid"><span class="chip">погода</span></div>
+        <div id="ls2" class="shuf hid"><span class="chip">відлік до запуску</span></div>
+        <div id="ls3" class="shuf hid"><span class="chip">Google Таблиці</span></div>
+        <div id="lm0" class="shuf hid"><span class="chip"><i class="no"></i>банківські дані</span></div>
+        <div id="mm2" class="meme c hid"><img src="assets/memes/07-cillian-side-eye.jpg"></div>
+        <div id="lq0" class="shuf hid"><span class="chip"><i class="no"></i>медичні дані</span></div>
+        <div id="lq1" class="shuf hid"><span class="chip"><i class="no"></i>sensitive інформація</span></div>
+        <div id="rf" class="glass rf hid"><svg width="100" height="100" viewBox="0 0 24 24"><path fill="#7A1424"
+          d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
+        <div id="rq2" class="shuf hid"><span class="seg"><b class="on">Чат</b><b class="off">Код<i></i></b></span></div>
+        <div id="rq0" class="shuf hid"><span class="chip"><i class="ok"></i>платна підписка Claude</span></div>
+        <div id="rq1" class="shuf hid"><span class="chip"><i class="ok"></i>свіжа версія застосунку</span></div>
+        <div id="ctp" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
+             font-size:50px; padding:28px 60px">Підпишись</div>
+      </div>
+      <div id="cover">
+
+        <div id="stage"><div id="win"><div id="scr">
+          <div style="left:56px;top:36px;font-size:34px;font-weight:600;color:#241919">12:54</div>
+          <div style="right:56px;top:36px;font-size:30px;font-weight:600;color:#241919">5G ▮</div>
+          
+<div class="wg" id="wr" style="left:20px;top:150px;width:966px;height:1186px;transform:scale(.5);background:#fff;border-radius:64px">
+  <div style="left:0;top:0;width:966px;height:392px;background:#DF006B;border-radius:64px"></div>
+  <div style="left:57px;top:72px;font-size:38px;font-weight:500;color:#fff">Вівторок, 15 грудня</div>
+  <div id="wrf" style="left:812px;top:45px;width:100px;height:100px;border-radius:50%;background:#B70156">
+    <svg style="position:absolute;left:24px;top:24px" width="52" height="52" viewBox="0 0 24 24"><path fill="#fff" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
+  <div style="left:55px;top:150px;font-size:132px;font-weight:700;color:#fff;letter-spacing:-.01em;line-height:1">3 рілси</div>
+  <div style="right:56px;top:232px;font-size:38px;font-weight:500;color:#fff">2 з 3 готово</div>
+  <div style="left:57px;top:330px;width:276px;height:20px;border-radius:10px;background:#fff"></div>
+  <div style="left:346px;top:330px;width:276px;height:20px;border-radius:10px;background:#fff"></div>
+  <div style="left:635px;top:330px;width:276px;height:20px;border-radius:10px;background:#F36FA8"></div>
+  <div class="row" style="top:425px;background:#FFDDED"><i style="background:#DF006B">
+    <svg width="46" height="46" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" d="M4 7h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm12 4l5-3v8l-5-3"/></svg></i>
+    <b>Що треба знати про віджети в Claude?</b><span style="color:#DF006B;font-weight:600">Зняти</span></div>
+  <div class="row" style="top:670px"><i class="ck"></i><b>Мій додаток нарешті в плюсі: що змінилося?</b><span>Готово</span></div>
+  <div class="row" style="top:915px"><i class="ck"></i><b>Чи можуть Whiteboards у Claude замінити Miro для команди?</b><span>Готово</span></div>
+</div>
+<div class="wg" id="wl" style="left:517px;top:150px;width:966px;height:1177px;transform:scale(.5);background:#fff;border-radius:64px">
+  <div style="left:57px;top:62px;font-size:38px;font-weight:500;color:#3E4660">До запуску «Claude для блогерок»</div>
+  <div style="left:55px;top:160px;font-size:112px;font-weight:700;color:#121C45;line-height:1">13 днів</div>
+  <div style="left:690px;top:136px;width:226px;height:166px;border-radius:52px;background:#1B2D79;text-align:center">
+    <div style="position:static;margin-top:30px;font-size:48px;font-weight:700;color:#fff">$6 600</div>
+    <div style="position:static;font-size:34px;font-weight:500;color:#C9D3F5">з $9 000</div></div>
+  <div style="left:57px;top:345px;width:858px;height:42px;border-radius:21px;background:#DCE3F6;overflow:hidden">
+    <div id="wlbar" style="left:0;top:0;width:73.3%;height:42px;border-radius:21px;background:#1B2D79"></div></div>
+  <div style="left:57px;top:412px;font-size:38px;font-weight:500;color:#121C45">22 з 30 місць · $300</div>
+  <div style="right:51px;top:412px;font-size:38px;font-weight:500;color:#3E4660">Ще 8 місць</div>
+  <div class="lr" style="top:500px"><i class="on"></i><b>3 скіли, які пишуть за мене</b><span>Рілс · 16 грудня</span></div>
+  <div class="lr" style="top:633px"><i class="on"></i><b>Програма на 6 модулів</b><span>Лендінг · 17 грудня</span></div>
+  <div class="lr" style="top:766px"><i class=""></i><b>Як Claude веде мій блог?</b><span>Сторіс · 19 грудня</span></div>
+  <div class="lr" style="top:899px"><i class=""></i><b>Оплата і доступ до курсу</b><span>Чатбот · 21 грудня</span></div>
+  <div class="lr" style="top:1032px"><i class=""></i><b>Бонус для списку очікування</b><span>Розсилка · 24 грудня</span></div>
+  <div style="left:938px;top:520px;width:6px;height:500px;border-radius:3px;background:#C9CDD8"></div>
+</div>
+<div class="wg" id="wi" style="left:20px;top:790px;width:961px;height:570px;background:#101116;border-radius:70px;color:#fff">
+  <div style="left:54px;top:76px;font-size:47px;font-weight:500;color:#C8CBD2">New followers this week</div>
+  <div style="left:810px;top:55px;width:100px;height:100px;border-radius:50%;background:#23252B">
+    <svg style="position:absolute;left:24px;top:24px" width="52" height="52" viewBox="0 0 24 24"><path fill="#fff" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
+  <div style="left:46px;top:165px;font-size:168px;font-weight:700;line-height:.85;letter-spacing:-.01em">+169</div>
+  <div style="left:54px;top:348px;font-size:50px;font-weight:700;color:#3DE57E">64% ↑</div>
+  <div style="left:54px;top:420px;font-size:46px;font-weight:600">Views</div>
+  <div style="left:325px;top:420px;font-size:46px;font-weight:700;color:#3DE57E">25% ↑</div>
+  <div style="left:54px;top:486px;font-size:46px;font-weight:600">Reach</div>
+  <div style="left:325px;top:486px;font-size:46px;font-weight:700;color:#3DE57E">37% ↑</div>
+  <svg style="position:absolute;left:0;top:0" width="961" height="570" viewBox="0 0 961 570">
+    <path id="wia" d="M514 457 C560 440 600 440 640 425 C680 412 700 410 720 370 C745 300 760 260 790 245 C815 233 825 200 845 160 L845 505 L514 505 Z" fill="#153A29"/>
+    <path d="M520 440 C570 420 620 395 660 380 C700 360 760 335 840 312" fill="none" stroke="#6C7078" stroke-width="9" stroke-dasharray="1 22" stroke-linecap="round"/>
+    <path id="wil" d="M514 457 C560 440 600 440 640 425 C680 412 700 410 720 370 C745 300 760 260 790 245 C815 233 825 200 845 160" fill="none" stroke="#3DE57E" stroke-width="16" stroke-linecap="round"/>
+    <g id="wis"><circle cx="860" cy="135" r="36" fill="#3DE57E"/><circle cx="836" cy="142" r="7" fill="#F58BB0"/><circle cx="884" cy="142" r="7" fill="#F58BB0"/>
+      <circle cx="850" cy="128" r="4" fill="#101116"/><circle cx="870" cy="128" r="4" fill="#101116"/>
+      <path d="M848 143 Q860 154 872 143" fill="none" stroke="#101116" stroke-width="4" stroke-linecap="round"/></g>
+  </svg>
+</div>
+          <div class="ap" style="left:52px;top:1440px"><i style="background:#D97757"></i><span>Claude</span></div>
+<div class="ap" style="left:292px;top:1440px"><i style="background:#C13584"></i><span>Instagram</span></div>
+<div class="ap" style="left:532px;top:1440px"><i style="background:#5F6368"></i><span>Камера</span></div>
+<div class="ap" style="left:772px;top:1440px"><i style="background:#F2B8C6"></i><span>Фото</span></div>
+<div class="ap" style="left:52px;top:1670px"><i style="background:#F4C430"></i><span>Нотатки</span></div>
+<div class="ap" style="left:292px;top:1670px"><i style="background:#4F7FD9"></i><span>Календар</span></div>
+<div class="ap" style="left:532px;top:1670px"><i style="background:#6B8E9F"></i><span>Пошта</span></div>
+<div class="ap" style="left:772px;top:1670px"><i style="background:#57A773"></i><span>Карти</span></div>
+          <div style="left:30px;top:1890px;width:940px;height:200px;border-radius:60px;background:rgba(255,255,255,.45)"></div>
+          <div class="ap" style="left:52px;top:1930px"><i style="background:#3C8D5A"></i></div>
+<div class="ap" style="left:292px;top:1930px"><i style="background:#2F6FD6"></i></div>
+<div class="ap" style="left:532px;top:1930px"><i style="background:#E8EAED"></i></div>
+<div class="ap" style="left:772px;top:1930px"><i style="background:#7A1424"></i></div>
+        </div></div></div>
+        <div id="capbar"></div>
+      </div>
+      <div id="scrim"></div>
+      <div id="caps">
+      <div class="wc" id="w0">В CLAUDE</div>
+      <div class="wc" id="w1">ТЕПЕР</div>
+      <div class="wc" id="w2">Є</div>
+      <div class="wc" id="w4">І</div>
+      <div class="wc" id="w5">ОСЬ</div>
+      <div class="wc" id="w6">УСЕ,</div>
+      <div class="wc" id="w7">ЩО</div>
+      <div class="wc" id="w8">ТИ</div>
+      <div class="wc" id="w9">МАЄШ</div>
+      <div class="wc" id="w10">ПРО</div>
+      <div class="wc" id="w11">НИХ</div>
+      <div class="wc" id="w12">ЗНАТИ.</div>
+      <div class="wc" id="w13">ТОБІ</div>
+      <div class="wc" id="w14">БІЛЬШЕ</div>
+      <div class="wc" id="w15">НЕ</div>
+      <div class="wc" id="w16">ТРЕБА</div>
+      <div class="wc" id="w17">КАЧАТИ</div>
+      <div class="wc" id="w18">ОКРЕМИЙ</div>
+      <div class="wc" id="w19">ЗАСТОСУНОК</div>
+      <div class="wc" id="w20">ЗАРАДИ</div>
+      <div class="wc" id="w21">ТРЕКЕРА</div>
+      <div class="wc" id="w22">ЗВИЧОК</div>
+      <div class="wc" id="w23">ЧИ</div>
+      <div class="wc" id="w24">ВІДЛІКУ</div>
+      <div class="wc" id="w25">ДО</div>
+      <div class="wc" id="w26">ЗАПУСКУ,</div>
+      <div class="wc" id="w27">БО ТИ</div>
+      <div class="wc" id="w28">ПРОСТО</div>
+      <div class="wc" id="w29">ПИШЕШ</div>
+      <div class="wc" id="w30">CLAUDE:</div>
+      <div class="wc" id="w37">І</div>
+      <div class="wc" id="w38">ПОЯСНЮЄШ,</div>
+      <div class="wc" id="w39">ЩО</div>
+      <div class="wc" id="w40">ТИ</div>
+      <div class="wc" id="w41">ХОЧЕШ</div>
+      <div class="wc" id="w42">ТАМ</div>
+      <div class="wc" id="w43">БАЧИТИ.</div>
+      <div class="wc" id="w44">ЦЕ</div>
+      <div class="wc" id="w45">МОЖЕ</div>
+      <div class="wc" id="w46">БУТИ</div>
+      <div class="wc" id="w47">ЧЕКЛІСТ,</div>
+      <div class="wc" id="w48">ПОГОДА,</div>
+      <div class="wc" id="w49">ВІДЛІК</div>
+      <div class="wc" id="w50">ДО</div>
+      <div class="wc" id="w51">ЗАПУСКУ</div>
+      <div class="wc" id="w52">АБО</div>
+      <div class="wc" id="w53">ДАНІ</div>
+      <div class="wc" id="w54">З</div>
+      <div class="wc" id="w55">КОННЕКТОРУ,</div>
+      <div class="wc" id="w56">НАПРИКЛАД</div>
+      <div class="wc" id="w57">З GOOGLE</div>
+      <div class="wc" id="w58">ТАБЛИЦЬ.</div>
+      <div class="wc" id="w59">ОДРАЗУ</div>
+      <div class="wc" id="w60">СКАЖУ,</div>
+      <div class="wc" id="w61">ЩО В</div>
+      <div class="wc" id="w62">НЬОГО</div>
+      <div class="wc" id="w63">Є</div>
+      <div class="wc" id="w64">ДОСИТЬ</div>
+      <div class="wc" id="w65">СИЛЬНІ</div>
+      <div class="wc" id="w66">ЛІМІТИ.</div>
+      <div class="wc" id="w67">НАПРИКЛАД,</div>
+      <div class="wc" id="w68">МЕНІ</div>
+      <div class="wc" id="w69">ВІН</div>
+      <div class="wc" id="w70">ВІДМОВИВ</div>
+      <div class="wc" id="w71">В ПІДКЛЮЧЕННІ</div>
+      <div class="wc" id="w72">ВЖЕ</div>
+      <div class="wc" id="w73">ІСНУЮЧОГО</div>
+      <div class="wc" id="w74">ДАШБОРДУ</div>
+      <div class="wc" id="w75">ПРОСТО</div>
+      <div class="wc" id="w76">ТОМУ,</div>
+      <div class="wc" id="w77">ЩО ТАМ</div>
+      <div class="wc" id="w78">Є</div>
+      <div class="wc" id="w79">БАНКІВСЬКІ</div>
+      <div class="wc" id="w80">ДАНІ</div>
+      <div class="wc" id="w81">І ВІН</div>
+      <div class="wc" id="w82">ПРО</div>
+      <div class="wc" id="w83">ЦЕ</div>
+      <div class="wc" id="w84">ЗНАЄ.</div>
+      <div class="wc" id="w85">ТАКОЖ</div>
+      <div class="wc" id="w86">У НЬОГО</div>
+      <div class="wc" id="w87">Є</div>
+      <div class="wc" id="w88">ЛІМІТИ</div>
+      <div class="wc" id="w89">НА</div>
+      <div class="wc" id="w90">МЕДИЧНІ</div>
+      <div class="wc" id="w91">ДАНІ</div>
+      <div class="wc" id="w92">І ВЗАГАЛІ</div>
+      <div class="wc" id="w93">БУДЬ-ЯКУ</div>
+      <div class="wc" id="w94">SENSITIVE</div>
+      <div class="wc" id="w95">ІНФОРМАЦІЮ,</div>
+      <div class="wc" id="w96">ЯКУ</div>
+      <div class="wc" id="w97">ВІН</div>
+      <div class="wc" id="w98">ТАКОЮ</div>
+      <div class="wc" id="w99">ВВАЖАЄ.</div>
+      <div class="wc" id="w100">ЩЕ</div>
+      <div class="wc" id="w101">ОДИН</div>
+      <div class="wc" id="w102">МІНУС</div>
+      <div class="wc" id="w103">ЩО</div>
+      <div class="wc" id="w104">ДАНІ</div>
+      <div class="wc" id="w105">ТАМ</div>
+      <div class="wc" id="w106">ОНОВЛЮЮТЬСЯ</div>
+      <div class="wc" id="w107">НЕ МОМЕНТАЛЬНО,</div>
+      <div class="wc" id="w108">ЯК У</div>
+      <div class="wc" id="w109">ДАШБОРДІ,</div>
+      <div class="wc" id="w110">А</div>
+      <div class="wc" id="w111">КОЖНІ</div>
+      <div class="wc" id="w114">МОЖНА</div>
+      <div class="wc" id="w115">ТАКОЖ</div>
+      <div class="wc" id="w116">НАТИСНУТИ</div>
+      <div class="wc" id="w117">САМОСТІЙНО</div>
+      <div class="wc" id="w118">НА</div>
+      <div class="wc" id="w119">КНОПКУ</div>
+      <div class="wc" id="w120">ОНОВИТИ,</div>
+      <div class="wc" id="w121">ЩОБ</div>
+      <div class="wc" id="w122">ЗАФОРСИТИ</div>
+      <div class="wc" id="w123">ЦІ</div>
+      <div class="wc" id="w124">ЗМІНИ.</div>
+      <div class="wc" id="w125">І</div>
+      <div class="wc" id="w126">ЩОБ</div>
+      <div class="wc" id="w127">УСЕ</div>
+      <div class="wc" id="w128">ЗАПРАЦЮВАЛО,</div>
+      <div class="wc" id="w129">ТОБІ</div>
+      <div class="wc" id="w130">ПОТРІБНА</div>
+      <div class="wc" id="w131">ПЛАТНА</div>
+      <div class="wc" id="w132">ПІДПИСКА</div>
+      <div class="wc" id="w133">CLAUDE</div>
+      <div class="wc" id="w134">І</div>
+      <div class="wc" id="w135">СВІЖА</div>
+      <div class="wc" id="w136">ВЕРСІЯ</div>
+      <div class="wc" id="w137">ЗАСТОСУНКУ.</div>
+      <div class="wc" id="w138">ДОСТАТНЬО ПРОСТО</div>
+      <div class="wc" id="w139">ВІДКРИТИ</div>
+      <div class="wc" id="w140">БУДЬ-ЯКИЙ</div>
+      <div class="wc" id="w141">ЗВИЧАЙНИЙ</div>
+      <div class="wc" id="w142">ЧАТ,</div>
+      <div class="wc" id="w143">НЕ</div>
+      <div class="wc" id="w144">КОД,</div>
+      <div class="wc" id="w145">ЗВИЧАЙНИЙ</div>
+      <div class="wc" id="w146">ЧАТ,</div>
+      <div class="wc" id="w147">І</div>
+      <div class="wc" id="w148">ПОПРОСИТИ</div>
+      <div class="wc" id="w149">ЙОГО</div>
+      <div class="wc" id="w150">СТВОРИТИ</div>
+      <div class="wc" id="w151">ВІДЖЕТ.</div>
+      <div class="wc" id="w152">ТУТ</div>
+      <div class="wc" id="w153">ЖЕ</div>
+      <div class="wc" id="w154">МОЖНА</div>
+      <div class="wc" id="w155">З НИМ</div>
+      <div class="wc" id="w156">ПОБРЕЙНШТОРМИТИ</div>
+      <div class="wc" id="w157">І</div>
+      <div class="wc" id="w158">В КІНЦІ</div>
+      <div class="wc" id="w159">ПОБАЧИТИ,</div>
+      <div class="wc" id="w160">ЯК ВІН</div>
+      <div class="wc" id="w161">ВИГЛЯДАЄ,</div>
+      <div class="wc" id="w162">І</div>
+      <div class="wc" id="w163">ВНЕСТИ</div>
+      <div class="wc" id="w164">ЯКІСЬ</div>
+      <div class="wc" id="w165">ЗМІНИ.</div>
+      <div class="wc" id="w166">ТОМУ</div>
+      <div class="wc" id="w167">ОСЬ</div>
+      <div class="wc inv" id="w168">ДЕКІЛЬКА</div>
+      <div class="wc inv" id="w169">ІДЕЙ</div>
+      <div class="wc inv" id="w170">ВІДЖЕТІВ:</div>
+      <div class="wc inv" id="w171">ПЕРШИЙ</div>
+      <div class="wc inv" id="w172">СПИСОК</div>
+      <div class="wc inv" id="w173">РІЛСІВ,</div>
+      <div class="wc inv" id="w174">ЯКІ МОЖНА</div>
+      <div class="wc inv" id="w175">ЗАПОСТИТИ</div>
+      <div class="wc inv" id="w176">СЬОГОДНІ,</div>
+      <div class="wc inv" id="w177">ЧЕРЕЗ</div>
+      <div class="wc inv" id="w178">КОННЕКТОР RUTA.</div>
+      <div class="wc inv" id="w179">ДРУГЕ.</div>
+      <div class="wc inv" id="w180">ПОТОЧНА</div>
+      <div class="wc inv" id="w181">СТАТИСТИКА</div>
+      <div class="wc inv" id="w182">В ІНСТАГРАМІ</div>
+      <div class="wc inv" id="w183">ЧЕРЕЗ</div>
+      <div class="wc inv" id="w184">КОННЕКТОР</div>
+      <div class="wc inv" id="w185">BUFFER</div>
+      <div class="wc inv" id="w186">АБО</div>
+      <div class="wc inv" id="w187">WINDSOR.</div>
+      <div class="wc inv" id="w188">І</div>
+      <div class="wc inv" id="w189">ТРЕТЄ:</div>
+      <div class="wc inv" id="w190">СПИСОК</div>
+      <div class="wc inv" id="w191">ЗАДАЧ</div>
+      <div class="wc inv" id="w192">З КІЛЬКІСТЮ</div>
+      <div class="wc inv" id="w193">ДНІВ</div>
+      <div class="wc inv" id="w194">ДО</div>
+      <div class="wc inv" id="w195">ЗАПУСКУ.</div>
+      <div class="wc inv" id="w196">І</div>
+      <div class="wc" id="w197">ОБОВ'ЯЗКОВО</div>
+      </div>
+
+      <audio id="vo" src="assets/base.mp4"
+             data-start="0" data-duration="74.583" data-media-start="0"></audio>
+    </div>
+
+    <script>
+      function build() {
+        var tl = gsap.timeline({paused: true});
+
+  function bez(x1, y1, x2, y2) {
+    function a(p1, p2) { return 1 - 3 * p2 + 3 * p1; }
+    function b(p1, p2) { return 3 * p2 - 6 * p1; }
+    function c(p1) { return 3 * p1; }
+    function at(t, p1, p2) { return ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t; }
+    function slope(t, p1, p2) { return 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1); }
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var t = x;
+      for (var i = 0; i < 8; i++) {
+        var s = slope(t, x1, x2); if (Math.abs(s) < 1e-6) break;
+        t -= (at(t, x1, x2) - x) / s;
+      }
+      t = Math.min(1, Math.max(0, t));
+      return at(t, y1, y2);
+    };
+  }
+  var POP = bez(.34, 1.56, .64, 1), RISE = bez(.2, .9, .25, 1), SLIDE = bez(.65, 0, .25, 1);
+  var PUSH = "#vid, .matte";
+  gsap.set("#panel", {yPercent: -101}); gsap.set("#cover", {yPercent: 101});
+  var NO = {immediateRender: false};
+  function X(o) { for (var k in NO) o[k] = NO[k]; return o; }
+
+  // arrivals (§00.7): pops 0.5-0.6 s, rise-ins 0.7 s; exits quicker, easing in
+  function pop(sel, t, d) {
+    tl.fromTo(sel, {autoAlpha: 0, scale: .6}, X({autoAlpha: 1, scale: 1, duration: d || .55, ease: POP}), t);
+  }
+  function rise(sel, t, dy) {
+    tl.fromTo(sel, {autoAlpha: 0, y: dy || 60}, X({autoAlpha: 1, y: 0, duration: .7, ease: RISE}), t);
+  }
+  function fadein(sel, t, d) { tl.fromTo(sel, {autoAlpha: 0}, X({autoAlpha: 1, duration: d || .4}), t); }
+  function out(sel, t) { tl.to(sel, {autoAlpha: 0, scale: .9, duration: .3, ease: "power2.in"}, t); }
+  function sink(sel, t) { tl.to(sel, {autoAlpha: 0, y: 40, duration: .35, ease: "power2.in"}, t); }
+
+  // shuffle (her idea on reel 61, 2026-11-23): a list through ONE slot, like
+  // cards — each item rises in from below on its word, the last one leaves
+  // upward as the next arrives. sels: ["#a", "#b", ...], times: their words,
+  // end: when the last one goes. Markup: '<div id="a" class="shuf hid">
+  // <span class="chip"><i></i>…</span></div>' (any element works).
+  function shuffle(sels, times, end) {
+    sels.forEach(function (sel, i) {
+      tl.fromTo(sel, {autoAlpha: 0, y: 90, scale: .92, rotationX: -35},
+                X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .55, ease: "back.out(1.4)"}), times[i]);
+      var out = i + 1 < sels.length ? times[i + 1] : end;
+      tl.to(sel, {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .4, ease: "power2.in"}, out - .05);
+    });
+  }
+
+  // §00.3.3 half screen: the panel comes down as the video goes down
+  function half(t0, t1) {
+    tl.fromTo("#panel", {yPercent: -101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.fromTo(PUSH, {y: 0}, X({y: 330, duration: .85, ease: SLIDE}), t0);
+    tl.to("#panel", {yPercent: -101, duration: .85, ease: SLIDE}, t1);
+    tl.to(PUSH, {y: 0, duration: .85, ease: SLIDE}, t1);
+  }
+  // §00.3.4 full screen: white up from the bottom over everything
+  function full(t0, t1) {
+    tl.fromTo("#cover", {yPercent: 101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.to("#cover", {yPercent: 101, duration: .85, ease: SLIDE}, t1);
+  }
+
+  // ---- §00.5 Excalidraw sketches (rough.js), drawn on stroke by stroke ----
+  // roughness 1 ≈ Excalidraw's own default — 2.4 was "too sloppy" (her review of 41)
+  var SKO = {roughness: 1.0, bowing: 1.0, strokeWidth: 4.5, stroke: "#1E1E1E",
+             disableMultiStroke: false, preserveVertices: false};
+  var HACH = {fill: "#F2C7CA", fillStyle: "hachure", hachureGap: 16, hachureAngle: -41,
+              fillWeight: 2.5};
+  var _ink = "#1E1E1E";
+  function opt(o, seed) { var r = {}; for (var k in SKO) r[k] = SKO[k]; r.stroke = _ink;
+    for (var k2 in (o || {})) r[k2] = o[k2]; r.seed = seed; return r; }
+  function hatch(o) { var r = {}; for (var k in HACH) r[k] = HACH[k];
+    for (var k2 in (o || {})) r[k2] = o[k2]; return r; }
+  function rrectD(x, y, w, h, r) {
+    return "M" + (x + r) + " " + y + " H" + (x + w - r) + " A" + r + " " + r + " 0 0 1 " + (x + w) + " " + (y + r) +
+           " V" + (y + h - r) + " A" + r + " " + r + " 0 0 1 " + (x + w - r) + " " + (y + h) +
+           " H" + (x + r) + " A" + r + " " + r + " 0 0 1 " + x + " " + (y + h - r) +
+           " V" + (y + r) + " A" + r + " " + r + " 0 0 1 " + (x + r) + " " + y + " Z";
+  }
+  var SK = {};
+  // a sketch is a named group of rough shapes inside one <svg class="sk">
+  function sketch(name, svgId) {
+    var svg = document.getElementById(svgId);
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("id", "sk-" + name); svg.appendChild(g);
+    // Over her footage (her review of 41, "not passing even AA"): a thin line
+    // of any one colour fails against her light room — white included. So
+    // over the footage closed shapes are solid white stickers with the dark
+    // Excalidraw outline, and open strokes and free labels are dark ink with a
+    // thick white halo, which reads on light and dark ground alike. On the
+    // white panel and cover nothing changes. Explicit colours win.
+    var foot = !!(svg.closest && svg.closest("#front"));
+    SK[name] = {g: g, rc: rough.svg(svg), shapes: [], foot: foot, boxes: [], ink: "#1E1E1E"};
+    return SK[name];
+  }
+  function _add(s, node, kind, o) {   // o.halo === false: a stroke over a white card / pill (a strike-through) needs none
+    s.g.appendChild(node);
+    var paths = [].slice.call(node.querySelectorAll ? node.querySelectorAll("path") : []);
+    if (node.tagName === "path") paths = [node];
+    paths.forEach(function (p) {
+      var f = p.getAttribute("fill");
+      if (f && f !== "none") { p.style.opacity = 0; p.dataset.fill = "1"; return; }  // a solid fill fades in
+      var L = 0; try { L = p.getTotalLength(); } catch (e) {}
+      if (s.foot && !(o && o.halo === false)) {   // the white halo under a stroke over the footage
+        var h = p.cloneNode(false);
+        h.setAttribute("stroke", "#FFFFFF");
+        h.setAttribute("stroke-width", (parseFloat(p.getAttribute("stroke-width")) || 4.5) + 8);
+        p.parentNode.insertBefore(h, p);
+        p._halo = h;
+      }
+      [p, p._halo].forEach(function (q) { if (!q) return;
+        q.style.strokeDasharray = L + " " + (L + 2); q.style.strokeDashoffset = L + 1;
+        q.style.strokeLinecap = "round"; q.style.strokeLinejoin = "round"; });
+    });
+    s.shapes.push({paths: paths, kind: kind || "stroke"});
+  }
+  // a closed shape over the footage: solid white with a dark outline (see sketch())
+  function _closed(s, oo, o, x, y, w, h) {
+    if (s.foot && !(o && o.fill === false)) {
+      oo.fill = "#FFFFFF"; oo.fillStyle = "solid";
+      if (!(o && o.stroke)) oo.stroke = "#1E1E1E";
+      s.boxes.push([x, y, x + w, y + h]);
+    }
+    return oo;
+  }
+  function box(name, x, y, w, h, o) { _ink = SK[name].ink;      // rounded rough box, radius 28 (§00.5.2)
+    var s = SK[name], r = (o && o.r) || 28;
+    var oo = opt(o, (o && o.seed) || 7);
+    if (o && o.fill) { var f = hatch(o.fill === true ? {} : {fill: o.fill}); for (var k in f) oo[k] = f[k]; }
+    else _closed(s, oo, o, x, y, w, h);
+    _add(s, s.rc.path(rrectD(x, y, w, h, r), oo));
+  }
+  function ell(name, cx, cy, w, h, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.ellipse(cx, cy, w, h, _closed(s, opt(o, (o && o.seed) || 11), o, cx - w / 2, cy - h / 2, w, h))); }
+  // any closed hand-drawn outline (a cloud…): d is an SVG path, bbox its bounds
+  function blob(name, d, bbox, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.path(d, _closed(s, opt(o, (o && o.seed) || 23), o, bbox[0], bbox[1], bbox[2], bbox[3]))); }
+  function ln(name, x1, y1, x2, y2, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.line(x1, y1, x2, y2, opt(o, (o && o.seed) || 13)), null, o); }
+  function under(name, x1, y, x2, o) { _ink = SK[name].ink; var s = SK[name];      // a hand underline
+    _add(s, s.rc.curve([[x1, y + 4], [(x1 + x2) / 2, y - 6], [x2, y + 2]], opt(o, (o && o.seed) || 17)), null, o); }
+  function arrow(name, x1, y1, x2, y2, o) { _ink = SK[name].ink;
+    var s = SK[name], oo = opt(o, (o && o.seed) || 19), bend = (o && o.bend != null) ? o.bend : .12;
+    var mx = (x1 + x2) / 2 + (y2 - y1) * bend, my = (y1 + y2) / 2 - (x2 - x1) * bend;
+    _add(s, s.rc.curve([[x1, y1], [mx, my], [x2, y2]], oo), null, o);
+    var ang = Math.atan2(y2 - my, x2 - mx), L = 38, sp = .5;
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang - sp), y2 - L * Math.sin(ang - sp), oo), "head", o);
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang + sp), y2 - L * Math.sin(ang + sp), oo), "head", o);
+  }
+  function label(name, x, y, txt, o) {   // Pangolin, fades in after its shapes
+    var s = SK[name], t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", (o && o.anchor) || "middle");
+    t.setAttribute("font-size", (o && o.size) || 50);
+    var inside = s.boxes.some(function (b) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] + 20; });
+    t.style.fill = (o && o.color) || "#1E1E1E";
+    if (s.foot && !inside) {         // a free label over the footage gets the white halo too
+      t.style.stroke = "#FFFFFF"; t.style.strokeWidth = "12px"; t.style.paintOrder = "stroke";
+      t.style.strokeLinejoin = "round";
+    }
+    t.textContent = txt; t.style.opacity = 0; s.g.appendChild(t);
+    s.shapes.push({text: t});
+  }
+  // draw a sketch on from time t: each stroke 0.7 s, in sequence (the next one
+  // starts as the last is two-thirds done); a label fades in after its box.
+  function draw(name, t, per) {
+    var s = SK[name], at = t; per = per || .7;
+    s.shapes.forEach(function (sh) {
+      if (sh.text) { tl.to(sh.text, {opacity: 1, duration: .35}, at + .05); return; }
+      // an arrowhead is a flick, not a stroke: the arrow reads as one gesture
+      if (sh.kind === "head") {
+        sh.paths.forEach(function (p) { tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: .18, ease: "power1.out"}, at); });
+        at += .12; return;
+      }
+      sh.paths.forEach(function (p, i) {
+        if (p.dataset.fill) { tl.to(p, {opacity: 1, duration: .3}, at); return; }
+        tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: per, ease: "power1.inOut"}, at + i * .12);
+      });
+      at += per * .66 + (sh.paths.length - 1) * .12;
+    });
+    return at;
+  }
+  function erase(name, t) { tl.to("#sk-" + name, {autoAlpha: 0, duration: .3, ease: "power2.in"}, t); }
+
+  gsap.set(PUSH, {transformOrigin: "540px 900px"});
+  tl.fromTo(PUSH, {scale: 1}, {scale: 1.045, duration: 74.583, ease: "none"}, 0);
+
+  tl.set("#w0", {autoAlpha: 1}, 0.000); tl.set("#w0", {autoAlpha: 0}, 0.425);
+  tl.set("#w1", {autoAlpha: 1}, 0.510); tl.set("#w1", {autoAlpha: 0}, 0.765);
+  tl.set("#w2", {autoAlpha: 1}, 0.850); tl.set("#w2", {autoAlpha: 0}, 0.950);
+  tl.set("#w4", {autoAlpha: 1}, 1.370); tl.set("#w4", {autoAlpha: 0}, 1.525);
+  tl.set("#w5", {autoAlpha: 1}, 1.610); tl.set("#w5", {autoAlpha: 0}, 1.785);
+  tl.set("#w6", {autoAlpha: 1}, 1.870); tl.set("#w6", {autoAlpha: 0}, 2.185);
+  tl.set("#w7", {autoAlpha: 1}, 2.270); tl.set("#w7", {autoAlpha: 0}, 2.370);
+  tl.set("#w8", {autoAlpha: 1}, 2.390); tl.set("#w8", {autoAlpha: 0}, 2.505);
+  tl.set("#w9", {autoAlpha: 1}, 2.590); tl.set("#w9", {autoAlpha: 0}, 2.745);
+  tl.set("#w10", {autoAlpha: 1}, 2.830); tl.set("#w10", {autoAlpha: 0}, 2.930);
+  tl.set("#w11", {autoAlpha: 1}, 2.990); tl.set("#w11", {autoAlpha: 0}, 3.090);
+  tl.set("#w12", {autoAlpha: 1}, 3.110); tl.set("#w12", {autoAlpha: 0}, 3.448);
+  tl.set("#w13", {autoAlpha: 1}, 3.533); tl.set("#w13", {autoAlpha: 0}, 3.998);
+  tl.set("#w14", {autoAlpha: 1}, 4.083); tl.set("#w14", {autoAlpha: 0}, 4.218);
+  tl.set("#w15", {autoAlpha: 1}, 4.303); tl.set("#w15", {autoAlpha: 0}, 4.403);
+  tl.set("#w16", {autoAlpha: 1}, 4.463); tl.set("#w16", {autoAlpha: 0}, 4.618);
+  tl.set("#w17", {autoAlpha: 1}, 4.703); tl.set("#w17", {autoAlpha: 0}, 5.018);
+  tl.set("#w18", {autoAlpha: 1}, 5.103); tl.set("#w18", {autoAlpha: 0}, 5.378);
+  tl.set("#w19", {autoAlpha: 1}, 5.463); tl.set("#w19", {autoAlpha: 0}, 5.918);
+  tl.set("#w20", {autoAlpha: 1}, 6.003); tl.set("#w20", {autoAlpha: 0}, 6.259);
+  tl.set("#w21", {autoAlpha: 1}, 6.344); tl.set("#w21", {autoAlpha: 0}, 6.657);
+  tl.set("#w22", {autoAlpha: 1}, 6.742); tl.set("#w22", {autoAlpha: 0}, 6.998);
+  tl.set("#w23", {autoAlpha: 1}, 7.083); tl.set("#w23", {autoAlpha: 0}, 7.183);
+  tl.set("#w24", {autoAlpha: 1}, 7.263); tl.set("#w24", {autoAlpha: 0}, 7.598);
+  tl.set("#w25", {autoAlpha: 1}, 7.683); tl.set("#w25", {autoAlpha: 0}, 7.783);
+  tl.set("#w26", {autoAlpha: 1}, 7.823); tl.set("#w26", {autoAlpha: 0}, 8.278);
+  tl.set("#w27", {autoAlpha: 1}, 8.363); tl.set("#w27", {autoAlpha: 0}, 8.518);
+  tl.set("#w28", {autoAlpha: 1}, 8.603); tl.set("#w28", {autoAlpha: 0}, 8.798);
+  tl.set("#w29", {autoAlpha: 1}, 8.883); tl.set("#w29", {autoAlpha: 0}, 9.034);
+  tl.set("#w30", {autoAlpha: 1}, 9.119); tl.set("#w30", {autoAlpha: 0}, 9.548);
+  tl.set("#w37", {autoAlpha: 1}, 11.503); tl.set("#w37", {autoAlpha: 0}, 11.718);
+  tl.set("#w38", {autoAlpha: 1}, 11.803); tl.set("#w38", {autoAlpha: 0}, 12.198);
+  tl.set("#w39", {autoAlpha: 1}, 12.283); tl.set("#w39", {autoAlpha: 0}, 12.383);
+  tl.set("#w40", {autoAlpha: 1}, 12.403); tl.set("#w40", {autoAlpha: 0}, 12.503);
+  tl.set("#w41", {autoAlpha: 1}, 12.563); tl.set("#w41", {autoAlpha: 0}, 12.678);
+  tl.set("#w42", {autoAlpha: 1}, 12.763); tl.set("#w42", {autoAlpha: 0}, 12.863);
+  tl.set("#w43", {autoAlpha: 1}, 12.923); tl.set("#w43", {autoAlpha: 0}, 13.248);
+  tl.set("#w44", {autoAlpha: 1}, 13.333); tl.set("#w44", {autoAlpha: 0}, 13.478);
+  tl.set("#w45", {autoAlpha: 1}, 13.563); tl.set("#w45", {autoAlpha: 0}, 13.818);
+  tl.set("#w46", {autoAlpha: 1}, 13.903); tl.set("#w46", {autoAlpha: 0}, 14.138);
+  tl.set("#w47", {autoAlpha: 1}, 14.223); tl.set("#w47", {autoAlpha: 0}, 14.640);
+  tl.set("#w48", {autoAlpha: 1}, 14.725); tl.set("#w48", {autoAlpha: 0}, 15.340);
+  tl.set("#w49", {autoAlpha: 1}, 15.425); tl.set("#w49", {autoAlpha: 0}, 15.580);
+  tl.set("#w50", {autoAlpha: 1}, 15.665); tl.set("#w50", {autoAlpha: 0}, 15.765);
+  tl.set("#w51", {autoAlpha: 1}, 15.805); tl.set("#w51", {autoAlpha: 0}, 16.180);
+  tl.set("#w52", {autoAlpha: 1}, 16.265); tl.set("#w52", {autoAlpha: 0}, 16.460);
+  tl.set("#w53", {autoAlpha: 1}, 16.545); tl.set("#w53", {autoAlpha: 0}, 16.645);
+  tl.set("#w54", {autoAlpha: 1}, 16.705); tl.set("#w54", {autoAlpha: 0}, 16.805);
+  tl.set("#w55", {autoAlpha: 1}, 16.845); tl.set("#w55", {autoAlpha: 0}, 17.280);
+  tl.set("#w56", {autoAlpha: 1}, 17.365); tl.set("#w56", {autoAlpha: 0}, 17.600);
+  tl.set("#w57", {autoAlpha: 1}, 17.685); tl.set("#w57", {autoAlpha: 0}, 17.920);
+  tl.set("#w58", {autoAlpha: 1}, 18.005); tl.set("#w58", {autoAlpha: 0}, 18.548);
+  tl.set("#w59", {autoAlpha: 1}, 18.633); tl.set("#w59", {autoAlpha: 0}, 19.278);
+  tl.set("#w60", {autoAlpha: 1}, 19.363); tl.set("#w60", {autoAlpha: 0}, 19.678);
+  tl.set("#w61", {autoAlpha: 1}, 19.763); tl.set("#w61", {autoAlpha: 0}, 19.863);
+  tl.set("#w62", {autoAlpha: 1}, 19.943); tl.set("#w62", {autoAlpha: 0}, 20.043);
+  tl.set("#w63", {autoAlpha: 1}, 20.123); tl.set("#w63", {autoAlpha: 0}, 20.258);
+  tl.set("#w64", {autoAlpha: 1}, 20.343); tl.set("#w64", {autoAlpha: 0}, 20.618);
+  tl.set("#w65", {autoAlpha: 1}, 20.703); tl.set("#w65", {autoAlpha: 0}, 20.938);
+  tl.set("#w66", {autoAlpha: 1}, 21.023); tl.set("#w66", {autoAlpha: 0}, 21.415);
+  tl.set("#w67", {autoAlpha: 1}, 21.500); tl.set("#w67", {autoAlpha: 0}, 22.025);
+  tl.set("#w68", {autoAlpha: 1}, 22.110); tl.set("#w68", {autoAlpha: 0}, 22.210);
+  tl.set("#w69", {autoAlpha: 1}, 22.290); tl.set("#w69", {autoAlpha: 0}, 22.390);
+  tl.set("#w70", {autoAlpha: 1}, 22.470); tl.set("#w70", {autoAlpha: 0}, 22.865);
+  tl.set("#w71", {autoAlpha: 1}, 22.950); tl.set("#w71", {autoAlpha: 0}, 23.345);
+  tl.set("#w72", {autoAlpha: 1}, 23.430); tl.set("#w72", {autoAlpha: 0}, 23.645);
+  tl.set("#w73", {autoAlpha: 1}, 23.730); tl.set("#w73", {autoAlpha: 0}, 24.405);
+  tl.set("#w74", {autoAlpha: 1}, 24.490); tl.set("#w74", {autoAlpha: 0}, 24.945);
+  tl.set("#w75", {autoAlpha: 1}, 25.030); tl.set("#w75", {autoAlpha: 0}, 25.225);
+  tl.set("#w76", {autoAlpha: 1}, 25.310); tl.set("#w76", {autoAlpha: 0}, 25.627);
+  tl.set("#w77", {autoAlpha: 1}, 25.712); tl.set("#w77", {autoAlpha: 0}, 25.812);
+  tl.set("#w78", {autoAlpha: 1}, 25.852); tl.set("#w78", {autoAlpha: 0}, 25.952);
+  tl.set("#w79", {autoAlpha: 1}, 25.972); tl.set("#w79", {autoAlpha: 0}, 26.387);
+  tl.set("#w80", {autoAlpha: 1}, 26.472); tl.set("#w80", {autoAlpha: 0}, 26.727);
+  tl.set("#w81", {autoAlpha: 1}, 26.812); tl.set("#w81", {autoAlpha: 0}, 26.987);
+  tl.set("#w82", {autoAlpha: 1}, 27.072); tl.set("#w82", {autoAlpha: 0}, 27.172);
+  tl.set("#w83", {autoAlpha: 1}, 27.212); tl.set("#w83", {autoAlpha: 0}, 27.327);
+  tl.set("#w84", {autoAlpha: 1}, 27.412); tl.set("#w84", {autoAlpha: 0}, 27.715);
+  tl.set("#w85", {autoAlpha: 1}, 27.800); tl.set("#w85", {autoAlpha: 0}, 28.065);
+  tl.set("#w86", {autoAlpha: 1}, 28.150); tl.set("#w86", {autoAlpha: 0}, 28.250);
+  tl.set("#w87", {autoAlpha: 1}, 28.310); tl.set("#w87", {autoAlpha: 0}, 28.410);
+  tl.set("#w88", {autoAlpha: 1}, 28.470); tl.set("#w88", {autoAlpha: 0}, 28.685);
+  tl.set("#w89", {autoAlpha: 1}, 28.770); tl.set("#w89", {autoAlpha: 0}, 28.905);
+  tl.set("#w90", {autoAlpha: 1}, 28.990); tl.set("#w90", {autoAlpha: 0}, 29.365);
+  tl.set("#w91", {autoAlpha: 1}, 29.450); tl.set("#w91", {autoAlpha: 0}, 29.625);
+  tl.set("#w92", {autoAlpha: 1}, 29.710); tl.set("#w92", {autoAlpha: 0}, 29.965);
+  tl.set("#w93", {autoAlpha: 1}, 30.050); tl.set("#w93", {autoAlpha: 0}, 30.565);
+  tl.set("#w94", {autoAlpha: 1}, 30.650); tl.set("#w94", {autoAlpha: 0}, 31.025);
+  tl.set("#w95", {autoAlpha: 1}, 31.110); tl.set("#w95", {autoAlpha: 0}, 31.485);
+  tl.set("#w96", {autoAlpha: 1}, 31.570); tl.set("#w96", {autoAlpha: 0}, 31.670);
+  tl.set("#w97", {autoAlpha: 1}, 31.710); tl.set("#w97", {autoAlpha: 0}, 31.810);
+  tl.set("#w98", {autoAlpha: 1}, 31.850); tl.set("#w98", {autoAlpha: 0}, 32.085);
+  tl.set("#w99", {autoAlpha: 1}, 32.170); tl.set("#w99", {autoAlpha: 0}, 32.648);
+  tl.set("#w100", {autoAlpha: 1}, 32.733); tl.set("#w100", {autoAlpha: 0}, 33.098);
+  tl.set("#w101", {autoAlpha: 1}, 33.183); tl.set("#w101", {autoAlpha: 0}, 33.283);
+  tl.set("#w102", {autoAlpha: 1}, 33.323); tl.set("#w102", {autoAlpha: 0}, 33.556);
+  tl.set("#w103", {autoAlpha: 1}, 33.641); tl.set("#w103", {autoAlpha: 0}, 33.741);
+  tl.set("#w104", {autoAlpha: 1}, 33.768); tl.set("#w104", {autoAlpha: 0}, 33.938);
+  tl.set("#w105", {autoAlpha: 1}, 34.023); tl.set("#w105", {autoAlpha: 0}, 34.123);
+  tl.set("#w106", {autoAlpha: 1}, 34.163); tl.set("#w106", {autoAlpha: 0}, 34.518);
+  tl.set("#w107", {autoAlpha: 1}, 34.603); tl.set("#w107", {autoAlpha: 0}, 35.178);
+  tl.set("#w108", {autoAlpha: 1}, 35.263); tl.set("#w108", {autoAlpha: 0}, 35.363);
+  tl.set("#w109", {autoAlpha: 1}, 35.383); tl.set("#w109", {autoAlpha: 0}, 35.858);
+  tl.set("#w110", {autoAlpha: 1}, 35.943); tl.set("#w110", {autoAlpha: 0}, 36.043);
+  tl.set("#w111", {autoAlpha: 1}, 36.083); tl.set("#w111", {autoAlpha: 0}, 36.511);
+  tl.set("#w114", {autoAlpha: 1}, 37.867); tl.set("#w114", {autoAlpha: 0}, 38.182);
+  tl.set("#w115", {autoAlpha: 1}, 38.267); tl.set("#w115", {autoAlpha: 0}, 38.462);
+  tl.set("#w116", {autoAlpha: 1}, 38.547); tl.set("#w116", {autoAlpha: 0}, 38.942);
+  tl.set("#w117", {autoAlpha: 1}, 39.027); tl.set("#w117", {autoAlpha: 0}, 39.462);
+  tl.set("#w118", {autoAlpha: 1}, 39.547); tl.set("#w118", {autoAlpha: 0}, 39.647);
+  tl.set("#w119", {autoAlpha: 1}, 39.687); tl.set("#w119", {autoAlpha: 0}, 39.902);
+  tl.set("#w120", {autoAlpha: 1}, 39.987); tl.set("#w120", {autoAlpha: 0}, 40.322);
+  tl.set("#w121", {autoAlpha: 1}, 40.407); tl.set("#w121", {autoAlpha: 0}, 40.507);
+  tl.set("#w122", {autoAlpha: 1}, 40.547); tl.set("#w122", {autoAlpha: 0}, 41.122);
+  tl.set("#w123", {autoAlpha: 1}, 41.207); tl.set("#w123", {autoAlpha: 0}, 41.307);
+  tl.set("#w124", {autoAlpha: 1}, 41.387); tl.set("#w124", {autoAlpha: 0}, 42.248);
+  tl.set("#w125", {autoAlpha: 1}, 42.333); tl.set("#w125", {autoAlpha: 0}, 42.498);
+  tl.set("#w126", {autoAlpha: 1}, 42.583); tl.set("#w126", {autoAlpha: 0}, 42.683);
+  tl.set("#w127", {autoAlpha: 1}, 42.703); tl.set("#w127", {autoAlpha: 0}, 42.878);
+  tl.set("#w128", {autoAlpha: 1}, 42.963); tl.set("#w128", {autoAlpha: 0}, 43.618);
+  tl.set("#w129", {autoAlpha: 1}, 43.703); tl.set("#w129", {autoAlpha: 0}, 43.803);
+  tl.set("#w130", {autoAlpha: 1}, 43.863); tl.set("#w130", {autoAlpha: 0}, 44.224);
+  tl.set("#w131", {autoAlpha: 1}, 44.309); tl.set("#w131", {autoAlpha: 0}, 44.558);
+  tl.set("#w132", {autoAlpha: 1}, 44.643); tl.set("#w132", {autoAlpha: 0}, 44.998);
+  tl.set("#w133", {autoAlpha: 1}, 45.083); tl.set("#w133", {autoAlpha: 0}, 45.238);
+  tl.set("#w134", {autoAlpha: 1}, 45.323); tl.set("#w134", {autoAlpha: 0}, 45.498);
+  tl.set("#w135", {autoAlpha: 1}, 45.583); tl.set("#w135", {autoAlpha: 0}, 45.898);
+  tl.set("#w136", {autoAlpha: 1}, 45.983); tl.set("#w136", {autoAlpha: 0}, 46.138);
+  tl.set("#w137", {autoAlpha: 1}, 46.223); tl.set("#w137", {autoAlpha: 0}, 46.998);
+  tl.set("#w138", {autoAlpha: 1}, 47.083); tl.set("#w138", {autoAlpha: 0}, 47.498);
+  tl.set("#w139", {autoAlpha: 1}, 47.583); tl.set("#w139", {autoAlpha: 0}, 47.958);
+  tl.set("#w140", {autoAlpha: 1}, 48.043); tl.set("#w140", {autoAlpha: 0}, 48.378);
+  tl.set("#w141", {autoAlpha: 1}, 48.463); tl.set("#w141", {autoAlpha: 0}, 48.798);
+  tl.set("#w142", {autoAlpha: 1}, 48.883); tl.set("#w142", {autoAlpha: 0}, 49.077);
+  tl.set("#w143", {autoAlpha: 1}, 49.162); tl.set("#w143", {autoAlpha: 0}, 49.477);
+  tl.set("#w144", {autoAlpha: 1}, 49.562); tl.set("#w144", {autoAlpha: 0}, 49.937);
+  tl.set("#w145", {autoAlpha: 1}, 50.022); tl.set("#w145", {autoAlpha: 0}, 50.557);
+  tl.set("#w146", {autoAlpha: 1}, 50.642); tl.set("#w146", {autoAlpha: 0}, 50.982);
+  tl.set("#w147", {autoAlpha: 1}, 51.067); tl.set("#w147", {autoAlpha: 0}, 51.212);
+  tl.set("#w148", {autoAlpha: 1}, 51.297); tl.set("#w148", {autoAlpha: 0}, 51.612);
+  tl.set("#w149", {autoAlpha: 1}, 51.697); tl.set("#w149", {autoAlpha: 0}, 51.797);
+  tl.set("#w150", {autoAlpha: 1}, 51.857); tl.set("#w150", {autoAlpha: 0}, 52.212);
+  tl.set("#w151", {autoAlpha: 1}, 52.297); tl.set("#w151", {autoAlpha: 0}, 52.648);
+  tl.set("#w152", {autoAlpha: 1}, 52.733); tl.set("#w152", {autoAlpha: 0}, 52.858);
+  tl.set("#w153", {autoAlpha: 1}, 52.943); tl.set("#w153", {autoAlpha: 0}, 53.043);
+  tl.set("#w154", {autoAlpha: 1}, 53.103); tl.set("#w154", {autoAlpha: 0}, 53.238);
+  tl.set("#w155", {autoAlpha: 1}, 53.323); tl.set("#w155", {autoAlpha: 0}, 53.423);
+  tl.set("#w156", {autoAlpha: 1}, 53.503); tl.set("#w156", {autoAlpha: 0}, 54.318);
+  tl.set("#w157", {autoAlpha: 1}, 54.403); tl.set("#w157", {autoAlpha: 0}, 54.538);
+  tl.set("#w158", {autoAlpha: 1}, 54.623); tl.set("#w158", {autoAlpha: 0}, 54.818);
+  tl.set("#w159", {autoAlpha: 1}, 54.903); tl.set("#w159", {autoAlpha: 0}, 55.378);
+  tl.set("#w160", {autoAlpha: 1}, 55.463); tl.set("#w160", {autoAlpha: 0}, 55.563);
+  tl.set("#w161", {autoAlpha: 1}, 55.643); tl.set("#w161", {autoAlpha: 0}, 56.058);
+  tl.set("#w162", {autoAlpha: 1}, 56.143); tl.set("#w162", {autoAlpha: 0}, 56.243);
+  tl.set("#w163", {autoAlpha: 1}, 56.283); tl.set("#w163", {autoAlpha: 0}, 56.383);
+  tl.set("#w164", {autoAlpha: 1}, 56.423); tl.set("#w164", {autoAlpha: 0}, 56.718);
+  tl.set("#w165", {autoAlpha: 1}, 56.803); tl.set("#w165", {autoAlpha: 0}, 57.148);
+  tl.set("#w166", {autoAlpha: 1}, 57.233); tl.set("#w166", {autoAlpha: 0}, 57.438);
+  tl.set("#w167", {autoAlpha: 1}, 57.523); tl.set("#w167", {autoAlpha: 0}, 57.798);
+  tl.set("#w168", {autoAlpha: 1}, 57.883); tl.set("#w168", {autoAlpha: 0}, 58.138);
+  tl.set("#w169", {autoAlpha: 1}, 58.223); tl.set("#w169", {autoAlpha: 0}, 58.358);
+  tl.set("#w170", {autoAlpha: 1}, 58.443); tl.set("#w170", {autoAlpha: 0}, 58.915);
+  tl.set("#w171", {autoAlpha: 1}, 59.000); tl.set("#w171", {autoAlpha: 0}, 59.445);
+  tl.set("#w172", {autoAlpha: 1}, 59.530); tl.set("#w172", {autoAlpha: 0}, 59.845);
+  tl.set("#w173", {autoAlpha: 1}, 59.930); tl.set("#w173", {autoAlpha: 0}, 60.365);
+  tl.set("#w174", {autoAlpha: 1}, 60.450); tl.set("#w174", {autoAlpha: 0}, 60.705);
+  tl.set("#w175", {autoAlpha: 1}, 60.790); tl.set("#w175", {autoAlpha: 0}, 61.265);
+  tl.set("#w176", {autoAlpha: 1}, 61.350); tl.set("#w176", {autoAlpha: 0}, 61.765);
+  tl.set("#w177", {autoAlpha: 1}, 61.850); tl.set("#w177", {autoAlpha: 0}, 62.085);
+  tl.set("#w178", {autoAlpha: 1}, 62.170); tl.set("#w178", {autoAlpha: 0}, 62.948);
+  tl.set("#w179", {autoAlpha: 1}, 63.033); tl.set("#w179", {autoAlpha: 0}, 63.445);
+  tl.set("#w180", {autoAlpha: 1}, 63.530); tl.set("#w180", {autoAlpha: 0}, 64.125);
+  tl.set("#w181", {autoAlpha: 1}, 64.210); tl.set("#w181", {autoAlpha: 0}, 64.665);
+  tl.set("#w182", {autoAlpha: 1}, 64.750); tl.set("#w182", {autoAlpha: 0}, 65.105);
+  tl.set("#w183", {autoAlpha: 1}, 65.190); tl.set("#w183", {autoAlpha: 0}, 65.425);
+  tl.set("#w184", {autoAlpha: 1}, 65.510); tl.set("#w184", {autoAlpha: 0}, 65.965);
+  tl.set("#w185", {autoAlpha: 1}, 66.050); tl.set("#w185", {autoAlpha: 0}, 66.245);
+  tl.set("#w186", {autoAlpha: 1}, 66.330); tl.set("#w186", {autoAlpha: 0}, 66.505);
+  tl.set("#w187", {autoAlpha: 1}, 66.590); tl.set("#w187", {autoAlpha: 0}, 66.915);
+  tl.set("#w188", {autoAlpha: 1}, 67.000); tl.set("#w188", {autoAlpha: 0}, 67.225);
+  tl.set("#w189", {autoAlpha: 1}, 67.310); tl.set("#w189", {autoAlpha: 0}, 67.745);
+  tl.set("#w190", {autoAlpha: 1}, 67.830); tl.set("#w190", {autoAlpha: 0}, 68.065);
+  tl.set("#w191", {autoAlpha: 1}, 68.150); tl.set("#w191", {autoAlpha: 0}, 68.405);
+  tl.set("#w192", {autoAlpha: 1}, 68.490); tl.set("#w192", {autoAlpha: 0}, 69.185);
+  tl.set("#w193", {autoAlpha: 1}, 69.270); tl.set("#w193", {autoAlpha: 0}, 69.370);
+  tl.set("#w194", {autoAlpha: 1}, 69.410); tl.set("#w194", {autoAlpha: 0}, 69.510);
+  tl.set("#w195", {autoAlpha: 1}, 69.590); tl.set("#w195", {autoAlpha: 0}, 70.218);
+  tl.set("#w196", {autoAlpha: 1}, 70.303); tl.set("#w196", {autoAlpha: 0}, 70.403);
+  tl.set("#w197", {autoAlpha: 1}, 70.483); tl.set("#w197", {autoAlpha: 0}, 70.738);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.5}, 0.000);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.6}, 74.683);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 0.740);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 1.285);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 9.403);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 11.418);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 36.366);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 37.782);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 57.383);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 70.468);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 70.573);
+  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 74.583);
+
+  rise("#bw1", 0.250); sink("#bw1", 3.233);
+  tl.fromTo("#mm1", {autoAlpha: 0, scale: .72, rotation: -7.5}, X({autoAlpha: 1, scale: 1, rotation: -2.5, duration: .28, ease: POP}), 8.358);
+  tl.to("#mm1", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, 9.278);
+
+  rise("#pr", 9.283);
+  tl.fromTo("#prt", {clipPath: "inset(0 100% 0 0)"}, X({clipPath: "inset(0 0% 0 0)", duration: 1.785, ease: "none"}), 9.633);
+  tl.to("#pr .send", {keyframes: {scale: [1, .82, 1]}, duration: .3}, 11.568);
+  sink("#pr", 13.083);
+
+  shuffle(["#ls0", "#ls1", "#ls2", "#ls3"], [14.173, 14.675, 15.375, 17.685], 18.898);
+  tl.fromTo("#lm0", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .55, ease: "back.out(1.4)"}), 25.922);  tl.to("#lm0", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .4, ease: "power2.in"}, 27.615);
+  tl.fromTo("#mm2", {autoAlpha: 0, scale: .72, rotation: -7.5}, X({autoAlpha: 1, scale: 1, rotation: -2.5, duration: .28, ease: POP}), 27.795);
+  tl.to("#mm2", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, 28.665);
+  shuffle(["#lq0", "#lq1"], [29.010, 30.600], 32.948);
+  rise("#bw2", 36.246); sink("#bw2", 38.132);
+
+  pop("#rf", 39.437);
+  tl.to("#rf", {keyframes: {scale: [1, .86, 1]}, duration: .3}, 39.987);
+  tl.fromTo("#rf svg", {rotation: 0}, X({rotation: 360, duration: .9, ease: "power2.inOut"}), 40.087);
+  out("#rf", 41.965);
+
+  shuffle(["#rq0", "#rq1"], [44.259, 45.533], 48.363);
+
+  tl.fromTo("#rq2", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .55, ease: "back.out(1.4)"}), 48.363);
+  tl.fromTo("#rq2 .off i", {scaleX: 0}, X({scaleX: 1, duration: .3, ease: "power2.out"}), 49.562);
+  tl.to("#rq2", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .4, ease: "power2.in"}, 51.332);
+
+
+  gsap.set("#win", {transformOrigin: "524px 1104px"});
+  gsap.set("#win", {x: 16.0, y: -204.0 + 260, scale: 0.74 * .86, rotationX: 26, rotationY: -18, rotationZ: 5});
+  tl.to("#win", {x: 16.0, y: -204.0, scale: 0.74, rotationX: 10, rotationY: -12, rotationZ: 2, duration: 1.3, ease: "power3.out"}, 57.133 + .1);
+  tl.to("#win", {x: 458.2, y: 858.9, scale: 1.85, rotationX: 4, rotationY: 8, rotationZ: 0, duration: 1.2, ease: "power3.inOut"}, 59.000 - .55);
+  tl.to("#wrf", {keyframes: {scale: [1, .84, 1]}, duration: .3}, 61.350);
+  tl.fromTo("#wrf svg", {rotation: 0}, X({rotation: 360, duration: .9, ease: "power2.inOut"}), 61.350 + .1);
+  tl.to("#win", {x: 16.0, y: -338.7, scale: 1.06, rotationX: -3, rotationY: -8, rotationZ: 0, duration: 1.2, ease: "power3.inOut"}, 63.033 - .5);
+  tl.fromTo("#wil", {strokeDasharray: 700, strokeDashoffset: 700}, X({strokeDashoffset: 0, duration: 1.1, ease: "power2.out"}), 63.033 + .5);
+  tl.fromTo("#wia", {autoAlpha: 0}, X({autoAlpha: 1, duration: .6}), 63.033 + .9);
+  tl.fromTo("#wis", {scale: 0, transformOrigin: "860px 135px"}, X({scale: 1, duration: .45, ease: "back.out(2)"}), 63.033 + 1.45);
+  tl.to("#win", {x: -461.3, y: 862.6, scale: 1.85, rotationX: 3, rotationY: -7, rotationZ: 0, duration: 1.2, ease: "power3.inOut"}, 67.310 - .55);
+  tl.fromTo("#wlbar", {width: "0%"}, X({width: "73.3%", duration: .9, ease: "power2.out"}), 67.310 + .45);
+  tl.to("#win", {x: 16.0, y: -204.0, scale: 0.74, rotationX: 9, rotationY: 13, rotationZ: -2, duration: 1.0, ease: "power3.inOut"}, 69.590 - .5);
+  full(57.133, 70.068);
+
+  pop("#ctp", 70.723);
+
+        window.__timelines["main"] = tl;
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      else build();
+    </script>
+  </body>
+</html>
