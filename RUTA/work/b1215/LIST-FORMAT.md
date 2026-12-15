@@ -1,4 +1,4 @@
-# List reels: her format (2026-12-15). Applies to 74, 85, 87, 90. Overrides the older NOTE.md idea.
+# List reels: her format (2026-12-15). Applies to 74, 85, 87, 90, 92. Overrides the older NOTE.md idea.
 Reference: app-screenshots/list-format/reference.jpg (her screenshot of another creator's "40 VISUAL HOOKS").
 
 ## Layout (copy the reference)
@@ -16,6 +16,7 @@ Reference: app-screenshots/list-format/reference.jpg (her screenshot of another 
   IG safe zone on the frame; "zoom" = zoom; etc. Each ~1-2 s, list stays visible (dim it at most).
 - 74 (40 vibecoding words): do NOT force one per word. Only the easy ones, small and quick: GitHub = logo,
   RLS = tiny 3-row table with a padlock, Supabase/Vercel = logo, API = two boxes + arrow, etc.
+- 92 (40 AI-editing techniques): like 85, illustrate on her video where it is easy; skip the rest, fast.
 - 87 (what I automated): NO tool logos (she names no tools). Simple icon animations that say the item literally,
   e.g. "call → CRM" = a phone icon flying into a small table icon; "reminder" = a bell; build in HTML/CSS, quick.
 - Images: first the repo (assets/: logos, emoji, memes; app-screenshots/). Then her Google Drive, reachable by link
@@ -30,8 +31,9 @@ No redo loops on these four. If something is really blocking (missing asset, the
 that keeps failing after one fix), STOP: write work/rNN/BLOCKED.md (one paragraph: what and what is needed from
 her), commit + push what exists, end the session. She will give the info later.
 
-## TITLES (her exact text, 12-15)
-- 74: 
-- 85: 
-- 87: 
-- 90: 
+## TITLES (her exact text, 12-15). Title in CAPS as given; subtitle below in lowercase as given.
+- 74 (12-16): 40 СЛІВ ВАЙБКОДЕРА / які треба знати, щоб створити свій застосунок
+- 85 (12-23): 30 ПРАВИЛ AI-МОНТАЖУ / щоб Claude монтував вдвічі швидше
+- 87 (12-24): 40 БІЗНЕС-ЗАДАЧ / які економлять мені 15 годин щотижня
+- 92 (12-27): 40 ПРИЙОМІВ AI-МОНТАЖУ / у Claude-файлі, який я готую під тебе до консультації
+- 90: none given; take it from her script.
