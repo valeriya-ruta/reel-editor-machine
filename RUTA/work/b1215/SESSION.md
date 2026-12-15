@@ -26,7 +26,6 @@ If anything blocks (download 403, render fails twice), report it in the final me
 
 ## Vlog (task «V»)
 RUTA 07476b5d-2f71-48fe-9846-d35cf9f3cd14 «Як я створюю контент (vlog)». Clips: Drive folder
-1aidCk58HATvhBG0qlt7YoLIR1wTfHmgQ («How i record vlog», 9 videos) — list them with the Google Drive
-connector, download each with the `drive.usercontent.google.com/download?id=…&export=download&confirm=t` URL.
+1aidCk58HATvhBG0qlt7YoLIR1wTfHmgQ («How i record vlog», 8 videos): ids in work/b1215/vlog-files.txt; download each with the `drive.usercontent.google.com/download?id=…&export=download&confirm=t` URL.
 Use the `video-use` skill: chronological vlog cut, phrase captions (`tools/phrasecaps.py`), no full-screen
 animations, 60–90 s. Then steps 7–8 with NN = V (`VLOG-1215.mp4`).
