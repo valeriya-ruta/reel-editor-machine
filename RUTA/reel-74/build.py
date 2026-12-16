@@ -79,7 +79,7 @@ EXTRA = u"""
     .it .tx s { text-decoration: none; position: relative; }
 
     /* the one illustration slot: on her chest, centred under her face (Ruta 12-16) */
-    .ill { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1450px; background: #fff; border-radius: 36px;
+    .ill { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1350px; background: #fff; border-radius: 36px;
            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 12px 34px rgba(20,12,12,.30); }
     .term { width: 250px; height: 168px; background: #1E1E1E; padding: 18px 22px; color: #fff;
             font-family: "Google Sans", monospace; font-size: 34px; border-radius: 28px; }
@@ -87,7 +87,7 @@ EXTRA = u"""
     .term .dots i { width: 14px; height: 14px; border-radius: 50%; background: #5a5555; display: block; }
     .term .dots i:first-child { background: #7A1424; }
     .sq { width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; }
-    .addr { top: 1510px; height: 84px; padding: 0 30px 0 24px; border-radius: 42px; display: flex;
+    .addr { top: 1410px; height: 84px; padding: 0 30px 0 24px; border-radius: 42px; display: flex;
             align-items: center; gap: 16px; font-size: 32px; font-weight: 500; color: #241919; }
     .addr i { width: 26px; height: 26px; border-radius: 50%; border: 4px solid #574142; display: block; }
     .env { position: absolute; left: 30px; top: 28px; width: 190px; height: 160px; border-radius: 16px;
