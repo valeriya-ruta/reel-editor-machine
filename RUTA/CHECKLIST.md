@@ -96,3 +96,4 @@ and `BUILD-BRIEF.md`; this file is the gate.
 
 16. Frame count = DUR × 30, no black tail, audio present, in sync with the plate.
 17. 1080p file for posting and 720p preview, clearly labelled *preview, not for posting*.
+18. **Zooms on the face-cam** (reel 74, 12-16) → Jump-cut zooms only for reactions, funny moments and accents (STYLE §zooms); otherwise smooth in/out. **List-format reels get zero zooms**: the face-cam footage stays untouched (build the plate with `CUT_NOZOOM=1` in tools/cut.py).
