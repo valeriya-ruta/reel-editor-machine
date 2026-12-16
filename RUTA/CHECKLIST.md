@@ -11,12 +11,14 @@ and `BUILD-BRIEF.md`; this file is the gate.
 
 ## Assets and truth
 
-1. **Old app screenshots** (78, 83, 89, 90; 12-15) → Her RUTA app is shown only
+1. **Old app screenshots** (78, 83, 89, 90; 12-15; 79 missed on 12-16) → Her RUTA app is shown only
    from *current* screenshots in her Google Drive, cataloged in
    `assets/screenshots/SCREENSHOTS.md` (run `assets/screenshots/sync.py` first). The blue
    «Дай мені ідеї» UI (`app-ruta.jpg`) is retired. No current screenshot = stop and ask.
    *Check:* `grep -rn "app-ruta\|blue" reel-NN/build.py` is empty; every app
-   image path points at a file she uploaded this month.
+   image path points at a file she uploaded this month. A reel with no build
+   sources in git still counts: run `python3 work/r79/fix-app/blue.py` on its
+   uploaded render (flags the old blue UI) before calling a batch clean.
 2. **Visual doesn't match what she says / points at** (83) → When she refers to
    something on screen ("this is what my reels look like", "this is my
    statistic"), show the *real* thing she means, on the side her gesture points
