@@ -2,7 +2,7 @@
 <html lang="uk">
   <head>
     <meta charset="utf-8">
-    <title>Reel 85 — 30 обов'язкових правил монтажу</title>
+    <title>Reel 85 — 30 правил AI-монтажу</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="assets/js/rough-4.6.6.js"></script>
     <style>
@@ -134,39 +134,52 @@
     .meme.l { left: 100px; top: 400px; width: 400px; height: 500px; }
     .meme.r { left: 500px; top: 560px; width: 400px; height: 500px; }
 
-    /* the header over her head: white on her dark wall, like the reference */
-    #hdr { position: absolute; left: 0; width: 1080px; top: 286px; text-align: center; color: #fff;
-           text-shadow: 0 4px 24px rgba(20,12,12,.35), 0 1px 4px rgba(20,12,12,.25); }
-    #hdr b { display: block; font-weight: 700; font-size: 88px; line-height: 1; letter-spacing: -0.03em; }
-    #hdr span { display: block; font-weight: 500; font-size: 44px; margin-top: 8px; }
-    #hdr span em { font-style: normal; font-weight: 700; }
-    /* one rule at a time: a plain white card with its number (her shuffle) */
-    .shuf { position: absolute; left: 0; right: 0; margin: auto; width: max-content; max-width: 860px;
-            top: 476px; transform-origin: 50% 100%; }
-    .rc { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 28px;
-          padding: 18px 30px 18px 22px; font-weight: 500; font-size: 44px; line-height: 1.15;
-          color: #241919; box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
-    .rc .n { flex: none; min-width: 66px; height: 66px; border-radius: 20px; background: #7A1424; color: #fff;
-             font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center;
-             letter-spacing: -0.02em; }
-    .rc .x { text-wrap: balance; }
-    .cta { left: 0; right: 0; margin: auto; width: max-content; top: 1372px; flex-direction: column;
-           gap: 4px; padding: 22px 52px; white-space: nowrap; }
-    .cta b { font-weight: 700; font-size: 48px; } .cta span { font-size: 32px; opacity: .92; }
+    #root { background: #646562; }   /* the px the push uncovers, under IG's top bar */
+    #shade { position: absolute; left: 0; top: 0; width: 1080px; height: 1120px;
+             background: linear-gradient(to bottom, rgba(12,10,10,.58) 0, rgba(12,10,10,.48) 480px,
+                                         rgba(12,10,10,.22) 880px, rgba(12,10,10,0) 1120px); }
+    .ls { color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 0 18px rgba(0,0,0,.35); }
+    #ttl { position: absolute; left: 0; width: 1080px; top: 284px; text-align: center;
+           font-size: 70px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+    #sub { position: absolute; left: 0; width: 1080px; top: 370px; text-align: center;
+           font-size: 33px; font-weight: 400; }
+    #sub b { font-weight: 700; }
+    .col { position: absolute; top: 436px; width: 318px; }
+    .it { position: relative; height: 50px; font-size: 20px; line-height: 23px; display: flex; }
+    .it .n { width: 34px; text-align: right; font-weight: 700; flex: none; }
+    .it .tx { position: relative; margin-left: 8px; font-weight: 500; flex: 1; min-width: 0; }
+    .it .hl { position: absolute; left: -8px; right: -4px; top: -3px; bottom: -3px; border-radius: 14px;
+              background: #7A1424; opacity: 0; box-shadow: 0 4px 14px rgba(122,20,36,.35); }
+    .it .tx s { text-decoration: none; position: relative; }
 
-    #cover { background: radial-gradient(120% 80% at 50% 35%, #FFFFFF 0%, #F6EFEF 70%, #F1E7E7 100%); }
-    #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2200px; }
-    #win { position: absolute; left: 0; top: 0; width: 900px; height: 1360px; background: #fff;
-           border-radius: 36px; padding: 70px 34px 0; color: #241919;
-           box-shadow: 0 2px 6px rgba(36,25,25,.10), 0 30px 80px rgba(36,25,25,.22); will-change: transform; }
-    #win .lt { text-align: center; font-weight: 700; font-size: 80px; line-height: 1; letter-spacing: -0.03em; color: #7A1424; }
-    #win .ls { text-align: center; font-weight: 500; font-size: 38px; margin: 10px 0 44px; color: #241919; }
-    #win .cols { display: flex; gap: 14px; }
-    #win .col { flex: 1; min-width: 0; }
-    #win .li { position: relative; display: flex; gap: 6px; height: 104px; padding: 8px 10px; border-radius: 16px;
-               font-size: 23px; line-height: 1.22; font-weight: 500; }
-    #win .li i { font-style: normal; font-weight: 700; flex: none; min-width: 38px; }
-    #win .li span { opacity: 1; }
+    /* the one illustration slot: on her chest, centred under her face (Ruta 12-16, as reel 74) */
+    .ill { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1428px;
+           background: #fff; border-radius: 36px; color: #241919;
+           box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 12px 34px rgba(20,12,12,.30); }
+    .sq { width: 200px; height: 180px; display: flex; align-items: center; justify-content: center; }
+    .wide { height: 120px; padding: 0 40px; display: flex; align-items: center; justify-content: center; gap: 18px;
+            font-size: 44px; font-weight: 700; }
+    .chip { font-size: 40px; font-weight: 700; background: #7A1424; color: #fff; border-radius: 22px; padding: 10px 22px; }
+    .sw { width: 64px; height: 64px; border-radius: 18px; display: block; }
+    .lg svg { fill: #241919; }
+    .cta { flex-direction: column; gap: 4px; padding: 22px 52px; white-space: nowrap; left: 0; right: 0;
+           margin: 0 auto; width: max-content; top: 1428px; }
+    .cta b { font-weight: 700; font-size: 46px; } .cta span { font-size: 30px; opacity: .92; }
+
+    /* drawn on the video */
+    #safe { position: absolute; left: 40px; top: 250px; width: 1000px; height: 1286px; border-radius: 34px;
+            border: 6px dashed #fff; box-shadow: 0 0 0 2400px rgba(122,20,36,.42); }
+    #safe i { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 34px; font-style: normal; }
+    #edge { position: absolute; left: 850px; top: 1040px; width: 330px; height: 240px; border-radius: 28px;
+            overflow: hidden; background: linear-gradient(160deg, #DEBFBF, #7A1424);
+            box-shadow: 0 12px 34px rgba(20,12,12,.35); border: 8px solid #fff; }
+    #face { position: absolute; left: 370px; top: 1030px; width: 340px; height: 420px; border-radius: 44px;
+            border: 7px solid #fff; box-shadow: 0 0 0 3px rgba(122,20,36,.6), 0 8px 30px rgba(0,0,0,.25); }
+    #face b { position: absolute; right: -30px; top: -30px; width: 70px; height: 70px; border-radius: 50%;
+              background: #7A1424; border: 5px solid #fff; display: flex; align-items: center; justify-content: center; }
+
+    /* memes beside her head, left of it */
+    .meme.r { left: 40px; top: 960px; width: 270px; height: 360px; }
 
     </style>
   </head>
@@ -178,61 +191,91 @@
              data-start="0" data-duration="53.717" data-media-start="0"
              muted playsinline></video>
       <div id="behind" class="L">
-        <div id="bw1" class="big" data-layout-allow-occlusion style="top:452px; font-size:176px">30 ПРАВИЛ<br>МОНТАЖУ</div>
+
       </div>
       <div id="panel">
 
       </div>
-      <video id="matte-b1" class="plate matte" src="assets/mattes/b1.webm"
-             data-start="0.000" data-duration="3.500" data-media-start="0"
-             muted playsinline></video>
+
       <div id="front" class="L">
-        <div id="hdr" class="hid"><b>30 ОБОВ'ЯЗКОВИХ</b><span>правил <em>монтажу</em></span></div>
-        <div id="r2" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">3</span><span class="x">Обрати кращий кадр</span></div></div>
-        <div id="r3" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">4</span><span class="x">Не скорочувати текст без дозволу</span></div></div>
-        <div id="r4" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">5</span><span class="x">Перевіряти, чи дивишся в камеру</span></div></div>
-        <div id="r5" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">6</span><span class="x">Субтитри по 2–3 слова</span></div></div>
-        <div id="r6" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">7</span><span class="x">Весь текст тільки в сейф-зоні</span></div></div>
-        <div id="r7" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">8</span><span class="x">Картинки можуть виходити за край</span></div></div>
-        <div id="r8" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">9</span><span class="x">Анімація зверху над головою</span></div></div>
-        <div id="r9" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">10</span><span class="x">Плашка з анімацією знизу</span></div></div>
-        <div id="r10" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">11</span><span class="x">Повний екран для складних схем</span></div></div>
-        <div id="r11" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">12</span><span class="x">Анімації ілюструють те, що ти кажеш</span></div></div>
-        <div id="r12" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">13</span><span class="x">Нічого не закриває обличчя</span></div></div>
-        <div id="r13" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">14</span><span class="x">Голова і підборіддя не обрізані</span></div></div>
-        <div id="r14" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">15</span><span class="x">Перевірка кожної сцени в кінці</span></div></div>
-        <div id="r15" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">16</span><span class="x">Спершу прев'ю на 15 секунд</span></div></div>
-        <div id="r16" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">17</span><span class="x">Прев'ю в 720p, щоб швидше</span></div></div>
-        <div id="r17" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">18</span><span class="x">Монтувати тільки нові відео</span></div></div>
-        <div id="r18" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">19</span><span class="x">Меми з папки з описом емоцій</span></div></div>
-        <div id="r19" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">20</span><span class="x">Гарні відео-вставки</span></div></div>
-        <div id="r20" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">21</span><span class="x">Скріншоти і фото в тему</span></div></div>
-        <div id="r21" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">22</span><span class="x">Монтувати відео будь-якою мовою</span></div></div>
-        <div id="r22" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">23</span><span class="x">Самостійно шукати логотипи</span></div></div>
-        <div id="r23" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">24</span><span class="x">Малювати графіки</span></div></div>
-        <div id="r29" class="shuf hid" data-layout-allow-overlap><div class="rc"><span class="n">30</span><span class="x">Глобальні правки зберігати в репозиторій</span></div></div>
-        <div id="mm1" class="meme c hid"><img src="assets/memes/07-cillian-side-eye.jpg"></div>
-        <div id="mm2" class="meme c hid"><img src="assets/memes/51-shrek-side-look.jpg"></div>
+        <div id="shade"></div>
+        <div id="ttl" class="ls">30 ПРАВИЛ AI-МОНТАЖУ</div>
+        <div id="sub" class="ls">щоб <b>Claude</b> монтував <b>вдвічі швидше</b></div>
+        <div class="col ls" style="left:52px">
+          <div class="it"><span class="n">1.</span><span class="tx" id="tx0"><i class="hl" id="hl0"></i><s class="hid">В</s><s class="hid">и</s><s class="hid">р</s><s class="hid">і</s><s class="hid">з</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">п</s><s class="hid">а</s><s class="hid">у</s><s class="hid">з</s><s class="hid">и</s></span></div>
+          <div class="it"><span class="n">2.</span><span class="tx" id="tx1"><i class="hl" id="hl1"></i><s class="hid">В</s><s class="hid">и</s><s class="hid">р</s><s class="hid">і</s><s class="hid">з</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">п</s><s class="hid">і</s><s class="hid">д</s><s class="hid">г</s><s class="hid">о</s><s class="hid">т</s><s class="hid">о</s><s class="hid">в</s><s class="hid">к</s><s class="hid">у</s><s class="hid"> </s><s class="hid">п</s><s class="hid">е</s><s class="hid">р</s><s class="hid">е</s><s class="hid">д</s><s class="hid"> </s><s class="hid">з</s><s class="hid">й</s><s class="hid">о</s><s class="hid">м</s><s class="hid">к</s><s class="hid">о</s><s class="hid">ю</s></span></div>
+          <div class="it"><span class="n">3.</span><span class="tx" id="tx2"><i class="hl" id="hl2"></i><s class="hid">О</s><s class="hid">б</s><s class="hid">р</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">к</s><s class="hid">р</s><s class="hid">а</s><s class="hid">щ</s><s class="hid">и</s><s class="hid">й</s><s class="hid"> </s><s class="hid">к</s><s class="hid">а</s><s class="hid">д</s><s class="hid">р</s></span></div>
+          <div class="it"><span class="n">4.</span><span class="tx" id="tx3"><i class="hl" id="hl3"></i><s class="hid">Н</s><s class="hid">е</s><s class="hid"> </s><s class="hid">с</s><s class="hid">к</s><s class="hid">о</s><s class="hid">р</s><s class="hid">о</s><s class="hid">ч</s><s class="hid">у</s><s class="hid">в</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">т</s><s class="hid">е</s><s class="hid">к</s><s class="hid">с</s><s class="hid">т</s><s class="hid"> </s><s class="hid">б</s><s class="hid">е</s><s class="hid">з</s><s class="hid"> </s><s class="hid">д</s><s class="hid">о</s><s class="hid">з</s><s class="hid">в</s><s class="hid">о</s><s class="hid">л</s><s class="hid">у</s></span></div>
+          <div class="it"><span class="n">5.</span><span class="tx" id="tx4"><i class="hl" id="hl4"></i><s class="hid">П</s><s class="hid">е</s><s class="hid">р</s><s class="hid">е</s><s class="hid">в</s><s class="hid">і</s><s class="hid">р</s><s class="hid">я</s><s class="hid">т</s><s class="hid">и</s><s class="hid">,</s><s class="hid"> </s><s class="hid">ч</s><s class="hid">и</s><s class="hid"> </s><s class="hid">д</s><s class="hid">и</s><s class="hid">в</s><s class="hid">и</s><s class="hid">ш</s><s class="hid">с</s><s class="hid">я</s><s class="hid"> </s><s class="hid">в</s><s class="hid"> </s><s class="hid">к</s><s class="hid">а</s><s class="hid">м</s><s class="hid">е</s><s class="hid">р</s><s class="hid">у</s></span></div>
+          <div class="it"><span class="n">6.</span><span class="tx" id="tx5"><i class="hl" id="hl5"></i><s class="hid">С</s><s class="hid">у</s><s class="hid">б</s><s class="hid">т</s><s class="hid">и</s><s class="hid">т</s><s class="hid">р</s><s class="hid">и</s><s class="hid"> </s><s class="hid">п</s><s class="hid">о</s><s class="hid"> </s><s class="hid">2</s><s class="hid">–</s><s class="hid">3</s><s class="hid"> </s><s class="hid">с</s><s class="hid">л</s><s class="hid">о</s><s class="hid">в</s><s class="hid">а</s></span></div>
+          <div class="it"><span class="n">7.</span><span class="tx" id="tx6"><i class="hl" id="hl6"></i><s class="hid">В</s><s class="hid">е</s><s class="hid">с</s><s class="hid">ь</s><s class="hid"> </s><s class="hid">т</s><s class="hid">е</s><s class="hid">к</s><s class="hid">с</s><s class="hid">т</s><s class="hid"> </s><s class="hid">т</s><s class="hid">і</s><s class="hid">л</s><s class="hid">ь</s><s class="hid">к</s><s class="hid">и</s><s class="hid"> </s><s class="hid">в</s><s class="hid"> </s><s class="hid">с</s><s class="hid">е</s><s class="hid">й</s><s class="hid">ф</s><s class="hid">-</s><s class="hid">з</s><s class="hid">о</s><s class="hid">н</s><s class="hid">і</s></span></div>
+          <div class="it"><span class="n">8.</span><span class="tx" id="tx7"><i class="hl" id="hl7"></i><s class="hid">К</s><s class="hid">а</s><s class="hid">р</s><s class="hid">т</s><s class="hid">и</s><s class="hid">н</s><s class="hid">к</s><s class="hid">и</s><s class="hid"> </s><s class="hid">м</s><s class="hid">о</s><s class="hid">ж</s><s class="hid">у</s><s class="hid">т</s><s class="hid">ь</s><s class="hid"> </s><s class="hid">в</s><s class="hid">и</s><s class="hid">х</s><s class="hid">о</s><s class="hid">д</s><s class="hid">и</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">з</s><s class="hid">а</s><s class="hid"> </s><s class="hid">к</s><s class="hid">р</s><s class="hid">а</s><s class="hid">й</s></span></div>
+          <div class="it"><span class="n">9.</span><span class="tx" id="tx8"><i class="hl" id="hl8"></i><s class="hid">А</s><s class="hid">н</s><s class="hid">і</s><s class="hid">м</s><s class="hid">а</s><s class="hid">ц</s><s class="hid">і</s><s class="hid">я</s><s class="hid"> </s><s class="hid">з</s><s class="hid">в</s><s class="hid">е</s><s class="hid">р</s><s class="hid">х</s><s class="hid">у</s><s class="hid"> </s><s class="hid">н</s><s class="hid">а</s><s class="hid">д</s><s class="hid"> </s><s class="hid">г</s><s class="hid">о</s><s class="hid">л</s><s class="hid">о</s><s class="hid">в</s><s class="hid">о</s><s class="hid">ю</s></span></div>
+          <div class="it"><span class="n">10.</span><span class="tx" id="tx9"><i class="hl" id="hl9"></i><s class="hid">П</s><s class="hid">л</s><s class="hid">а</s><s class="hid">ш</s><s class="hid">к</s><s class="hid">а</s><s class="hid"> </s><s class="hid">з</s><s class="hid"> </s><s class="hid">а</s><s class="hid">н</s><s class="hid">і</s><s class="hid">м</s><s class="hid">а</s><s class="hid">ц</s><s class="hid">і</s><s class="hid">є</s><s class="hid">ю</s><s class="hid"> </s><s class="hid">з</s><s class="hid">н</s><s class="hid">и</s><s class="hid">з</s><s class="hid">у</s></span></div>
+        </div>
+        <div class="col ls" style="left:372px">
+          <div class="it"><span class="n">11.</span><span class="tx" id="tx10"><i class="hl" id="hl10"></i><s class="hid">П</s><s class="hid">о</s><s class="hid">в</s><s class="hid">н</s><s class="hid">и</s><s class="hid">й</s><s class="hid"> </s><s class="hid">е</s><s class="hid">к</s><s class="hid">р</s><s class="hid">а</s><s class="hid">н</s><s class="hid"> </s><s class="hid">д</s><s class="hid">л</s><s class="hid">я</s><s class="hid"> </s><s class="hid">с</s><s class="hid">к</s><s class="hid">л</s><s class="hid">а</s><s class="hid">д</s><s class="hid">н</s><s class="hid">и</s><s class="hid">х</s><s class="hid"> </s><s class="hid">с</s><s class="hid">х</s><s class="hid">е</s><s class="hid">м</s></span></div>
+          <div class="it"><span class="n">12.</span><span class="tx" id="tx11"><i class="hl" id="hl11"></i><s class="hid">А</s><s class="hid">н</s><s class="hid">і</s><s class="hid">м</s><s class="hid">а</s><s class="hid">ц</s><s class="hid">і</s><s class="hid">ї</s><s class="hid"> </s><s class="hid">і</s><s class="hid">л</s><s class="hid">ю</s><s class="hid">с</s><s class="hid">т</s><s class="hid">р</s><s class="hid">у</s><s class="hid">ю</s><s class="hid">т</s><s class="hid">ь</s><s class="hid"> </s><s class="hid">т</s><s class="hid">е</s><s class="hid">,</s><s class="hid"> </s><s class="hid">щ</s><s class="hid">о</s><s class="hid"> </s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">к</s><s class="hid">а</s><s class="hid">ж</s><s class="hid">е</s><s class="hid">ш</s></span></div>
+          <div class="it"><span class="n">13.</span><span class="tx" id="tx12"><i class="hl" id="hl12"></i><s class="hid">Н</s><s class="hid">і</s><s class="hid">ч</s><s class="hid">о</s><s class="hid">г</s><s class="hid">о</s><s class="hid"> </s><s class="hid">н</s><s class="hid">е</s><s class="hid"> </s><s class="hid">з</s><s class="hid">а</s><s class="hid">к</s><s class="hid">р</s><s class="hid">и</s><s class="hid">в</s><s class="hid">а</s><s class="hid">є</s><s class="hid"> </s><s class="hid">о</s><s class="hid">б</s><s class="hid">л</s><s class="hid">и</s><s class="hid">ч</s><s class="hid">ч</s><s class="hid">я</s></span></div>
+          <div class="it"><span class="n">14.</span><span class="tx" id="tx13"><i class="hl" id="hl13"></i><s class="hid">Г</s><s class="hid">о</s><s class="hid">л</s><s class="hid">о</s><s class="hid">в</s><s class="hid">а</s><s class="hid"> </s><s class="hid">і</s><s class="hid"> </s><s class="hid">п</s><s class="hid">і</s><s class="hid">д</s><s class="hid">б</s><s class="hid">о</s><s class="hid">р</s><s class="hid">і</s><s class="hid">д</s><s class="hid">д</s><s class="hid">я</s><s class="hid"> </s><s class="hid">н</s><s class="hid">е</s><s class="hid"> </s><s class="hid">о</s><s class="hid">б</s><s class="hid">р</s><s class="hid">і</s><s class="hid">з</s><s class="hid">а</s><s class="hid">н</s><s class="hid">і</s></span></div>
+          <div class="it"><span class="n">15.</span><span class="tx" id="tx14"><i class="hl" id="hl14"></i><s class="hid">П</s><s class="hid">е</s><s class="hid">р</s><s class="hid">е</s><s class="hid">в</s><s class="hid">і</s><s class="hid">р</s><s class="hid">к</s><s class="hid">а</s><s class="hid"> </s><s class="hid">к</s><s class="hid">о</s><s class="hid">ж</s><s class="hid">н</s><s class="hid">о</s><s class="hid">ї</s><s class="hid"> </s><s class="hid">с</s><s class="hid">ц</s><s class="hid">е</s><s class="hid">н</s><s class="hid">и</s><s class="hid"> </s><s class="hid">в</s><s class="hid"> </s><s class="hid">к</s><s class="hid">і</s><s class="hid">н</s><s class="hid">ц</s><s class="hid">і</s></span></div>
+          <div class="it"><span class="n">16.</span><span class="tx" id="tx15"><i class="hl" id="hl15"></i><s class="hid">С</s><s class="hid">п</s><s class="hid">е</s><s class="hid">р</s><s class="hid">ш</s><s class="hid">у</s><s class="hid"> </s><s class="hid">п</s><s class="hid">р</s><s class="hid">е</s><s class="hid">в</s><s class="hid">'</s><s class="hid">ю</s><s class="hid"> </s><s class="hid">н</s><s class="hid">а</s><s class="hid"> </s><s class="hid">1</s><s class="hid">5</s><s class="hid"> </s><s class="hid">с</s><s class="hid">е</s><s class="hid">к</s><s class="hid">у</s><s class="hid">н</s><s class="hid">д</s></span></div>
+          <div class="it"><span class="n">17.</span><span class="tx" id="tx16"><i class="hl" id="hl16"></i><s class="hid">П</s><s class="hid">р</s><s class="hid">е</s><s class="hid">в</s><s class="hid">'</s><s class="hid">ю</s><s class="hid"> </s><s class="hid">в</s><s class="hid"> </s><s class="hid">7</s><s class="hid">2</s><s class="hid">0</s><s class="hid">p</s><s class="hid">,</s><s class="hid"> </s><s class="hid">щ</s><s class="hid">о</s><s class="hid">б</s><s class="hid"> </s><s class="hid">ш</s><s class="hid">в</s><s class="hid">и</s><s class="hid">д</s><s class="hid">ш</s><s class="hid">е</s></span></div>
+          <div class="it"><span class="n">18.</span><span class="tx" id="tx17"><i class="hl" id="hl17"></i><s class="hid">М</s><s class="hid">о</s><s class="hid">н</s><s class="hid">т</s><s class="hid">у</s><s class="hid">в</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">т</s><s class="hid">і</s><s class="hid">л</s><s class="hid">ь</s><s class="hid">к</s><s class="hid">и</s><s class="hid"> </s><s class="hid">н</s><s class="hid">о</s><s class="hid">в</s><s class="hid">і</s><s class="hid"> </s><s class="hid">в</s><s class="hid">і</s><s class="hid">д</s><s class="hid">е</s><s class="hid">о</s></span></div>
+          <div class="it"><span class="n">19.</span><span class="tx" id="tx18"><i class="hl" id="hl18"></i><s class="hid">М</s><s class="hid">е</s><s class="hid">м</s><s class="hid">и</s><s class="hid"> </s><s class="hid">з</s><s class="hid"> </s><s class="hid">п</s><s class="hid">а</s><s class="hid">п</s><s class="hid">к</s><s class="hid">и</s><s class="hid"> </s><s class="hid">з</s><s class="hid"> </s><s class="hid">о</s><s class="hid">п</s><s class="hid">и</s><s class="hid">с</s><s class="hid">о</s><s class="hid">м</s><s class="hid"> </s><s class="hid">е</s><s class="hid">м</s><s class="hid">о</s><s class="hid">ц</s><s class="hid">і</s><s class="hid">й</s></span></div>
+          <div class="it"><span class="n">20.</span><span class="tx" id="tx19"><i class="hl" id="hl19"></i><s class="hid">Г</s><s class="hid">а</s><s class="hid">р</s><s class="hid">н</s><s class="hid">і</s><s class="hid"> </s><s class="hid">в</s><s class="hid">і</s><s class="hid">д</s><s class="hid">е</s><s class="hid">о</s><s class="hid">-</s><s class="hid">в</s><s class="hid">с</s><s class="hid">т</s><s class="hid">а</s><s class="hid">в</s><s class="hid">к</s><s class="hid">и</s></span></div>
+        </div>
+        <div class="col ls" style="left:692px">
+          <div class="it"><span class="n">21.</span><span class="tx" id="tx20"><i class="hl" id="hl20"></i><s class="hid">С</s><s class="hid">к</s><s class="hid">р</s><s class="hid">і</s><s class="hid">н</s><s class="hid">ш</s><s class="hid">о</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">і</s><s class="hid"> </s><s class="hid">ф</s><s class="hid">о</s><s class="hid">т</s><s class="hid">о</s><s class="hid"> </s><s class="hid">в</s><s class="hid"> </s><s class="hid">т</s><s class="hid">е</s><s class="hid">м</s><s class="hid">у</s></span></div>
+          <div class="it"><span class="n">22.</span><span class="tx" id="tx21"><i class="hl" id="hl21"></i><s class="hid">М</s><s class="hid">о</s><s class="hid">н</s><s class="hid">т</s><s class="hid">у</s><s class="hid">в</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">в</s><s class="hid">і</s><s class="hid">д</s><s class="hid">е</s><s class="hid">о</s><s class="hid"> </s><s class="hid">б</s><s class="hid">у</s><s class="hid">д</s><s class="hid">ь</s><s class="hid">-</s><s class="hid">я</s><s class="hid">к</s><s class="hid">о</s><s class="hid">ю</s><s class="hid"> </s><s class="hid">м</s><s class="hid">о</s><s class="hid">в</s><s class="hid">о</s><s class="hid">ю</s></span></div>
+          <div class="it"><span class="n">23.</span><span class="tx" id="tx22"><i class="hl" id="hl22"></i><s class="hid">С</s><s class="hid">а</s><s class="hid">м</s><s class="hid">о</s><s class="hid">с</s><s class="hid">т</s><s class="hid">і</s><s class="hid">й</s><s class="hid">н</s><s class="hid">о</s><s class="hid"> </s><s class="hid">ш</s><s class="hid">у</s><s class="hid">к</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">л</s><s class="hid">о</s><s class="hid">г</s><s class="hid">о</s><s class="hid">т</s><s class="hid">и</s><s class="hid">п</s><s class="hid">и</s></span></div>
+          <div class="it"><span class="n">24.</span><span class="tx" id="tx23"><i class="hl" id="hl23"></i><s class="hid">М</s><s class="hid">а</s><s class="hid">л</s><s class="hid">ю</s><s class="hid">в</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">г</s><s class="hid">р</s><s class="hid">а</s><s class="hid">ф</s><s class="hid">і</s><s class="hid">к</s><s class="hid">и</s></span></div>
+          <div class="it"><span class="n">25.</span><span class="tx" id="tx24"><i class="hl" id="hl24"></i><s class="hid">К</s><s class="hid">о</s><s class="hid">л</s><s class="hid">ь</s><s class="hid">о</s><s class="hid">р</s><s class="hid">и</s><s class="hid"> </s><s class="hid">б</s><s class="hid">р</s><s class="hid">е</s><s class="hid">н</s><s class="hid">д</s><s class="hid">у</s></span></div>
+          <div class="it"><span class="n">26.</span><span class="tx" id="tx25"><i class="hl" id="hl25"></i><s class="hid">Ш</s><s class="hid">р</s><s class="hid">и</s><s class="hid">ф</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">б</s><s class="hid">р</s><s class="hid">е</s><s class="hid">н</s><s class="hid">д</s><s class="hid">у</s></span></div>
+          <div class="it"><span class="n">27.</span><span class="tx" id="tx26"><i class="hl" id="hl26"></i><s class="hid">С</s><s class="hid">т</s><s class="hid">и</s><s class="hid">л</s><s class="hid">ь</s><s class="hid"> </s><s class="hid">з</s><s class="hid"> </s><s class="hid">т</s><s class="hid">в</s><s class="hid">о</s><s class="hid">ї</s><s class="hid">х</s><s class="hid"> </s><s class="hid">р</s><s class="hid">е</s><s class="hid">ф</s><s class="hid">е</s><s class="hid">р</s><s class="hid">е</s><s class="hid">н</s><s class="hid">с</s><s class="hid">і</s><s class="hid">в</s></span></div>
+          <div class="it"><span class="n">28.</span><span class="tx" id="tx27"><i class="hl" id="hl27"></i><s class="hid">О</s><s class="hid">к</s><s class="hid">р</s><s class="hid">е</s><s class="hid">м</s><s class="hid">а</s><s class="hid"> </s><s class="hid">п</s><s class="hid">а</s><s class="hid">п</s><s class="hid">к</s><s class="hid">а</s><s class="hid"> </s><s class="hid">п</s><s class="hid">і</s><s class="hid">д</s><s class="hid"> </s><s class="hid">к</s><s class="hid">о</s><s class="hid">ж</s><s class="hid">е</s><s class="hid">н</s><s class="hid"> </s><s class="hid">б</s><s class="hid">р</s><s class="hid">е</s><s class="hid">н</s><s class="hid">д</s></span></div>
+          <div class="it"><span class="n">29.</span><span class="tx" id="tx28"><i class="hl" id="hl28"></i><s class="hid">Н</s><s class="hid">о</s><s class="hid">в</s><s class="hid">и</s><s class="hid">й</s><s class="hid"> </s><s class="hid">с</s><s class="hid">т</s><s class="hid">и</s><s class="hid">л</s><s class="hid">ь</s><s class="hid"> </s><s class="hid">з</s><s class="hid">а</s><s class="hid"> </s><s class="hid">п</s><s class="hid">о</s><s class="hid">с</s><s class="hid">и</s><s class="hid">л</s><s class="hid">а</s><s class="hid">н</s><s class="hid">н</s><s class="hid">я</s><s class="hid">м</s><s class="hid"> </s><s class="hid">н</s><s class="hid">а</s><s class="hid"> </s><s class="hid">р</s><s class="hid">і</s><s class="hid">л</s><s class="hid">с</s></span></div>
+          <div class="it"><span class="n">30.</span><span class="tx" id="tx29"><i class="hl" id="hl29"></i><s class="hid">Г</s><s class="hid">л</s><s class="hid">о</s><s class="hid">б</s><s class="hid">а</s><s class="hid">л</s><s class="hid">ь</s><s class="hid">н</s><s class="hid">і</s><s class="hid"> </s><s class="hid">п</s><s class="hid">р</s><s class="hid">а</s><s class="hid">в</s><s class="hid">к</s><s class="hid">и</s><s class="hid"> </s><s class="hid">з</s><s class="hid">б</s><s class="hid">е</s><s class="hid">р</s><s class="hid">і</s><s class="hid">г</s><s class="hid">а</s><s class="hid">т</s><s class="hid">и</s><s class="hid"> </s><s class="hid">в</s><s class="hid"> </s><s class="hid">р</s><s class="hid">е</s><s class="hid">п</s><s class="hid">о</s><s class="hid">з</s><s class="hid">и</s><s class="hid">т</s><s class="hid">о</s><s class="hid">р</s><s class="hid">і</s><s class="hid">й</s></span></div>
+        </div>
+        <div id="il0" class="ill sq hid" style="width:250px"><svg width="220" height="120" viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#241919" stroke-width="9"><path d="M14 56 V64 M30 40 V80 M46 26 V94 M62 46 V74"/></g><path id="gap" d="M80 60 H140" stroke="#DEBFBF" stroke-width="9" stroke-dasharray="2 14"/><g id="wr" stroke="#241919" stroke-width="9"><path d="M158 34 V86 M174 18 V102 M190 44 V76 M206 56 V64"/></g></svg></div>
+        <div id="il1" class="ill sq hid"><svg width="170" height="160" viewBox="0 0 170 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="60" width="134" height="84" rx="12" fill="#241919"/><path d="M18 46 L148 26 L152 46 L22 64 Z" fill="#241919"/><path d="M46 42 L58 58 M84 36 L96 52 M120 31 L132 47" stroke="#fff" stroke-width="7"/><path id="x1" d="M30 30 L140 140 M140 30 L30 140" stroke="#7A1424" stroke-width="14"/></svg></div>
+        <div id="il2" class="ill  hid"><div style="display:flex;gap:14px;padding:26px 28px"><i id="fr0" style="display:block;width:74px;height:110px;border-radius:14px;background:#EFE3E3;border:5px solid #EFE3E3"></i><i id="fr1" style="display:block;width:74px;height:110px;border-radius:14px;background:#EFE3E3;border:5px solid #EFE3E3"></i><i id="fr2" style="display:block;width:74px;height:110px;border-radius:14px;background:#EFE3E3;border:5px solid #EFE3E3"></i></div></div>
+        <div id="il3" class="ill sq hid"><svg width="210" height="160" viewBox="0 0 210 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 40 H150 M20 76 H170 M20 112 H120" stroke="#DEBFBF" stroke-width="14"/><g id="lk"><path d="M144 96 V82 a20 20 0 0 1 40 0 V96" stroke="#241919" stroke-width="9"/><rect x="130" y="94" width="68" height="56" rx="12" fill="#7A1424"/></g></svg></div>
+        <div id="il4" class="ill sq hid"><svg width="200" height="130" viewBox="0 0 200 130" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 65 C 50 10, 150 10, 190 65 C 150 120, 50 120, 10 65 Z" stroke="#241919" stroke-width="9" fill="#fff"/><g id="pu"><circle cx="100" cy="65" r="28" fill="#241919"/><circle cx="110" cy="56" r="8" fill="#fff"/></g></svg></div>
+        <div id="il5" class="ill wide hid"><span id="s1">Субтитри по</span><span id="s2" style="position:absolute;opacity:0">2–3 слова</span></div>
+        <div id="safe" class="hid"><i class="chip">сейф-зона</i></div>
+        <div id="edge" class="hid"><svg width="330" height="240" viewBox="0 0 330 240" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="250" cy="70" r="28" fill="#fff"/><path d="M0 240 L110 110 L190 200 L240 150 L330 240 Z" fill="#fff" opacity=".85"/></svg></div>
+        <div id="il8" class="ill sq hid"><svg width="170" height="170" viewBox="0 0 170 170" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="85" cy="112" r="30" fill="#241919"/><path d="M36 170 C 36 140, 134 140, 134 170 Z" fill="#241919"/><path id="st" d="M85 8 L95 32 L120 34 L101 50 L107 74 L85 61 L63 74 L69 50 L50 34 L75 32 Z" fill="#7A1424"/></svg></div>
+        <div id="il9" class="ill  hid" style="padding:12px"><div style="width:220px;height:170px;position:relative;overflow:hidden;border-radius:28px;background:#EFE3E3"><i id="lt" style="position:absolute;left:20px;right:20px;bottom:20px;height:46px;border-radius:14px;background:#7A1424;display:block"></i></div></div>
+        <div id="il10" class="ill sq hid" style="width:250px"><svg width="220" height="160" viewBox="0 0 220 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="64" height="44" rx="10" fill="#241919"/><rect x="146" y="14" width="64" height="44" rx="10" fill="#241919"/><rect x="78" y="104" width="64" height="44" rx="10" fill="#7A1424"/><path id="ar" d="M74 36 H146 M42 58 L94 104 M178 58 L126 104" stroke="#241919" stroke-width="6"/></svg></div>
+        <div id="il11" class="ill sq hid"><svg width="200" height="160" viewBox="0 0 200 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20 H180 a14 14 0 0 1 14 14 V100 a14 14 0 0 1 -14 14 H80 L44 146 V114 H20 a14 14 0 0 1 -14 -14 V34 a14 14 0 0 1 14 -14 Z" fill="#241919"/><g id="bt"><path d="M40 52 H160 M40 82 H120" stroke="#fff" stroke-width="10"/></g><g id="bp" opacity="0"><circle cx="146" cy="46" r="12" fill="#fff"/><path d="M26 106 L80 50 L116 90 L134 72 L178 106 Z" fill="#DEBFBF"/></g></svg></div>
+        <div id="face" class="hid"><b><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21 L17 30 L33 11" stroke="#fff" stroke-width="7"/></svg></b></div>
+        <div id="il13" class="ill sq hid"><svg width="170" height="180" viewBox="0 0 170 180" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 46 V14 H46 M124 14 H156 V46 M14 134 V166 H46 M156 134 V166 H124" stroke="#7A1424" stroke-width="9"/><circle cx="85" cy="72" r="32" fill="#241919"/><path d="M40 150 C 42 116, 128 116, 130 150 Z" fill="#241919"/></svg></div>
+        <div id="il14" class="ill  hid"><div style="padding:22px 30px"><div style="display:flex;align-items:center;gap:16px;height:46px"><i style="display:block;width:120px;height:16px;border-radius:8px;background:#EFE3E3"></i><svg id="tk0" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M6 21 L16 31 L34 9" stroke="#7A1424" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="display:flex;align-items:center;gap:16px;height:46px"><i style="display:block;width:120px;height:16px;border-radius:8px;background:#EFE3E3"></i><svg id="tk1" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M6 21 L16 31 L34 9" stroke="#7A1424" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="display:flex;align-items:center;gap:16px;height:46px"><i style="display:block;width:120px;height:16px;border-radius:8px;background:#EFE3E3"></i><svg id="tk2" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M6 21 L16 31 L34 9" stroke="#7A1424" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
+        <div id="il15" class="ill wide hid"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="35" cy="35" r="33" fill="#7A1424"/><path d="M28 22 L50 35 L28 48 Z" fill="#fff"/></svg><span>0:15</span></div>
+        <div id="il16" class="ill wide hid"><span class="chip">720p</span><svg width="46" height="70" viewBox="0 0 46 70" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 2 L4 40 H22 L16 68 L42 28 H24 Z" fill="#241919"/></svg></div>
+        <div id="il17" class="ill wide hid"><svg width="90" height="70" viewBox="0 0 90 70" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="62" height="58" rx="12" fill="#241919"/><path d="M66 24 L88 12 V58 L66 46 Z" fill="#241919"/></svg><span class="chip" style="font-size:30px">NEW</span></div>
+        <div id="il18" class="ill sq hid"><svg width="180" height="150" viewBox="0 0 180 150" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 a10 10 0 0 1 10 -10 H66 L82 36 H160 a10 10 0 0 1 10 10 V128 a10 10 0 0 1 -10 10 H20 a10 10 0 0 1 -10 -10 Z" fill="#7A1424"/><circle cx="72" cy="78" r="7" fill="#fff"/><circle cx="108" cy="78" r="7" fill="#fff"/><path d="M66 100 C 80 116, 100 116, 114 100" stroke="#fff" stroke-width="7"/></svg></div>
+        <div id="il19" class="ill  hid" style="padding:22px;width:250px;overflow:hidden"><svg width="300" height="120" viewBox="0 0 300 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="300" height="120" rx="16" fill="#241919"/><rect x="12" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="12" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="38" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="38" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="64" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="64" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="90" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="90" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="116" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="116" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="142" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="142" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="168" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="168" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="194" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="194" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="220" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="220" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="246" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="246" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="272" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="272" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="298" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="298" y="104" width="10" height="10" rx="2" fill="#fff"/><rect x="18" y="26" width="64" height="68" rx="8" fill="#DEBFBF"/><rect x="93" y="26" width="64" height="68" rx="8" fill="#7A1424"/><rect x="168" y="26" width="64" height="68" rx="8" fill="#DEBFBF"/><rect x="243" y="26" width="64" height="68" rx="8" fill="#7A1424"/></svg></div>
+        <div id="il20" class="ill wide hid" style="height:160px"><svg width="70" height="120" viewBox="0 0 70 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="62" height="112" rx="14" stroke="#241919" stroke-width="7"/><path d="M18 30 H52 M18 48 H44 M18 66 H52" stroke="#DEBFBF" stroke-width="8"/></svg><svg width="120" height="96" viewBox="0 0 120 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="116" height="92" rx="14" fill="#DEBFBF"/><circle cx="88" cy="28" r="11" fill="#fff"/><path d="M2 94 L46 46 L78 80 L94 66 L118 90 V94 Z" fill="#7A1424"/></svg></div>
+        <div id="il21" class="ill wide hid"><span class="chip" style="font-size:34px;background:#EFE3E3;color:#241919">EN</span><span class="chip" style="font-size:34px">UA</span><span class="chip" style="font-size:34px;background:#EFE3E3;color:#241919">ES</span></div>
+        <div id="il22" class="ill wide lg hid" style="height:140px"><svg class="mark" width="62" height="62" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><svg class="mark" width="62" height="62" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></svg><svg class="mark" width="62" height="62" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg><svg class="mark" width="62" height="62" viewBox="0 0 24 24"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg><span id="mg" style="position:absolute;left:30px;top:22px"><svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="30" stroke="#7A1424" stroke-width="9" fill="rgba(255,255,255,.25)"/><path d="M62 62 L88 88" stroke="#7A1424" stroke-width="11"/></svg></span></div>
+        <div id="il23" class="ill sq hid"><svg width="200" height="150" viewBox="0 0 200 150" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="90" width="34" height="50" rx="8" fill="#241919"/><rect x="66" y="60" width="34" height="80" rx="8" fill="#241919"/><rect x="112" y="74" width="34" height="66" rx="8" fill="#241919"/><rect x="158" y="14" width="34" height="126" rx="8" fill="#7A1424"/><path d="M8 142 H192" stroke="#DEBFBF" stroke-width="6"/></svg></div>
+        <div id="il24" class="ill wide hid"><i class="sw" style="background:#7A1424;"></i><i class="sw" style="background:#241919;"></i><i class="sw" style="background:#DEBFBF;"></i><i class="sw" style="background:#FFFFFF;border:3px solid #DEBFBF"></i></div>
+        <div id="il25" class="ill sq hid"><span style="font-size:110px;font-weight:700;letter-spacing:-0.03em">A<span style="color:#7A1424;font-weight:400">a</span></span></div>
+        <div id="il26" class="ill  hid"><div style="display:grid;grid-template-columns:repeat(2,80px);gap:12px;padding:22px"><i style="display:block;height:80px;border-radius:14px;background:#DEBFBF"></i><i style="display:block;height:80px;border-radius:14px;background:#7A1424"></i><i style="display:block;height:80px;border-radius:14px;background:#241919"></i><i style="display:block;height:80px;border-radius:14px;background:#EFE3E3"></i></div></div>
+        <div id="il27" class="ill wide hid" style="height:140px"><svg width="96" height="82" viewBox="0 0 96 82" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 a8 8 0 0 1 8 -8 H34 L44 18 H84 a8 8 0 0 1 8 8 V70 a8 8 0 0 1 -8 8 H12 a8 8 0 0 1 -8 -8 Z" fill="#7A1424"/></svg><svg width="96" height="82" viewBox="0 0 96 82" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 a8 8 0 0 1 8 -8 H34 L44 18 H84 a8 8 0 0 1 8 8 V70 a8 8 0 0 1 -8 8 H12 a8 8 0 0 1 -8 -8 Z" fill="#241919"/></svg><svg width="96" height="82" viewBox="0 0 96 82" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 a8 8 0 0 1 8 -8 H34 L44 18 H84 a8 8 0 0 1 8 8 V70 a8 8 0 0 1 -8 8 H12 a8 8 0 0 1 -8 -8 Z" fill="#DEBFBF"/></svg></div>
+        <div id="il28" class="ill wide hid" style="height:160px"><svg width="100" height="60" viewBox="0 0 100 60" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 16 H30 a16 16 0 0 0 0 32 H44 M56 16 H70 a16 16 0 0 1 0 32 H56 M36 32 H64" stroke="#7A1424" stroke-width="9"/></svg><span style="font-size:40px">→</span><svg width="70" height="120" viewBox="0 0 70 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="62" height="112" rx="14" fill="#241919"/><path d="M28 46 L48 60 L28 74 Z" fill="#fff"/></svg></div>
+        <div id="mm1" class="meme r hid"><img src="assets/memes/07-cillian-side-eye.jpg"></div>
+        <div id="mm2" class="meme r hid"><img src="assets/memes/51-shrek-side-look.jpg"></div>
         <div id="ctp" class="pill cta hid"><b>+ в коментарях</b><span>налаштую такий файл під тебе</span></div>
       </div>
       <div id="cover">
 
-        <div id="stage">
-          <div id="win" data-layout-allow-overlap>
-            <div class="lt" data-layout-allow-overlap>30 ОБОВ'ЯЗКОВИХ</div>
-            <div class="ls" data-layout-allow-overlap>правил <b>монтажу</b></div>
-            <div class="cols"><div class="col"><div class="li" id="li0"><i>1.</i><span>Вирізати паузи</span></div><div class="li" id="li1"><i>2.</i><span>Вирізати підготовку перед зйомкою</span></div><div class="li" id="li2"><i>3.</i><span>Обрати кращий кадр</span></div><div class="li" id="li3"><i>4.</i><span>Не скорочувати текст без дозволу</span></div><div class="li" id="li4"><i>5.</i><span>Перевіряти, чи дивишся в камеру</span></div><div class="li" id="li5"><i>6.</i><span>Субтитри по 2–3 слова</span></div><div class="li" id="li6"><i>7.</i><span>Весь текст тільки в сейф-зоні</span></div><div class="li" id="li7"><i>8.</i><span>Картинки можуть виходити за край</span></div><div class="li" id="li8"><i>9.</i><span>Анімація зверху над головою</span></div><div class="li" id="li9"><i>10.</i><span>Плашка з анімацією знизу</span></div></div><div class="col"><div class="li" id="li10"><i>11.</i><span>Повний екран для складних схем</span></div><div class="li" id="li11"><i>12.</i><span>Анімації ілюструють те, що ти кажеш</span></div><div class="li" id="li12"><i>13.</i><span>Нічого не закриває обличчя</span></div><div class="li" id="li13"><i>14.</i><span>Голова і підборіддя не обрізані</span></div><div class="li" id="li14"><i>15.</i><span>Перевірка кожної сцени в кінці</span></div><div class="li" id="li15"><i>16.</i><span>Спершу прев'ю на 15 секунд</span></div><div class="li" id="li16"><i>17.</i><span>Прев'ю в 720p, щоб швидше</span></div><div class="li" id="li17"><i>18.</i><span>Монтувати тільки нові відео</span></div><div class="li" id="li18"><i>19.</i><span>Меми з папки з описом емоцій</span></div><div class="li" id="li19"><i>20.</i><span>Гарні відео-вставки</span></div></div><div class="col"><div class="li" id="li20"><i>21.</i><span>Скріншоти і фото в тему</span></div><div class="li" id="li21"><i>22.</i><span>Монтувати відео будь-якою мовою</span></div><div class="li" id="li22"><i>23.</i><span>Самостійно шукати логотипи</span></div><div class="li" id="li23"><i>24.</i><span>Малювати графіки</span></div><div class="li" id="li24"><i>25.</i><span style="opacity:0">Кольори бренду</span></div><div class="li" id="li25"><i>26.</i><span style="opacity:0">Шрифти бренду</span></div><div class="li" id="li26"><i>27.</i><span style="opacity:0">Стиль з твоїх референсів</span></div><div class="li" id="li27"><i>28.</i><span style="opacity:0">Окрема папка під кожен бренд</span></div><div class="li" id="li28"><i>29.</i><span style="opacity:0">Новий стиль за посиланням на рілс</span></div><div class="li" id="li29"><i>30.</i><span></span></div></div></div>
-          </div>
-        </div>
       </div>
       <div id="scrim"></div>
       <div id="caps">
-      <div class="wc" id="w0">ВИРІЗАТИ</div>
-      <div class="wc" id="w1">ПАУЗИ</div>
-      <div class="wc" id="w2">ВИРІЗАТИ</div>
-      <div class="wc" id="w3">ПІДГОТОВКУ</div>
-      <div class="wc" id="w4">ПЕРЕД</div>
-      <div class="wc" id="w5">ЗЙОМКОЮ</div>
+      
       </div>
 
       <audio id="vo" src="assets/base.mp4"
@@ -429,93 +472,151 @@
   gsap.set(PUSH, {transformOrigin: "540px 900px"});
   tl.fromTo(PUSH, {scale: 1}, {scale: 1.045, duration: 53.717, ease: "none"}, 0);
 
-  tl.set("#w0", {autoAlpha: 1}, 0.000); tl.set("#w0", {autoAlpha: 0}, 0.485);
-  tl.set("#w1", {autoAlpha: 1}, 0.570); tl.set("#w1", {autoAlpha: 0}, 1.078);
-  tl.set("#w2", {autoAlpha: 1}, 1.163); tl.set("#w2", {autoAlpha: 0}, 1.678);
-  tl.set("#w3", {autoAlpha: 1}, 1.763); tl.set("#w3", {autoAlpha: 0}, 2.258);
-  tl.set("#w4", {autoAlpha: 1}, 2.343); tl.set("#w4", {autoAlpha: 0}, 2.498);
-  tl.set("#w5", {autoAlpha: 1}, 2.583); tl.set("#w5", {autoAlpha: 0}, 3.115);
   tl.to("#scrim", {autoAlpha: 1, duration: 0.5}, 0.000);
   tl.to("#scrim", {autoAlpha: 0, duration: 0.6}, 53.690);
-  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 2.750);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 0.000);
   tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 53.717);
 
-  sink("#bw1", 2.950);
-  rise("#hdr", 2.950, 40); tl.to("#hdr", {autoAlpha: 0, duration: .3}, 44.369); fadein("#hdr", 51.850, .35);
-  tl.fromTo("#r2", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 3.140);
-  tl.to("#r2", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 4.390);
-  tl.fromTo("#r3", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 4.440);
-  tl.to("#r3", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 6.631);
-  tl.fromTo("#r4", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 6.681);
-  tl.to("#r4", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 8.023);
-  tl.fromTo("#r5", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 8.073);
-  tl.to("#r5", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 9.823);
-  tl.fromTo("#r6", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 9.873);
-  tl.to("#r6", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 11.623);
-  tl.fromTo("#r7", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 11.673);
-  tl.to("#r7", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 13.523);
-  tl.fromTo("#r8", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 13.573);
-  tl.to("#r8", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 15.490);
-  tl.fromTo("#r9", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 15.540);
-  tl.to("#r9", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 17.057);
-  tl.fromTo("#r10", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 17.107);
-  tl.to("#r10", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 18.852);
-  tl.fromTo("#r11", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 18.902);
-  tl.to("#r11", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 21.123);
-  tl.fromTo("#r12", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 21.173);
-  tl.to("#r12", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 22.923);
-  tl.fromTo("#r13", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 22.973);
-  tl.to("#r13", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 25.023);
-  tl.fromTo("#r14", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 25.073);
-  tl.to("#r14", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 26.978);
-  tl.fromTo("#r15", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 27.028);
-  tl.to("#r15", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 28.990);
-  tl.fromTo("#r16", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 29.040);
-  tl.to("#r16", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 31.723);
-  tl.fromTo("#r17", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 31.773);
-  tl.to("#r17", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 33.523);
-  tl.fromTo("#r18", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 33.573);
-  tl.to("#r18", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 35.490);
-  tl.fromTo("#r19", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 35.540);
-  tl.to("#r19", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 37.006);
-  tl.fromTo("#r20", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 37.056);
-  tl.to("#r20", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 38.690);
-  tl.fromTo("#r21", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 38.740);
-  tl.to("#r21", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 40.813);
-  tl.fromTo("#r22", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 40.863);
-  tl.to("#r22", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 42.560);
-  tl.fromTo("#r23", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 42.610);
-  tl.to("#r23", {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .35, ease: "power2.in"}, 43.969);
-  tl.fromTo("#r29", {autoAlpha: 0, y: 90, scale: .92, rotationX: -35}, X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .5, ease: "back.out(1.4)"}), 51.410);
-  tl.fromTo("#mm1", {autoAlpha: 0, scale: .72, rotation: -7.5}, X({autoAlpha: 1, scale: 1, rotation: -2.5, duration: .28, ease: POP}), 8.148);
+  (function () { var c = document.querySelectorAll("#tx0 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 0.000 + k * .018); })();
+  tl.fromTo("#hl0", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 0.000); tl.to("#hl0", {opacity: 0, duration: .3}, 0.813);
+  (function () { var c = document.querySelectorAll("#tx1 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 1.213 + k * .018); })();
+  tl.fromTo("#hl1", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 1.213); tl.to("#hl1", {opacity: 0, duration: .3}, 2.113);
+  (function () { var c = document.querySelectorAll("#tx2 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 3.250 + k * .018); })();
+  tl.fromTo("#hl2", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 3.250); tl.to("#hl2", {opacity: 0, duration: .3}, 4.150);
+  (function () { var c = document.querySelectorAll("#tx3 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 4.550 + k * .018); })();
+  tl.fromTo("#hl3", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 4.550); tl.to("#hl3", {opacity: 0, duration: .3}, 5.450);
+  (function () { var c = document.querySelectorAll("#tx4 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 6.791 + k * .018); })();
+  tl.fromTo("#hl4", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 6.791); tl.to("#hl4", {opacity: 0, duration: .3}, 7.691);
+  (function () { var c = document.querySelectorAll("#tx5 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 8.183 + k * .018); })();
+  tl.fromTo("#hl5", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 8.183); tl.to("#hl5", {opacity: 0, duration: .3}, 9.083);
+  (function () { var c = document.querySelectorAll("#tx6 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 9.983 + k * .018); })();
+  tl.fromTo("#hl6", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 9.983); tl.to("#hl6", {opacity: 0, duration: .3}, 10.883);
+  (function () { var c = document.querySelectorAll("#tx7 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 11.783 + k * .018); })();
+  tl.fromTo("#hl7", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 11.783); tl.to("#hl7", {opacity: 0, duration: .3}, 12.683);
+  (function () { var c = document.querySelectorAll("#tx8 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 13.683 + k * .018); })();
+  tl.fromTo("#hl8", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 13.683); tl.to("#hl8", {opacity: 0, duration: .3}, 14.583);
+  (function () { var c = document.querySelectorAll("#tx9 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 15.650 + k * .018); })();
+  tl.fromTo("#hl9", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 15.650); tl.to("#hl9", {opacity: 0, duration: .3}, 16.550);
+  (function () { var c = document.querySelectorAll("#tx10 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 17.217 + k * .018); })();
+  tl.fromTo("#hl10", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 17.217); tl.to("#hl10", {opacity: 0, duration: .3}, 18.117);
+  (function () { var c = document.querySelectorAll("#tx11 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 19.012 + k * .018); })();
+  tl.fromTo("#hl11", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 19.012); tl.to("#hl11", {opacity: 0, duration: .3}, 19.912);
+  (function () { var c = document.querySelectorAll("#tx12 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 21.283 + k * .018); })();
+  tl.fromTo("#hl12", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 21.283); tl.to("#hl12", {opacity: 0, duration: .3}, 22.183);
+  (function () { var c = document.querySelectorAll("#tx13 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 23.083 + k * .018); })();
+  tl.fromTo("#hl13", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 23.083); tl.to("#hl13", {opacity: 0, duration: .3}, 23.983);
+  (function () { var c = document.querySelectorAll("#tx14 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 25.183 + k * .018); })();
+  tl.fromTo("#hl14", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 25.183); tl.to("#hl14", {opacity: 0, duration: .3}, 26.083);
+  (function () { var c = document.querySelectorAll("#tx15 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 27.138 + k * .018); })();
+  tl.fromTo("#hl15", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 27.138); tl.to("#hl15", {opacity: 0, duration: .3}, 28.038);
+  (function () { var c = document.querySelectorAll("#tx16 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 29.150 + k * .018); })();
+  tl.fromTo("#hl16", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 29.150); tl.to("#hl16", {opacity: 0, duration: .3}, 30.050);
+  (function () { var c = document.querySelectorAll("#tx17 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 31.883 + k * .018); })();
+  tl.fromTo("#hl17", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 31.883); tl.to("#hl17", {opacity: 0, duration: .3}, 32.783);
+  (function () { var c = document.querySelectorAll("#tx18 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 33.683 + k * .018); })();
+  tl.fromTo("#hl18", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 33.683); tl.to("#hl18", {opacity: 0, duration: .3}, 34.583);
+  (function () { var c = document.querySelectorAll("#tx19 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 35.650 + k * .018); })();
+  tl.fromTo("#hl19", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 35.650); tl.to("#hl19", {opacity: 0, duration: .3}, 36.550);
+  (function () { var c = document.querySelectorAll("#tx20 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 37.166 + k * .018); })();
+  tl.fromTo("#hl20", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 37.166); tl.to("#hl20", {opacity: 0, duration: .3}, 38.066);
+  (function () { var c = document.querySelectorAll("#tx21 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 38.850 + k * .018); })();
+  tl.fromTo("#hl21", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 38.850); tl.to("#hl21", {opacity: 0, duration: .3}, 39.750);
+  (function () { var c = document.querySelectorAll("#tx22 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 40.973 + k * .018); })();
+  tl.fromTo("#hl22", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 40.973); tl.to("#hl22", {opacity: 0, duration: .3}, 41.873);
+  (function () { var c = document.querySelectorAll("#tx23 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 42.720 + k * .018); })();
+  tl.fromTo("#hl23", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 42.720); tl.to("#hl23", {opacity: 0, duration: .3}, 43.569);
+  (function () { var c = document.querySelectorAll("#tx24 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 43.969 + k * .018); })();
+  tl.fromTo("#hl24", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 43.969); tl.to("#hl24", {opacity: 0, duration: .3}, 44.507);
+  (function () { var c = document.querySelectorAll("#tx25 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 44.907 + k * .018); })();
+  tl.fromTo("#hl25", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 44.907); tl.to("#hl25", {opacity: 0, duration: .3}, 45.679);
+  (function () { var c = document.querySelectorAll("#tx26 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 46.079 + k * .018); })();
+  tl.fromTo("#hl26", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 46.079); tl.to("#hl26", {opacity: 0, duration: .3}, 46.979);
+  (function () { var c = document.querySelectorAll("#tx27 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 47.650 + k * .018); })();
+  tl.fromTo("#hl27", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 47.650); tl.to("#hl27", {opacity: 0, duration: .3}, 48.550);
+  (function () { var c = document.querySelectorAll("#tx28 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 49.521 + k * .018); })();
+  tl.fromTo("#hl28", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 49.521); tl.to("#hl28", {opacity: 0, duration: .3}, 50.421);
+  (function () { var c = document.querySelectorAll("#tx29 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 51.520 + k * .018); })();
+  tl.fromTo("#hl29", {opacity: 0, scale: .8}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 51.520); tl.to("#hl29", {opacity: 0, duration: .3}, 52.420);
+  tl.set(PUSH, {y: 200}, 0);
+  tl.set("#il0", {autoAlpha: 1}, 0);
+  out("#il0", 0.793);
+  tl.to("#gap", {opacity: 0, duration: .2}, .45); tl.to("#wr", {x: -64, duration: .35, ease: "power3.inOut"}, .5);
+  pop("#il1", 1.213, .45);
+  out("#il1", 2.830);
+  tl.set("#x1", {strokeDasharray: 320, strokeDashoffset: 320}, 0); tl.to("#x1", {strokeDashoffset: 0, duration: .4, ease: "power2.out"}, 1.563);
+  pop("#il2", 3.250, .45);
+  out("#il2", 4.130);
+  tl.to("#fr1", {borderColor: "#7A1424", backgroundColor: "#DEBFBF", scale: 1.12, duration: .3, ease: POP}, 3.650);
+  pop("#il3", 4.550, .45);
+  out("#il3", 6.371);
+  pop("#lk", 4.850, .4);
+  pop("#il4", 6.791, .45);
+  out("#il4", 7.763);
+  tl.fromTo("#pu", {x: -40}, X({x: 0, duration: .45, ease: POP}), 7.141);
+  pop("#il5", 8.183, .45);
+  out("#il5", 9.563);
+  tl.to("#s1", {opacity: 0, duration: .12}, 8.883); tl.to("#s2", {opacity: 1, duration: .12}, 8.883);
+  fadein("#safe", 9.983, .25); tl.to("#safe", {autoAlpha: 0, duration: .25}, 11.363);
+  tl.fromTo("#edge", {autoAlpha: 0, x: 260, rotation: 8}, X({autoAlpha: 1, x: 0, rotation: 4, duration: .5, ease: POP}), 11.783); tl.to("#edge", {x: 300, autoAlpha: 0, duration: .3, ease: "power2.in"}, 13.213);
+  pop("#il8", 13.683, .45);
+  out("#il8", 15.230);
+  tl.fromTo("#st", {y: 16}, X({y: 0, duration: .4, ease: "back.out(3)", repeat: 1, yoyo: true}), 13.983);
+  pop("#il9", 15.650, .45);
+  out("#il9", 16.797);
+  tl.fromTo("#lt", {y: 90}, X({y: 0, duration: .45, ease: POP}), 15.900);
+  pop("#il10", 17.217, .45);
+  out("#il10", 18.592);
+  tl.set("#ar", {strokeDasharray: 240, strokeDashoffset: 240}, 0); tl.to("#ar", {strokeDashoffset: 0, duration: .5}, 17.467); tl.to("#il10", {scale: 1.2, duration: .4, ease: POP}, 18.067);
+  pop("#il11", 19.012, .45);
+  out("#il11", 20.863);
+  tl.to("#bt", {opacity: 0, duration: .15}, 19.862); tl.to("#bp", {opacity: 1, duration: .25}, 19.862);
+  pop("#face", 21.283, .45); out("#face", 22.663);
+  pop("#il13", 23.083, .45);
+  out("#il13", 24.763);
+  pop("#il14", 25.183, .45);
+  out("#il14", 26.718);
+  tl.fromTo("#tk0", {autoAlpha: 0, scale: 0}, X({autoAlpha: 1, scale: 1, duration: .3, ease: POP}), 25.533);
+  tl.fromTo("#tk1", {autoAlpha: 0, scale: 0}, X({autoAlpha: 1, scale: 1, duration: .3, ease: POP}), 25.833);
+  tl.fromTo("#tk2", {autoAlpha: 0, scale: 0}, X({autoAlpha: 1, scale: 1, duration: .3, ease: POP}), 26.133);
+  pop("#il15", 27.138, .45);
+  out("#il15", 28.730);
+  pop("#il16", 29.150, .45);
+  out("#il16", 31.463);
+  pop("#il17", 31.883, .45);
+  out("#il17", 33.263);
+  pop("#il18", 33.683, .45);
+  out("#il18", 35.230);
+  pop("#il19", 35.650, .45);
+  out("#il19", 36.746);
+  tl.fromTo("#il19 svg", {x: 0}, X({x: -50, duration: 1.3, ease: "none"}), 35.650);
+  pop("#il20", 37.166, .45);
+  out("#il20", 38.430);
+  pop("#il21", 38.850, .45);
+  out("#il21", 40.553);
+  pop("#il22", 40.973, .45);
+  out("#il22", 42.300);
+  tl.fromTo("#mg", {x: 0}, X({x: 240, duration: 1.0, ease: "power2.inOut"}), 41.123);
+  pop("#il23", 42.720, .45);
+  out("#il23", 43.549);
+  tl.fromTo("#il23 rect", {scaleY: 0, transformOrigin: "50% 100%"}, X({scaleY: 1, duration: .45, stagger: .08, ease: POP}), 42.820);
+  pop("#il24", 43.969, .45);
+  out("#il24", 44.487);
+  tl.fromTo("#il24 .sw", {scale: 0}, X({scale: 1, duration: .3, stagger: .07, ease: POP}), 44.039);
+  pop("#il25", 44.907, .45);
+  out("#il25", 45.659);
+  pop("#il26", 46.079, .45);
+  out("#il26", 47.230);
+  tl.fromTo("#il26 i", {scale: 0}, X({scale: 1, duration: .3, stagger: .07, ease: POP}), 46.149);
+  pop("#il27", 47.650, .45);
+  out("#il27", 49.101);
+  tl.fromTo("#il27 svg", {y: 30, autoAlpha: 0}, X({y: 0, autoAlpha: 1, duration: .3, stagger: .1, ease: POP}), 47.700);
+  pop("#il28", 49.521, .45);
+  out("#il28", 51.100);
+  tl.fromTo("#mm1", {autoAlpha: 0, scale: .72, rotation: -2.0}, X({autoAlpha: 1, scale: 1, rotation: 3.0, duration: .28, ease: POP}), 8.148);
   tl.to("#mm1", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, 9.168);
-  tl.fromTo("#mm2", {autoAlpha: 0, scale: .72, rotation: -7.5}, X({autoAlpha: 1, scale: 1, rotation: -2.5, duration: .28, ease: POP}), 35.615);
+  tl.fromTo("#mm2", {autoAlpha: 0, scale: .72, rotation: -2.0}, X({autoAlpha: 1, scale: 1, rotation: 3.0, duration: .28, ease: POP}), 35.615);
   tl.to("#mm2", {autoAlpha: 0, scale: .94, duration: .18, ease: "power2.in"}, 36.635);
-
-  gsap.set("#win", {transformOrigin: "450px 680px"});
-  gsap.set("#win", {x: 90.0, y: 300.0 + 240, scale: 1.02 * .86, rotationX: 24, rotationY: -18, rotationZ: 4});
-  tl.to("#win", {x: 90.0, y: 300.0, scale: 1.02, rotationX: 8, rotationY: -10, rotationZ: 1.5, duration: .8, ease: "power3.out"}, 43.769 + .15);
-  tl.to("#win", {x: -525.0, y: -69.0, scale: 2.05, rotationX: 3, rotationY: 7, rotationZ: 0, duration: 1.1, ease: "power3.inOut"}, 44.857 - .1);
-  tl.to("#win", {x: -525.0, y: -520.0, scale: 2.05, rotationX: -3, rotationY: 5, duration: 1.1, ease: "power3.inOut"}, 47.600 - .45);
-  tl.to("#win", {x: 90.0, y: 300.0, scale: 1.02, rotationX: 9, rotationY: 12, rotationZ: -1.5, duration: 1.2, ease: "power3.inOut"}, 49.471 + .55);
-  full(43.769, 51.350);
-
-  tl.fromTo("#li24 span", {opacity: 0, x: -14}, X({opacity: 1, x: 0, duration: .35, ease: "power2.out"}), 43.869);
-  tl.to("#li24", {backgroundColor: "#7A1424", color: "#FFFFFF", duration: .2}, 43.869);
-  tl.to("#li24", {backgroundColor: "rgba(122,20,36,0)", color: "#241919", duration: .2}, 44.807);
-  tl.fromTo("#li25 span", {opacity: 0, x: -14}, X({opacity: 1, x: 0, duration: .35, ease: "power2.out"}), 44.807);
-  tl.to("#li25", {backgroundColor: "#7A1424", color: "#FFFFFF", duration: .2}, 44.807);
-  tl.to("#li25", {backgroundColor: "rgba(122,20,36,0)", color: "#241919", duration: .2}, 45.979);
-  tl.fromTo("#li26 span", {opacity: 0, x: -14}, X({opacity: 1, x: 0, duration: .35, ease: "power2.out"}), 45.979);
-  tl.to("#li26", {backgroundColor: "#7A1424", color: "#FFFFFF", duration: .2}, 45.979);
-  tl.to("#li26", {backgroundColor: "rgba(122,20,36,0)", color: "#241919", duration: .2}, 47.550);
-  tl.fromTo("#li27 span", {opacity: 0, x: -14}, X({opacity: 1, x: 0, duration: .35, ease: "power2.out"}), 47.550);
-  tl.to("#li27", {backgroundColor: "#7A1424", color: "#FFFFFF", duration: .2}, 47.550);
-  tl.to("#li27", {backgroundColor: "rgba(122,20,36,0)", color: "#241919", duration: .2}, 49.421);
-  tl.fromTo("#li28 span", {opacity: 0, x: -14}, X({opacity: 1, x: 0, duration: .35, ease: "power2.out"}), 49.421);
-  tl.to("#li28", {backgroundColor: "#7A1424", color: "#FFFFFF", duration: .2}, 49.421);
-  tl.to("#li28", {backgroundColor: "rgba(122,20,36,0)", color: "#241919", duration: .2}, 51.050);
-  pop("#ctp", 51.970);
+  pop("#ctp", 51.920);
 
         window.__timelines["main"] = tl;
       }
