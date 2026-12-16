@@ -14,7 +14,7 @@ SRC = os.path.join(os.environ.get("CUT_RAW", os.path.join(ROOT, "work", "inbox-1
 SCR = os.path.join(os.environ.get("CUT_SCRATCH", "/tmp/cutw"), "r94")
 FPS, SR = 30, 48000
 CLIPS = [  # (src_in, src_out, what)
-    (1.15, 6.58, "hook: Зараз за 30 секунд ... генерувати картинки"),   # «за дві гр…» unclear -> cut
+    (1.15, 7.95, "hook: Зараз за 30 секунд ... генерувати картинки за 2 гривні"),   # keep «за 2 гривні» (Ruta 12-16)
     (8.05, 8.62, "Погнали!"),
     (21.85, 25.75, "браузер, openrouter.ai"),
     (28.30, 30.85, "реєструємось, дашборд"),
@@ -71,6 +71,16 @@ def main():
     open(lst, "w").write("".join("file '%s'\n" % s for s in segs))
     vcat = os.path.join(SCR, "video.mp4")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vcat], check=True)
+    # Ruta 12-16: hook and CTA were quieter than the screen steps -> level every
+    # clip to the same speech loudness (loud 30 % of 20 ms frames), then loudnorm.
+    def act(x):
+        f = int(0.02 * SR); k = len(x) // f
+        r = np.sqrt((x[:k * f].reshape(k, f, 2) ** 2).mean(axis=(1, 2)))
+        r = np.sort(r)[::-1]
+        return float(r[:max(1, int(len(r) * 0.3))].mean()) + 1e-9
+    lv = [act(x) for x in parts]
+    tgt = float(np.median(lv))
+    parts = [x * min(4.0, tgt / l) for x, l in zip(parts, lv)]
     vo = np.vstack(parts)
     ow = os.path.join(SCR, "voice.wav")
     with wave.open(ow, "w") as f:
@@ -79,7 +89,7 @@ def main():
     out = os.path.join(ROOT, "reel-94", "assets", "voice.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", vcat, "-i", ow, "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+                    "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
     json.dump({"text": " ".join(w["w"] for w in outw), "words": outw},
               open(os.path.join(HERE, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"source": SRC, "duration": round(tl, 3), "clips": clips, "no_paint": []},

@@ -595,20 +595,24 @@ class G(object):
                 (' style="top:%dpx"' % top) if top is not None else "", esc(w["w"].upper())))
             J.append('  tl.set("#w%d", {autoAlpha: 1}, %.3f); tl.set("#w%d", {autoAlpha: 0}, %.3f);'
                      % (i, w["s"], i, w["e"]))
-        if ws:
-            J.append('  tl.to("#scrim", {autoAlpha: 1, duration: 0.5}, %.3f);' % max(0.0, ws[0]["s"] - 0.3))
-            J.append('  tl.to("#scrim", {autoAlpha: 0, duration: 0.6}, %.3f);' % (ws[-1]["e"] + 0.1))
-        # the plaque stands down over ink captions and blackouts — as one union,
-        # or a nested span switches it back on mid-takeover (STYLE §2b.1, trap 1)
-        off = []
-        for a, b in sorted([list(x) for x in list(blackout) + inv]):
-            if off and a <= off[-1][1] + 0.001:
-                off[-1][1] = max(off[-1][1], b)
+        # The plaque exists only for the white captions: it rides each run of
+        # visible white words and is never up without one (Ruta 12-16, reels
+        # 74/85: a full-reel blackout left it on behind the chest illustrations,
+        # because the off-tween at 0 s lost to the on-tween at the first word).
+        # Built from the visible words themselves, so blackouts and ink spans
+        # can't switch it back on. Gaps under 0.8 s keep it up (no flicker).
+        vis = [w for w in ws if not any(a <= w["s"] < b for a, b in blackout)
+               and not any(a <= w["s"] < b for a, b in inv)]
+        runs = []
+        for w in vis:
+            if runs and w["s"] - runs[-1][1] < 0.8:
+                runs[-1][1] = w["e"]
             else:
-                off.append([a, b])
-        for a, b in off:
-            J.append('  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, %.3f);' % max(0.0, a - 0.20))
-            J.append('  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, %.3f);' % b)
+                runs.append([w["s"], w["e"]])
+        for a, b in runs:
+            J.append('  tl.fromTo("#scrim", {autoAlpha: 0}, {autoAlpha: 1, duration: 0.20, immediateRender: false}, %.3f);'
+                     % max(0.0, a - 0.20))
+            J.append('  tl.to("#scrim", {autoAlpha: 0, duration: 0.25}, %.3f);' % b)
         return "\n      ".join(H), "\n".join(J)
 
     # -- assembly ----------------------------------------------------------

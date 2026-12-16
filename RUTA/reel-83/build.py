@@ -2,25 +2,25 @@
 """Reel 83 — «Чому я пощу двічі на день». Batch 1215 (raw 20261215_132847).
 STYLE.md §00 + her review of reel 61 (2026-11-23); reel-61's skeleton and idioms.
 
-Chain: FULL 1 (opens the reel) her real widgets rebuilt 1:1 — «3 рілси» today
-(ось так виглядають мої рілси) -> «New followers this week +169» (моя
-статистика), zoom into +169, a «0 ₴ на рекламу» pill -> meme 20 on «То як це
-можливо?» -> behind «двічі на день» -> a views chip 300 -> 400 -> 500 ->
-HALF 1 the scheme: тоді 40 рілсів -> 1 приносить підписників; тепер 10 -> 1
-залітає -> a strip of 27 reels, 4 light up (чотири залетіли) -> meme 10 on
-«лише 300?» -> shuffle: набрати підписників (struck) / продавати послуги ->
-HALF 2 the scheme: мої рілси -> прогрів -> підписники -> послуга -> the reel
-strip again as a big data set: 40 reels, 4 hit, then only 3 left (вибірка в
-три рілси) -> shuffle пощу багато / аналізую / гіпотези / постити краще ->
-meme 35 on «класних цифр» -> FULL 2 her RUTA app rebuilt 1:1 from
-app-screenshots/app-ruta.jpg: СТАТИСТИКА + ХІТ (Клод аналізує), the script
-card (RUTA пише сценарії), «Змонтувати · Рілс» (монтує відео), the date chip
-(планує наперед) -> shuffle 1 година · контент / 1 година · зйомка ->
-behind «4 години» -> CTA pill «Підпишись» in the subtitle band.
+Chain (reworked 2026-12-16 after her review): she points UP on «ось так виглядають мої
+рілси» -> her real reels grid tiles above her head (screenshots 24-28, 277-551 views); she
+points DOWN on «моя статистика» -> her real Instagram summary on her chest (29, 90 days) ->
+pill «0 грн на рекламу» -> meme 20 on «То як це можливо?» -> behind «двічі на день» -> a
+views chip 300 -> 400 -> 500 -> HALF 1 the scheme: тоді 40 рілсів -> 1 приносить
+підписників; тепер 10 -> 1 залітає -> a strip of 27 reels, 4 light up -> meme 10 on «лише
+300?» -> shuffle: набрати підписників (struck) / продавати послуги -> HALF 2 the scheme: мої
+рілси -> прогрів -> підписники -> послуга -> the reel strip as a big data set: 40 reels, 4
+hit, then only 3 left -> shuffle пощу багато / аналізую / гіпотези / постити краще -> meme
+35 on «класних цифр» -> FULL 2 her CURRENT RUTA app screens (assets/screenshots, Dec 16) in
+one phone window, each swiping in on its word: Інсайти (Клод аналізує), the reel editor
+(RUTA пише сценарії), Home with the «Змонтувати» card (монтує відео), the carousel editor
+(дизайн каруселей), the План calendar (планує наперед) -> shuffle 1 година · контент /
+1 година · зйомка -> behind «4 години» -> CTA pill «Підпишись» in the subtitle band.
 
 usage: python3 build.py   (then sfx mix, mattes, check, render — BUILD-BRIEF.md)
 """
 import os
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,21 +59,6 @@ g.cta_start = S(u"І", 99.97)
 
 P.append(u'<svg class="sk" id="skP" data-layout-allow-occlusion width="1080" height="1240" viewBox="0 0 1080 1240"></svg>')
 
-REFRESH = (u'<svg viewBox="0 0 24 24" width="%d" height="%d"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" '
-           u'stroke="%s" stroke-width="2.6" stroke-linecap="round"/><path d="M18.6 3.6v4.4h-4.4" fill="none" '
-           u'stroke="%s" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-CHECK = (u'<svg viewBox="0 0 24 24" width="46" height="46"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" '
-         u'stroke="#2a1a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-CAM = (u'<svg viewBox="0 0 24 24" width="50" height="50"><rect x="3" y="6.5" width="12.5" height="11" rx="2.6" '
-       u'fill="none" stroke="#fff" stroke-width="2.2"/><path d="M15.5 10.5l5-3v9l-5-3" fill="none" stroke="#fff" '
-       u'stroke-width="2.2" stroke-linejoin="round"/></svg>')
-UP = (u'<svg viewBox="0 0 24 24" width="40" height="40"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5" fill="none" '
-      u'stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-CAL = (u'<svg viewBox="0 0 24 24" width="30" height="30"><rect x="3.5" y="5" width="17" height="15" rx="2.5" '
-       u'fill="none" stroke="#5f5f5f" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#5f5f5f" '
-       u'stroke-width="1.8" stroke-linecap="round"/><g fill="#5f5f5f"><circle cx="8" cy="13" r="1"/>'
-       u'<circle cx="12" cy="13" r="1"/><circle cx="16" cy="13" r="1"/><circle cx="8" cy="16.5" r="1"/>'
-       u'<circle cx="12" cy="16.5" r="1"/></g></svg>')
 EYE = (u'<svg viewBox="0 0 24 24" width="46" height="46"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" '
        u'fill="none" stroke="#7A1424" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="#7A1424"/></svg>')
 
@@ -86,73 +71,19 @@ EXTRA = u'''
            will-change: transform; }
     .uiw > div, .uiw > svg, .uiw > img { position: absolute; }
 
-    /* widget 1: «3 рілси» (app-screenshots/widgets/reels-today.jpg, 966 x 1178) */
-    #wa { width: 966px; height: 1178px; background: #fff; border-radius: 58px;
-          box-shadow: 0 2px 6px rgba(36,25,25,.10), 0 30px 80px rgba(36,25,25,.22); }
-    #wa .hdr { left: 0; top: 0; width: 966px; height: 388px; background: #DF0070; border-radius: 0 0 70px 70px; }
-    #wa .dt { left: 58px; top: 72px; font-size: 38px; font-weight: 500; color: #fff; }
-    #wa .rf { left: 810px; top: 47px; width: 100px; height: 100px; border-radius: 50%; background: #BF005F;
-              display: flex; align-items: center; justify-content: center; }
-    #wa .n { left: 54px; top: 150px; font-size: 136px; font-weight: 700; color: #fff; letter-spacing: -.01em; }
-    #wa .rd { left: 678px; top: 232px; font-size: 38px; font-weight: 700; color: #fff; }
-    #wa .bar { top: 328px; height: 22px; border-radius: 11px; background: #fff; }
-    #wa .it { left: 33px; width: 899px; height: 229px; border-radius: 60px; background: #F4F2F3; }
-    #wa .it.on { background: #FDDDE9; }
-    #wa .it .ic { position: absolute; left: 39px; top: 58px; width: 112px; height: 112px; border-radius: 50%;
-                  background: #E6E1E2; display: flex; align-items: center; justify-content: center; }
-    #wa .it.on .ic { background: #DF0070; }
-    #wa .it .tt { position: absolute; left: 187px; top: 36px; width: 690px; font-size: 40px; font-weight: 500;
-                  line-height: 1.24; color: #2a1a1f; }
-    #wa .it .st { position: absolute; left: 187px; font-size: 34px; font-weight: 500; color: #6f6767; }
-    #wa .it.on .st { color: #B0005A; }
-    #wa .sb { left: 948px; top: 452px; width: 10px; height: 340px; border-radius: 5px; background: #C9C4C5; }
+    /* opening: her reels grid tiles above her head, her IG summary on her chest */
+    .rg { position: absolute; left: 0; right: 0; top: 300px; margin: auto; width: max-content; display: flex; gap: 12px; }
+    .rt1 { position: relative; width: 168px; height: 224px; border-radius: 18px; overflow: hidden; visibility: hidden;
+           box-shadow: 0 1px 3px rgba(36,25,25,.18), 0 10px 30px rgba(36,25,25,.22); }
+    .rt1 img { position: absolute; left: 0; width: 100%; }
+    #ig.igs { left: 0; right: 0; margin: auto; top: 975px; width: 600px; height: 427px; overflow: hidden; padding: 0; box-sizing: content-box; }
+    #ig.igs img { width: 600px; height: 427px; display: block; }
+    .ad0 { left: 0; right: 0; margin: auto; width: max-content; top: 330px; font-size: 52px; padding: 26px 50px; }
 
-    /* widget 2: followers (app-screenshots/widgets/ig-followers.jpg, 961 x 570) */
-    #wb { width: 961px; height: 570px; background: #111216; border-radius: 60px; visibility: hidden;
-          box-shadow: 0 2px 6px rgba(20,12,12,.2), 0 30px 80px rgba(20,12,12,.32); }
-    #wb .t { left: 52px; top: 80px; font-size: 41px; color: #A9ABB8; }
-    #wb .rf { left: 807px; top: 53px; width: 100px; height: 100px; border-radius: 50%; background: #26272C;
-              display: flex; align-items: center; justify-content: center; }
-    #wb .n { left: 46px; top: 166px; line-height: 1; font-size: 134px; font-weight: 700; color: #fff; letter-spacing: -.02em; }
-    #wb .g { font-size: 38px; font-weight: 700; color: #4ADE80; display: flex; align-items: center; gap: 4px; }
-    #wb .k { font-size: 35px; font-weight: 700; color: #fff; }
-    .ad0 { left: 0; right: 0; margin: auto; width: max-content; top: 1130px; font-size: 52px; padding: 26px 50px; }
-
-    /* her RUTA app home (app-screenshots/app-ruta.jpg, laid out on its own 1028 x 2000 px) */
-    #ra { width: 1028px; height: 2000px; background: #F7F7F5; border-radius: 48px; visibility: hidden;
-          box-shadow: 0 2px 6px rgba(36,25,25,.10), 0 30px 80px rgba(36,25,25,.22); color: #1b1b1b; }
-    #ra .h1 { left: 45px; top: 52px; font-size: 66px; font-weight: 700; letter-spacing: -.01em; }
-    #ra .h2 { left: 45px; top: 150px; font-size: 33px; color: #6b6b6b; }
-    #ra .ring { left: 838px; top: 58px; width: 128px; height: 128px; border-radius: 50%; border: 8px solid #1F4AA0;
-                font-size: 50px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    #ra .sec { font-size: 29px; font-weight: 500; letter-spacing: .12em; color: #6f6f6f; }
-    #ra .plus { left: 905px; top: 281px; width: 74px; height: 74px; border-radius: 50%; background: #1F4AA0; color: #fff;
-                font-size: 54px; line-height: 70px; text-align: center; }
-    #ra .cd { left: 45px; width: 938px; background: #fff; border-radius: 42px; border: 2px solid #ECEAE8; }
-    #ra .pie { position: absolute; left: 44px; width: 78px; height: 78px; border-radius: 50%; }
-    #ra .ct { position: absolute; left: 160px; line-height: 1.1; font-size: 39px; font-weight: 700; white-space: nowrap; }
-    #ra .cb { position: absolute; left: 160px; top: 106px; width: 640px; font-size: 34px; line-height: 1.38; color: #555; }
-    #ra .cs { position: absolute; left: 160px; font-size: 33px; color: #8a8a8a; white-space: nowrap; }
-    #ra .cs b { font-weight: 500; }
-    #ra .dc { position: absolute; left: 739px; width: 160px; height: 54px; border-radius: 27px; background: #EFEFEF;
-              font-size: 29px; color: #3c3c3c; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    #ra .bdg { position: absolute; left: 826px; top: 46px; width: 74px; height: 38px; border-radius: 10px;
-               background: #EFEFEF; font-size: 27px; font-weight: 500; color: #555; text-align: center; line-height: 38px; }
-    #ra .btn { left: 43px; top: 1004px; width: 724px; height: 138px; border-radius: 26px; background: #1F4AA0;
-               color: #fff; font-size: 39px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 22px; }
-    #ra .btn2 { left: 790px; top: 1004px; width: 193px; height: 138px; border-radius: 69px; background: #fff;
-                border: 2px solid #E6E4E2; font-size: 35px; color: #333; display: flex; align-items: center; justify-content: center; }
-    #ra .th { position: absolute; left: 43px; width: 118px; height: 147px; border-radius: 14px; object-fit: cover; }
-    #ra .rt { position: absolute; left: 193px; line-height: 1.15; font-size: 37px; font-weight: 500; white-space: nowrap; }
-    #ra .rv { position: absolute; left: 193px; line-height: 1.15; font-size: 31px; color: #8a8a8a; white-space: nowrap; }
-    #ra .rv b { display: inline-block; line-height: 1; font-size: 52px; font-weight: 700; color: #1b1b1b; margin-right: 10px; }
-    #ra .hit { position: absolute; left: 785px; width: 110px; height: 53px; border-radius: 26px; background: #E6F4EA;
-               color: #2F8F4E; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; }
-    #ra .nav { left: 35px; top: 1818px; width: 958px; height: 147px; border-radius: 60px; background: #fff;
-               box-shadow: 0 4px 24px rgba(0,0,0,.10); }
-    #ra .nv { position: absolute; top: 86px; width: 160px; text-align: center; font-size: 27px; color: #555; }
-    #ra .fab { left: 449px; top: 1821px; width: 128px; height: 128px; border-radius: 50%; background: #2A5CB5;
-               color: #fff; font-size: 80px; line-height: 122px; text-align: center; box-shadow: 0 8px 24px rgba(31,74,160,.35); }
+    /* her RUTA app (current screens, assets/screenshots 57-135): one phone window, screens swipe in */
+    #ph { left: 150px; top: 270px; width: 780px; height: 1260px; border-radius: 56px; overflow: hidden; visibility: hidden;
+          background: #fff; box-shadow: 0 2px 6px rgba(36,25,25,.10), 0 30px 80px rgba(36,25,25,.22); }
+    #ph img { position: absolute; left: 0; top: 0; width: 780px; }
 
     /* the views chip, the reel strips, the shuffles */
     .vw { left: 0; right: 0; margin: auto; width: max-content; top: 320px; }
@@ -176,72 +107,33 @@ EXTRA = u'''
 '''
 
 
-def cam(w, h, px, py, sc, cx=540, cy=900):
-    """a window of w x h turns and scales about its centre: put its point p at (cx, cy)"""
-    return "x: %s, y: %s, scale: %s" % (round(cx - w / 2.0 - sc * (px - w / 2.0), 1),
-                                         round(cy - h / 2.0 - sc * (py - h / 2.0), 1), sc)
 
-
-# 1 · FULL 1 — her widgets, rebuilt 1:1: «3 рілси» then the followers card ------
-t_rils, t_a, t_stat = S(u"рілси,", 1.49), S(u"а", 1.97), S(u"статистика", 3.18)
+# 1 · ABOVE + BELOW — she points up at her reels, then down at her stats (her 12-16 review):
+#     her real reels grid tiles (screenshots 24-28, 277-551 views) above her head, then her real
+#     Instagram summary (29: 90 days, 3 months = «три місяці підряд») on her chest, then «0 грн»
+t_a, t_stat, t_inst = S(u"а", 1.97), S(u"статистика", 3.18), E(u"Інстаграмі,", 3.86)
 t_i, t_zhod, t_to = S(u"і", 4.41), S(u"жодної", 5.99), S(u"То", 7.43)
-f1a, f1b = 0.0, t_to - 0.28
-ITEMS = [(423, True, u"Що треба знати про віджети в Claude?", u"Зняти"),
-         (668, False, u"Мій додаток нарешті в плюсі: що змінилося?", u"Готово"),
-         (915, False, u"Чи можуть Whiteboards у Claude замінити Miro для команди?", u"Готово")]
-wa = [u'<div class="hdr"></div>', u'<div class="dt">Вівторок, 15 грудня</div>',
-      u'<div class="rf">%s</div>' % (REFRESH % (52, 52, "#fff", "#fff")),
-      u'<div class="n">3 рілси</div>', u'<div class="rd">2 з 3 готово</div>',
-      u'<div class="bar" style="left:58px;width:275px"></div>', u'<div class="bar" style="left:346px;width:276px"></div>',
-      u'<div class="bar" style="left:635px;width:275px;background:#F590BA"></div>', u'<div class="sb"></div>']
-for y, on, tt, st in ITEMS:
-    wa.append(u'<div class="it%s" style="top:%dpx"><div class="ic">%s</div><div class="tt">%s</div>'
-              u'<div class="st" style="top:%dpx">%s</div></div>'
-              % (" on" if on else "", y, CAM if on else CHECK, tt, 152 if y != 423 else 155, st))
-CHART = (u'<svg style="left:0;top:0" width="961" height="570" viewBox="0 0 961 570">'
-         u'<path d="M512 455 C540 446 560 440 590 432 C620 424 640 414 670 410 C700 405 705 380 722 350 '
-         u'C735 325 745 318 760 312 C775 305 780 278 795 258 C808 242 818 238 830 226 L862 205 L862 505 L512 505 Z" fill="#1B4A2D"/>'
-         u'<path d="M548 437 L862 313" stroke="#8A8D98" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round" fill="none"/>'
-         u'<path d="M512 455 C540 446 560 440 590 432 C620 424 640 414 670 410 C700 405 705 380 722 350 '
-         u'C735 325 745 318 760 312 C775 305 780 278 795 258 C808 242 818 238 830 226 L846 216" stroke="#4ADE80" '
-         u'stroke-width="15" stroke-linecap="round" fill="none"/>'
-         u'<circle cx="862" cy="203" r="35" fill="#4ADE80"/><circle cx="850" cy="196" r="4.5" fill="#111216"/>'
-         u'<circle cx="874" cy="196" r="4.5" fill="#111216"/><circle cx="843" cy="210" r="5" fill="#F5A3B5"/>'
-         u'<circle cx="881" cy="210" r="5" fill="#F5A3B5"/>'
-         u'<path d="M852 212 Q862 222 872 212" stroke="#111216" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>')
-wb = [CHART, u'<div class="t">New followers this week</div>',
-      u'<div class="rf">%s</div>' % (REFRESH % (52, 52, "#fff", "#fff")),
-      u'<div class="n" id="wbn">+169</div>',
-      u'<div class="g" style="left:52px;top:318px">64% ' + UP + u'</div>',
-      u'<div class="k" style="left:52px;top:400px">Views</div>', u'<div class="g" style="left:322px;top:398px">25% ' + UP + u'</div>',
-      u'<div class="k" style="left:52px;top:468px">Reach</div>', u'<div class="g" style="left:322px;top:466px">37% ' + UP + u'</div>']
-C.append(u'        <div class="stage" id="st1"><div id="wa" class="uiw">%s</div><div id="wb" class="uiw">%s</div>'
-         u'<div class="fade"></div><div id="ad0" class="pill ad0 hid">0 грн на рекламу</div></div>' % (u"".join(wa), u"".join(wb)))
-WA = (966, 1178)
-WB = (961, 570)
+# (file, top of the tile inside the crop in source px: the crops carry slivers of the next row)
+TILES = [("24-reel-cover-ai-agent-277-views.jpg", 6, 356), ("25-reel-cover-crm-471-views.jpg", 1, 357),
+         ("26-reel-cover-claude-551-views.jpg", 11, 360), ("27-reel-cover-agents-24-7-353-views.jpg", 7, 359),
+         ("28-reel-cover-claude-chinese-418-views.jpg", 1, 356)]
+TW, TH = 168, 224
+tl_ = []
+for i, (f, top, w) in enumerate(TILES):
+    sc = TW / float(w)
+    tl_.append(u'<div class="rt1" id="rt%d"><img src="assets/ss/%s" style="top:%dpx"></div>' % (i, f, -round(top * sc)))
+F.append(u'        <div id="rg" class="rg">%s</div>' % u"".join(tl_))
+F.append(u'        <div id="ig" class="card igs hid"><img src="assets/ss/29-ig-summary-90d-187k-views.jpg"></div>')
+F.append(u'        <div id="ad0" class="pill ad0 hid">0 грн на рекламу</div>')
 js(u"""
-  gsap.set("#wa", {transformOrigin: "483px 589px", %(wa0)s, rotationX: 18, rotationY: -16, rotationZ: 4});
-  tl.to("#wa", {%(wa1)s, rotationX: 8, rotationY: -10, rotationZ: 1.5, duration: 1.3, ease: "power3.out"}, 0.05);
-  tl.to("#wa", {%(wa2)s, rotationX: 4, rotationY: 6, rotationZ: 0, duration: 1.0, ease: "power3.inOut"}, %(rils).3f - .3);
-  tl.to("#wa", {y: -1700, rotationX: 28, duration: .75, ease: "power3.in"}, %(a).3f);
-  tl.set("#wa", {autoAlpha: 0}, %(a).3f + .76);
-  gsap.set("#wb", {transformOrigin: "480px 285px", %(wb0)s, rotationX: -24, rotationY: 18, rotationZ: -4});
-  tl.set("#wb", {visibility: "visible"}, %(a).3f + .2);
-  tl.to("#wb", {%(wb1)s, rotationX: 8, rotationY: -10, rotationZ: 1.5, duration: 1.0, ease: "power3.out"}, %(a).3f + .2);
-  tl.to("#wb", {%(wb2)s, rotationX: 3, rotationY: -4, rotationZ: 0, duration: 1.0, ease: "power3.inOut"}, %(stat).3f - .1);
-  tl.fromTo("#wbn", {color: "#ffffff"}, X({color: "#4ADE80", duration: .25, yoyo: true, repeat: 1}), %(stat).3f + .7);
-  tl.to("#wb", {%(wb3)s, rotationX: 9, rotationY: 12, rotationZ: -1.5, duration: 1.2, ease: "power3.inOut"}, %(i).3f);
+  tl.fromTo("#rg .rt1", {autoAlpha: 0, y: 50, scale: .85}, X({autoAlpha: 1, y: 0, scale: 1, duration: .5, stagger: .07, ease: POP}), 0.02);
+  tl.to("#rg .rt1", {autoAlpha: 0, y: -40, duration: .3, stagger: .03, ease: "power2.in"}, %(a).3f - .1);
+  rise("#ig", %(a).3f, 120);
+  sink("#ig", %(i).3f);
   pop("#ad0", %(zhod).3f);
-  tl.set("#st1", {autoAlpha: 0}, %(f1).3f + .9);
-  full(%(f0).3f, %(f1).3f);
-  tl.set("#scrim", {autoAlpha: 0}, 0.52);
-""" % {"wa0": cam(966, 1178, 483, 589, 0.62, cy=1150), "wa1": cam(966, 1178, 483, 589, 0.8, cy=880),
-       "wa2": cam(966, 1178, 470, 700, 0.95, cy=880),
-       "wb0": cam(961, 570, 480, 285, 0.7, cy=1700), "wb1": cam(961, 570, 480, 285, 0.95, cy=850),
-       "wb2": cam(961, 570, 230, 230, 1.75, cy=780), "wb3": cam(961, 570, 480, 285, 0.98, cy=760),
-       "rils": t_rils, "a": t_a, "stat": t_stat, "i": t_i, "zhod": t_zhod, "f0": f1a, "f1": f1b})
-g.sfx("whoosh-short", 0.05); g.sfx("whoosh-short", t_a); g.sfx("click-soft", t_stat + 0.7)
-g.sfx("pop", t_zhod); g.sfx("whoosh-short", f1b)
+  sink("#ad0", %(to).3f - .15);
+""" % {"a": t_a, "i": t_i, "zhod": t_zhod, "to": t_to})
+g.sfx("pop", 0.02); g.sfx("whoosh-short", t_a); g.sfx("pop", t_zhod)
 
 # meme — «То як це можливо?»: ти бач, треба ж таке
 g.meme(F, J, "20", E(u"можливо?", 7.92) + 0.1, dur=1.15)
@@ -371,69 +263,35 @@ for _, t in L4:
 # meme — «доходжу до класних цифр»: deal with it
 g.meme(F, J, "35", E(u"цифр.", 80.22) + 0.05, dur=1.15)
 
-# 10 · FULL 2 — her RUTA app, rebuilt 1:1 from app-screenshots/app-ruta.jpg -------
+# 10 · FULL 2 — her RUTA app, current screens from her Drive (assets/screenshots, Dec 16) ---
+#     one phone window; each screen swipes in on the word that names it
 f2a = S(u"система:", 82.90) - 0.25
-t_kl, t_an, t_ruta, t_pyshe = S(u"Клод", 83.50), S(u"аналізує", 83.89), S(u"RUTA", 85.07), S(u"пише", 85.62)
-t_mont, t_plan, t_nap = S(u"монтує", 87.17), S(u"планує", 89.37), S(u"наперед.", 90.01)
+t_kl, t_ruta, t_mont = S(u"Клод", 83.50), S(u"RUTA", 85.07), S(u"монтує", 87.17)
+t_diz, t_plan = S(u"дизайн каруселей", 88.49), S(u"планує", 89.37)
 f2b = S(u"Мені", 90.60) - 0.2
-RA = [u'<div class="h1">Добрий день, Рута</div>', u'<div class="h2">Готова створювати?</div>',
-      u'<div class="ring">15</div>', u'<div class="sec" style="left:48px;top:298px">СЬОГОДНІ</div>',
-      u'<div class="plus">+</div>',
-      u'<div class="cd" id="rc1" style="top:383px;height:207px"><div class="pie" style="top:50px;'
-      u'background:conic-gradient(#D07A35 0 72%,#F6E3D3 72% 100%);box-shadow:inset 0 0 0 3px #D07A35"></div>'
-      u'<div class="ct" style="top:38px">Ти шукаєш ідею для свого</div>'
-      u'<div class="cs" id="rmt" style="top:116px"><b style="color:#C9772F">Змонтувати</b> · Рілс</div>'
-      u'<div class="dc" style="top:112px">' + CAL + u'8 ВЕР</div></div>',
-      u'<div class="cd" id="rc2" style="top:620px;height:307px"><div class="pie" style="top:48px;'
-      u'background:conic-gradient(#7CBF4E 0 66%,#E4F2DA 66% 100%);box-shadow:inset 0 0 0 3px #7CBF4E"></div>'
-      u'<div class="ct" style="top:40px">Система, яка сама розбирає дз…</div><div class="bdg">1/2</div>'
-      u'<div class="cb" id="rcb">Знаєте, що займає в мене мінімум 30% робочого часу?</div>'
-      u'<div class="cs" style="top:218px"><b style="color:#7CBF4E">Готово</b> · Сторіс</div>'
-      u'<div class="dc" id="rdc" style="top:212px">' + CAL + u'8 ВЕР</div></div>',
-      u'<div class="btn">✨ Дай мені ідеї</div><div class="btn2">Глянути</div>',
-      u'<div class="sec" style="left:48px;top:1227px">СТАТИСТИКА</div>',
-      u'<div style="left:822px;top:1222px;font-size:34px;font-weight:500;color:#1F4AA0">більше ›</div>',
-      u'<div class="cd" id="rst" style="top:1302px;height:455px">'
-      u'<img class="th" src="assets/ui/th1.jpg" style="top:46px">'
-      u'<div class="rt" style="top:38px">А на годиннику перша ночі і …</div>'
-      u'<div class="hit" id="rh1" style="top:32px">↗ ХІТ</div>'
-      u'<div class="rv" style="top:102px"><b>14 752</b> переглядів&nbsp;&nbsp; 58 вподобань</div>'
-      u'<div class="rv" style="top:172px">9 коментарів</div>'
-      u'<div style="position:absolute;left:43px;top:240px;width:852px;height:2px;background:#EEEDEB"></div>'
-      u'<div class="hit" id="rh2" style="top:288px">↗ ХІТ</div>'
-      u'<img class="th" src="assets/ui/th2.jpg" style="top:275px">'
-      u'<div class="rt" style="top:284px">Підписуйся, щоб не пропуст…</div>'
-      u'<div class="rv" style="top:362px"><b>3 178</b> переглядів&nbsp;&nbsp; 53 вподобань&nbsp;&nbsp; 3 коментарів</div></div>',
-      u'<div class="nav"><div class="nv" style="left:30px;color:#1F4AA0;font-weight:500">Головна</div>'
-      u'<div class="nv" style="left:220px">План</div><div class="nv" style="left:578px">Інсайти</div>'
-      u'<div class="nv" style="left:768px">Профіль</div></div>', u'<div class="fab">+</div>']
-C.append(u'        <div class="stage" id="st2"><div id="ra" class="uiw">%s</div><div class="fade"></div></div>' % u"".join(RA))
-RW, RH = 1028, 2000
+# (file, y shift in window px so the part she names sits above the fade, swipe-in time)
+SCREENS = [("102-app-phone-28-insights.jpg", 0, f2a + 0.05),             # Клод аналізує мій контент
+           ("71-app-phone-12-reel-editor-filled.jpg", 0, t_ruta - 0.2),    # RUTA пише сценарії
+           ("57-app-phone-01-home-today.jpg", -350, t_mont - 0.2),         # монтує відео: «Змонтувати» card
+           ("77-app-phone-18-carousel-editor-ai-models.jpg", 0, t_diz - 0.2),  # дизайн каруселей
+           ("135-app-phone-38-plan-calendar.jpg", 0, t_plan - 0.2)]        # планує пости наперед
+C.append(u'        <div class="stage" id="st2"><div id="ph" class="uiw">%s</div><div class="fade"></div></div>'
+         % u"".join(u'<img id="sc%d" src="assets/ss/%s" style="top:%dpx">' % (i, f, y) for i, (f, y, _) in enumerate(SCREENS)))
 js(u"""
-  gsap.set("#ra", {transformOrigin: "514px 1000px", %(r0)s, rotationX: 22, rotationY: -18, rotationZ: 4});
   gsap.set("#st2", {autoAlpha: 0}); tl.set("#st2", {autoAlpha: 1}, %(f0).3f - .01);
-  tl.set("#ra", {visibility: "visible"}, %(f0).3f);
-  tl.to("#ra", {%(r1)s, rotationX: 8, rotationY: -10, rotationZ: 1.5, duration: 1.1, ease: "power3.out"}, %(f0).3f + .05);
-  tl.to("#ra", {%(r2)s, rotationX: 4, rotationY: 8, rotationZ: 0, duration: 1.0, ease: "power3.inOut"}, %(kl).3f - .3);
-  tl.to(["#rh1", "#rh2"], {scale: 1.18, duration: .25, yoyo: true, repeat: 1, stagger: .15}, %(an).3f);
-  tl.to("#ra", {%(r3)s, rotationX: 3, rotationY: -8, rotationZ: 0, duration: 1.0, ease: "power3.inOut"}, %(ruta).3f - .4);
-  tl.to("#rc2", {borderColor: "#1F4AA0", boxShadow: "0 0 0 6px rgba(31,74,160,.16)", duration: .3}, %(pyshe).3f);
-  tl.to("#ra", {%(r4)s, rotationX: 4, rotationY: 7, duration: 1.0, ease: "power3.inOut"}, %(mont).3f - .55);
-  tl.to("#rc2", {borderColor: "#ECEAE8", boxShadow: "0 0 0 0 rgba(31,74,160,0)", duration: .3}, %(mont).3f - .55);
-  tl.to("#rmt", {scale: 1.12, transformOrigin: "0 50%%", duration: .25, yoyo: true, repeat: 1}, %(mont).3f);
-  tl.to("#ra", {%(r5)s, rotationX: 2, rotationY: -6, duration: 1.0, ease: "power3.inOut"}, %(plan).3f - .6);
-  tl.to("#rdc", {backgroundColor: "#1F4AA0", color: "#fff", duration: .25}, %(plan).3f);
-  tl.to("#rdc path, #rdc rect", {stroke: "#fff", duration: .25}, %(plan).3f);
-  tl.to("#rdc circle", {fill: "#fff", duration: .25}, %(plan).3f);
-  full(%(f0).3f, %(f1).3f);
-""" % {"r0": cam(RW, RH, 514, 1000, 0.55, cy=1300), "r1": cam(RW, RH, 514, 1000, 0.74, cy=900),
-       "r2": cam(RW, RH, 514, 1450, 0.98, cy=860), "r3": cam(RW, RH, 514, 770, 1.05, cy=840),
-       "r4": cam(RW, RH, 420, 490, 1.4, cy=840), "r5": cam(RW, RH, 760, 850, 1.6, cy=840),
-       "f0": f2a, "f1": f2b, "kl": t_kl, "an": t_an, "ruta": t_ruta, "pyshe": t_pyshe, "mont": t_mont,
-       "plan": t_plan})
-g.sfx("whoosh-short", f2a); g.sfx("whoosh-short", t_kl - 0.3); g.sfx("click-soft", t_an)
-g.sfx("whoosh-short", t_ruta - 0.4); g.sfx("whoosh-short", t_mont - 0.55); g.sfx("whoosh-short", t_plan - 0.6)
-g.sfx("click", t_plan); g.sfx("whoosh-short", f2b)
+  gsap.set("#ph", {transformOrigin: "390px 630px", y: 500, scale: .8, rotationX: 18, rotationY: -14, rotationZ: 3});
+  gsap.set("#ph img:not(#sc0)", {xPercent: 102});
+  tl.set("#ph", {visibility: "visible"}, %(f0).3f);
+  tl.to("#ph", {y: 0, scale: 1, rotationX: 4, rotationY: -6, rotationZ: 0, duration: 1.1, ease: "power3.out"}, %(f0).3f + .05);
+  tl.to("#ph", {rotationX: 0, rotationY: 0, duration: 6, ease: "none"}, %(f0).3f + 1.2);
+""" % {"f0": f2a})
+for i, (_, _, t) in enumerate(SCREENS[1:], 1):
+    js(u'  tl.to("#sc%d", {xPercent: -30, duration: .5, ease: "power3.inOut"}, %.3f);'
+       u' tl.fromTo("#sc%d", {xPercent: 102}, X({xPercent: 0, duration: .5, ease: "power3.inOut"}), %.3f);'
+       % (i - 1, t, i, t))
+    g.sfx("whoosh-short", t)
+js(u"  full(%.3f, %.3f);" % (f2a, f2b))
+g.sfx("whoosh-short", f2a); g.sfx("whoosh-short", f2b)
 
 # 11 · ABOVE — shuffle: an hour on content, an hour filming ----------------------
 t_g1, t_g2 = S(u"годину", 92.49), S(u"годину", 93.71)
@@ -466,6 +324,11 @@ for i, (a, b) in enumerate(HALF):
 
 
 def main():
+    # her screenshots live in RUTA/assets/screenshots (git); the reel loads them from assets/ss
+    ss = os.path.join(HERE, "assets", "ss")
+    os.makedirs(ss, exist_ok=True)
+    for f in [t[0] for t in TILES] + ["29-ig-summary-90d-187k-views.jpg"] + [s[0] for s in SCREENS]:
+        shutil.copy(os.path.join(ROOT, "assets", "screenshots", f), os.path.join(ss, f))
     chunks = g.chunks(CAPS, place=PLACE)
     doc = g.document(title=u"Reel 83 — Чому я пощу двічі на день", plate="assets/base.mp4",
                      behind="\n".join(B), panel="\n".join(P), front="\n".join(F), cover="\n".join(C),

@@ -46,6 +46,9 @@ FRAMES = {
     "punch": (1.50, 0.0),          # the closeup — comedy, so properly close
 }
 CYCLE = ["base", "in"]
+if os.environ.get("CUT_NOZOOM"):   # Ruta, reel 74 (12-16): "0 zoom ins" - footage framing untouched
+    FRAMES = {k: FRAMES["base"] for k in FRAMES}
+    CYCLE = ["base"]
 
 PAD_IN, PAD_OUT = 0.07, 0.10       # around a kept utterance
 GAP_KEEP = 0.16                    # a removed silence still leaves this much air
