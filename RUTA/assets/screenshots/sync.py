@@ -33,7 +33,7 @@ if os.path.exists(TSV):
     for line in open(TSV, encoding="utf-8"):
         f, i, p = line.rstrip("\n").split("\t")
         known[i] = f
-nums = [int(f[:2]) for f in os.listdir(HERE) if re.match(r"\d\d-", f)]
+nums = [int(m[1]) for f in os.listdir(HERE) if (m := re.match(r"(\d+)-", f))]
 nxt = max(nums, default=0) + 1
 seen, new = set(), []
 for top, fid in FOLDERS.items():

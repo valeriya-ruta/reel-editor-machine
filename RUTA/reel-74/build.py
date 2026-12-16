@@ -78,8 +78,8 @@ EXTRA = u"""
               background: #7A1424; opacity: 0; box-shadow: 0 4px 14px rgba(122,20,36,.35); }
     .it .tx s { text-decoration: none; position: relative; }
 
-    /* the one illustration slot, left of her head, below the list */
-    .ill { position: absolute; left: 104px; top: 970px; background: #fff; border-radius: 36px;
+    /* the one illustration slot: on her chest, centred under her face (Ruta 12-16) */
+    .ill { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1350px; background: #fff; border-radius: 36px;
            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 12px 34px rgba(20,12,12,.30); }
     .term { width: 250px; height: 168px; background: #1E1E1E; padding: 18px 22px; color: #fff;
             font-family: "Google Sans", monospace; font-size: 34px; border-radius: 28px; }
@@ -87,7 +87,7 @@ EXTRA = u"""
     .term .dots i { width: 14px; height: 14px; border-radius: 50%; background: #5a5555; display: block; }
     .term .dots i:first-child { background: #7A1424; }
     .sq { width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; }
-    .addr { left: 100px; height: 84px; padding: 0 30px 0 24px; border-radius: 42px; display: flex;
+    .addr { top: 1410px; height: 84px; padding: 0 30px 0 24px; border-radius: 42px; display: flex;
             align-items: center; gap: 16px; font-size: 32px; font-weight: 500; color: #241919; }
     .addr i { width: 26px; height: 26px; border-radius: 50%; border: 4px solid #574142; display: block; }
     .env { position: absolute; left: 30px; top: 28px; width: 190px; height: 160px; border-radius: 16px;
@@ -135,7 +135,7 @@ for i, (w, t) in enumerate(ITEMS):
     js(u'  tl.fromTo("#hl%d", {opacity: 0, scale: .7}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), %.3f);'
        u' tl.to("#hl%d", {opacity: 0, duration: .3}, %.3f);' % (i, t0, i, t0 + 0.75))
     if i:
-        g.sfx("key-press", t0, db=-4)
+        g.sfx("key-mech", t0, db=-3)
 
 # her plate sits lower for the whole reel (the reference's layout): the list
 # above her head, her face clear
@@ -177,7 +177,7 @@ js(u'''  tl.set("#br", {strokeDasharray: 170, strokeDashoffset: 170}, 0);
   tl.fromTo("#c3", {autoAlpha: 0, scale: 0}, X({autoAlpha: 1, scale: 1, duration: .35, ease: POP}), %(pr)s + .32);
   out("#i_git", %(end)s);''' % {"km": "%.3f" % T[u"Коміт"], "gl": "%.3f" % T[u"Гілка"],
                                  "pr": "%.3f" % T[u"Пул-реквест"], "end": "%.3f" % (T[u"Деплой"] - 0.05)})
-g.sfx("pop", T[u"Коміт"]); g.sfx("click-soft", T[u"Гілка"] + 0.3); g.sfx("click-soft", T[u"Пул-реквест"] + 0.32)
+g.sfx("pop", T[u"Коміт"]); g.sfx("key-mech", T[u"Гілка"] + 0.3); g.sfx("key-mech", T[u"Пул-реквест"] + 0.32)
 # Localhost — an address bar
 card("i_lh", "addr", u'<i></i>localhost:3000')
 js(u'  pop("#i_lh", %.3f, .45); out("#i_lh", %.3f);' % (T[u"Localhost"], T[u"Фронтенд"] - 0.05))
@@ -196,7 +196,7 @@ js(u'''  pop("#i_key", %(k)s, .45);
   pop("#gx", %(gi)s, .45);
   out("#i_key", %(end)s);''' % {"k": "%.3f" % T[u"API-ключ"], "e": "%.3f" % T[u".env"],
                                 "gi": "%.3f" % T[u".gitignore"], "end": "%.3f" % (T[u"База даних"] - 0.08)})
-g.sfx("pop", T[u"API-ключ"]); g.sfx("click-soft", T[u".env"] + 0.12); g.sfx("click", T[u".gitignore"])
+g.sfx("pop", T[u"API-ключ"]); g.sfx("key-mech", T[u".env"] + 0.12); g.sfx("key-mech", T[u".gitignore"])
 # База даних — a tiny table; RLS — the same table, a padlock snaps on
 ROWS = u"".join(u'<div class="r%s"><i style="width:56px"></i><i style="width:86px"></i><i style="width:38px"></i></div>'
                 % (" h" if k == 0 else "") for k in range(4))
@@ -208,7 +208,7 @@ js(u'''  pop("#i_db", %(db)s, .45); out("#i_db", %(dbo)s);
   pop("#i_db", %(rls)s, .4); pop("#lock", %(rls)s + .2, .45); out("#i_db", %(rlso)s);''' % {
     "db": "%.3f" % T[u"База даних"], "dbo": "%.3f" % (T[u"Міграція"] + 0.1),
     "rls": "%.3f" % T[u"RLS"], "rlso": "%.3f" % (T[u"Вебхук"] + 0.15)})
-g.sfx("pop", T[u"База даних"]); g.sfx("pop", T[u"RLS"]); g.sfx("click", T[u"RLS"] + 0.2)
+g.sfx("pop", T[u"База даних"]); g.sfx("pop", T[u"RLS"]); g.sfx("key-mech", T[u"RLS"] + 0.2)
 # Адаптивність — a laptop screen squeezes into a phone
 card("i_ad", "sq", u'''<svg width="220" height="190" viewBox="0 0 220 190">
             <rect id="scr" x="14" y="38" width="192" height="122" rx="12" fill="#fff" stroke="#1E1E1E" stroke-width="7"/>

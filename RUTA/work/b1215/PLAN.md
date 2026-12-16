@@ -33,12 +33,13 @@ Sessions run in **date order** so stopping at any point leaves the nearest posts
 | 91 | 12-26 | 20261215_133501 | 1yGSmBLfIa9hgimn6n12ZhMGWIXxuA75L | 6adee1b2-e6e0-473d-afe8-363b0fac1596 | Чи працює все це в ChatGPT? |
 | 92 | 12-27 | 20261215_131603 | 1sWS8QBa5ZhPS1BX9stflImDxd87cFf0I | b98d9717-662e-4bb0-8958-9574b77768e1 | Що Claude робить з моїм відео? (40 правок) |
 | 93 | 12-27 | 20261215_133640 | 1mG1aBvQa608rp1I8sFwvtlg1hvTpPDgZ | 0dbeeaa0-ff4b-4066-bc1d-f5b7dddfd01a | Чим чистіше твоє сире відео… |
+| 94 | 12-18 | 20261215_150222 | 1ZL-KlEBpFH4OURsguxzzal7PM-bdEPZL | f0ac0ebc-ab74-4b51-a698-370e06ff1e90 | Як підключити OpenRouter до Claude? (added 12-16, missed in first pass) |
 | V  | 12-16 | Drive folder «How i record vlog» 1aidCk58HATvhBG0qlt7YoLIR1wTfHmgQ (9 clips) | | 07476b5d-2f71-48fe-9846-d35cf9f3cd14 | Як я створюю контент (vlog) |
 
 ⚠ 79 and 89 both open on «застосунок вийшов на 120 $ MRR»; the pairing is a guess.
 The session checks utt.jsonl against the RUTA script and swaps files with the other one if they don't match.
 
-Not filmed in this batch: «Як підключити OpenRouter до Claude?» (12-18), «Claude Code з телефона» (12-20),
+Not filmed in this batch: «Claude Code з телефона» (12-20),
 «Рілс-порівняння з Маріною» (12-23, still a script).
 
 ## Prompt for each reel session (replace NN / STEM / DRIVE / RUTAID from the table)

@@ -79,6 +79,10 @@ and `BUILD-BRIEF.md`; this file is the gate.
 13. **Tonal "ting" click on list items** (74) → Use the mechanical `key-mech`
     ("chich") from the synth kit for typing/list ticks, not the tonal clicks.
     *Check:* `grep -n "click\|key-press\|ting" reel-NN/build.py` shows none on list items.
+13b. **Subtitle plaque with no subtitles** (74, 85; 12-16) → The dark caption
+    underlay (#scrim) shows only while white captions are on screen, never behind an
+    illustration alone. gstyle.words builds it from the visible words. Check: in a
+    fully blacked-out reel, a frame with an illustration has no grey plate behind it.
 14. **ТЕСТ CTA left in** (reel 60+) → Always cut out entirely.
 
 ## Vlogs
@@ -93,3 +97,14 @@ and `BUILD-BRIEF.md`; this file is the gate.
 
 16. Frame count = DUR × 30, no black tail, audio present, in sync with the plate.
 17. 1080p file for posting and 720p preview, clearly labelled *preview, not for posting*.
+18. **Zooms on the face-cam** (reel 74, 12-16) → Jump-cut zooms only for reactions, funny moments and accents (STYLE §zooms); otherwise smooth in/out. **List-format reels get zero zooms**: the face-cam footage stays untouched (build the plate with `CUT_NOZOOM=1` in tools/cut.py).
+
+## Cutting and sound (reel 94, 12-16)
+
+19. **Cut her hook words / asides** (reel 94: «за 2 гривні» dropped as "unclear")
+    → Never cut words from the hook or her asides without asking. Unclear word =
+    keep it in the audio and ask / flag it; only drop retakes and false starts.
+20. **Start and end quieter than the middle** (reel 94: to-camera hook and CTA
+    ~3 dB under the screen parts) → Level the voice across the whole reel
+    (per-clip speech-RMS match, then `loudnorm=I=-15:TP=-1.5`).
+    *Check:* `volumedetect` mean_volume on hook, middle and CTA within ±1.5 dB.

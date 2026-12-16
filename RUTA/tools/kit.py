@@ -297,31 +297,21 @@ class Kit(object):
                 continue
             lines.append('  tl.set("#cap%d", {autoAlpha: 1}, %.3f);' % (i, c["s"]))
             lines.append('  tl.set("#cap%d", {autoAlpha: 0}, %.3f);' % (i, c["e"]))
-        lines.append('  tl.to("#scrim", {autoAlpha: 1, duration: 0.5}, %.3f);'
-                     % max(0.0, caps[0]["s"] - 0.3))
-        lines.append('  tl.to("#scrim", {autoAlpha: 0, duration: 0.6}, %.3f);'
-                     % (caps[-1]["e"] + 0.1))
-        # An inverted span is over a light takeover, where the dark underlay
-        # reads as a grey smear behind ink type. Same treatment as a blackout.
-        #
-        # These are merged into a union first. One off/on pair per span looks
-        # right and is not: a blackout nested inside an invert span restores
-        # the scrim at its own end, and the underlay comes back for the rest
-        # of the takeover. Reel 9 had exactly that — the 51.10-52.15 blackout
-        # switched the scrim on over a white page until 58.70, which rendered
-        # as a grey cloud behind ink captions.
-        _spans = sorted([a, b] for a, b, _ in
-                        list(blackout) + list(scrim_off) + list(invert))
-        _off = []
-        for a, b in _spans:
-            if _off and a <= _off[-1][1] + 0.001:
-                _off[-1][1] = max(_off[-1][1], b)
+        # The scrim lives only while a white caption is on screen (Ruta,
+        # 12-16): built from visible, non-inverted captions, in runs split at
+        # gaps over 0.8 s, so it never sits behind a takeover or alone.
+        off = list(blackout) + list(scrim_off) + list(invert)
+        vis = [c for c in caps if not any(a <= c["s"] < b for a, b, _ in off)]
+        runs = []
+        for c in vis:
+            if runs and c["s"] - runs[-1][1] <= 0.8:
+                runs[-1][1] = max(runs[-1][1], c["e"])
             else:
-                _off.append([a, b])
-        for a, b in _off:
-            lines.append('  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, %.3f);'
-                         % max(0.0, a - 0.20))
-            lines.append('  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, %.3f);' % b)
+                runs.append([c["s"], c["e"]])
+        for s0, e0 in runs:
+            fin = min(0.15, s0)
+            lines.append('  tl.to("#scrim", {autoAlpha: 1, duration: %.2f}, %.3f);' % (fin, s0 - fin))
+            lines.append('  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, %.3f);' % e0)
         return "\n".join(lines)
 
     # -- assembly ------------------------------------------------------------

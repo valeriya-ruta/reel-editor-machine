@@ -47,6 +47,20 @@ def click(freq=2600, dur=0.035, bright=1.0):
     return tick + noise
 
 
+def key_mech():
+    """a mechanical key ("chich"): a dry plastic down-stroke, then the softer
+    bottom-out — two noise transients, no tone (CHECKLIST 13: no tonal ticks)"""
+    d = 0.11
+    n = int(SR * d)
+    x = np.zeros(n)
+    a = bp(rng.standard_normal(n), 1800, 7500) * env(n, 0.0003, 0.0045)
+    x += a
+    k = int(SR * 0.038)
+    b = bp(rng.standard_normal(n - k), 900, 5000) * env(n - k, 0.0004, 0.006) * 0.55
+    x[k:] += b
+    return x
+
+
 def pop():
     d = 0.09
     x = t(d)
@@ -121,6 +135,7 @@ KITSET = {
     "click-soft": lambda: click(2400, 0.035, 0.7) * 0.8,
     "click": lambda: click(3000, 0.04, 1.0),
     "key-press": lambda: click(2000, 0.03, 0.8),
+    "key-mech": key_mech,
     "pop": pop,
     "whoosh-short": lambda: whoosh(0.42),
     "whoosh": lambda: whoosh(0.7),

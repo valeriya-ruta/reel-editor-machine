@@ -302,6 +302,13 @@ a blackout by being full-screen; it earns one by *saying the word she is saying*
   `invert=` argument. White captions on a white page are invisible, which is
   how reel 9's flat-white skeleton beat nearly shipped.
 
+- **The plaque only rides captions** (Ruta 12-16, reels 74/85). The dark
+  underlay is on screen only while a white caption is; it fades in with the
+  first word of a run and out after the last (runs split at gaps over 0.8 s).
+  Never behind an illustration, list or takeover alone, and never for a
+  blacked-out stretch. gstyle.words() and kit.caption_js() build it from the
+  visible words, so don't add hand-made `#scrim` tweens in a build.py.
+
 Two mechanical traps, both hit:
 
 1. The scrim's off-spans must be **merged into a union** before emitting. One
