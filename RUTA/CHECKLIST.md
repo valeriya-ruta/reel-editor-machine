@@ -36,12 +36,13 @@ and `BUILD-BRIEF.md`; this file is the gate.
 ## Layout and text
 
 5. **Subtitle clipped at the frame edges** (81 «INSTAGRAM-СТАТИСТИКИ»; "this keeps
-   happening") → No caption or title may exceed the safe width: captions ≤ 960 px
-   wide (60 px margin each side), long words shrink to fit, long lines split.
-   A max-width rule is being added to the caption code in a parallel thread;
-   until it lands on this branch, check by hand.
-   *Check:* find the longest caption word/line and the longest title; render
-   those frames and confirm no glyph touches x < 60 or x > 1020.
+   happening") → No caption may exceed **920 px** (80 px clear of each edge, ~16
+   chars at 90 px). `tools/capfit.py` enforces it automatically in `gstyle`/`kit`:
+   split at a space/hyphen into two lines, else shrink that word (STYLE §2b "Line
+   width"). Titles and other big text: same 920 px limit, check by hand.
+   *Check:* `python3 -c "import sys;sys.path.insert(0,'tools');import capfit,json;print(capfit.report([w['w'] for w in json.load(open('work/rNN/captions.json'))['words']]))"`
+   — each word it lists must render as two lines or smaller; on the render, no
+   caption glyph at x < 80 or x > 1000.
 6. **Graphic in a corner / on her face / crowding her hair** (reels 3, 18, 61) →
    Centred, 600–900 px wide; above-head cards in y 300–560; when it won't fit,
    go behind her (matte) or below on her chest, never over her face.
