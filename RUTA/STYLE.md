@@ -132,6 +132,8 @@ shape. None anywhere.
   state on its word, zooms back out. Never a tiny screenshot on a panel. When
   her screenshot is too small to zoom (it blurs past 1.5×), rebuild it 1:1 in
   HTML from the screenshot (same layout, labels, text) — `reel-61/build.py`.
+  Her RUTA app: the old blue version (`app-ruta.jpg`) is retired and deleted
+  (2026-12-16); take current app screenshots only from her Google Drive.
 - **Excalidraw only for real highlights and schemes** (the half screen's
   diagram). Never red handwriting with a thick white halo over her footage.
 - **Everything else modern Google, slight glass occasionally** (`.glass` in
@@ -149,6 +151,24 @@ shape. None anywhere.
   its word frees it — keeps the space above her head for the list.
 - **ТЕСТ CTA** («якщо ти не впевнена… пиши ТЕСТ… я змонтую твоє відео») is cut
   out of the reel entirely, even if the ending turns abrupt.
+
+**Zooms: smooth by default, jump cuts only for accents (her note, 2026-12-16):**
+- *"i dont like the jumpcuts for zoom ins all the time, they are better for
+  reactions and funny moments and accents, but otherwise i would prefer smooth
+  zoom ins and outs, almost with the tiniest bit of bounce"*.
+- **Jump-cut (hard punch-in) zoom only for** a reaction, a funny moment / joke /
+  punchline, or a deliberate accent on one word. That is the exception.
+- **Everywhere else: a smooth push-in or pull-out**, eased in and out, ending
+  with the tiniest overshoot that settles (e.g. 100% → 111% → 110%, roughly
+  0.5–0.8 s; GSAP `back.out(1.2)` or gentler). Barely visible bounce, never
+  springy or wobbly. Still a pure scale, XY centred (her 2026-10-05 rule).
+- Applies to her plate's base/in framing changes and to camera moves inside
+  full screens alike.
+- **Code note:** `tools/cut.py` (`FRAMES`/`CYCLE`, `SPLIT_OVER` zoom cuts) and
+  `tools/cutcam.py` still make every framing change a hard scale step baked
+  into the plate. Until they animate the scale, make non-accent framing
+  changes smooth in the build (animate the plate's scale across the cut)
+  rather than leaving the hard step.
 
 Still in force from below: spelling from her script (§2), a graphic lands on
 its word and never outstays its sentence (§4, §4a), every object nameable, no
