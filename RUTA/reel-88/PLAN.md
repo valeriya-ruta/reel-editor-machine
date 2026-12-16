@@ -8,8 +8,8 @@ skill folders -> half 2: founder-consumer -> 100 buyers -> shuffle to founder-pl
 
 | time | layer | what |
 |---|---|---|
-| 0.00-3.4 | behind | «Claude» (matte b1) |
-| 4.44-11.3 | full | GitHub gh-2 1:1: fly-in 4.6, «founder-skill» lit 6.52, zoom About 7.3 (marks «Eleven free Claude skills» 8.3, «test a business before you launch it» 8.9), zoom Fork 865 9.5 (ring 10.6), star on «один» 11.12 |
+| 0.00-3.4 | behind | «/founder-skill» (matte b1; was «Claude», her 12-16 review) |
+| 4.44-9.70 | full | GitHub gh-2 1:1: fly-in 4.6, «founder-skill» lit 6.52, zoom About 7.3 (marks «Eleven free Claude skills» 8.3, «test a business before you launch it» 8.9), then a hard cut back to her at 9.70 (Fork 865 zoom/ring/star removed, her 12-16 review) |
 | 11.72-15.0 | half 1 | founder-board box -> 3 arrows -> Hormozi / Thiel / Jobs on «оцінює ідею очима трьох експертів» |
 | 15.4-18.5 | front | shuffle chip founder-competitors |
 | 18.62-22.1 | half 2 | founder-consumer box -> 100 buyer circles on «100», label «100 покупців» |

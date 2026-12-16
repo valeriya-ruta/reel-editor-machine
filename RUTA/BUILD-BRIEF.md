@@ -8,6 +8,10 @@ Truly blocked → say so in the report and stop.
 
 ## Read first, in this order
 
+0. **`CHECKLIST.md`** — every mistake she has already sent back. Run it before
+   the render (step 9) and on the rendered frames (step 10). A line that needs
+   an asset you don't have (current app screenshot, her stats, a referenced
+   screen) = blocked: report it and stop, never invent or reuse.
 1. `STYLE.md` **§00** — her spec — and in it **"Her review of reel 61
    (2026-11-23)"**: it wins over everything else. Then §4 / §4a (her timing
    rules).
@@ -63,6 +67,9 @@ don't ship a reel with none unless truly nothing fits.
   as clean HTML. If you have her real screenshot (`app-screenshots/`), rebuild
   it 1:1 from it; otherwise a clean, plausible Material/product UI with only the
   labels she says — never fake numbers or fake proof (stats, DMs, reviews).
+  **Her RUTA app: the old blue screenshots (`app-ruta.jpg`, blue «Дай мені ідеї»
+  button) are RETIRED and deleted (2026-12-16). Never rebuild or reuse that UI.
+  Current app screenshots come only from her Google Drive.**
 - **Excalidraw only for real schemes / highlights** (a half-screen diagram).
   No red handwriting with a white halo over her footage, no doodles, no
   decorative arrows (the CTA arrow "is shit").
@@ -114,6 +121,7 @@ Never `npx hyperframes` / `./hf` (broken here). Use `$HF`. Never HeyGen.
 9. **Render, locally**: `rm -rf reel-NN/renders/work-*; $H $HF render reel-NN -o reel-NN/renders/REEL-NN.mp4 --workers 3 --low-memory-mode --quiet`
    (run from `RUTA/`; if the CLI wants the dir differently, `cd reel-NN` first).
 10. **Verify** (all must hold, or fix and re-render):
+    - every line of `CHECKLIST.md` passes on the rendered frames
     - frames == plate frames; `ffmpeg -v error -i REEL-NN.mp4 -f null -` prints nothing
     - sync: at 3 times with no graphic up, PSNR of a 500×400 face crop of the
       render vs `assets/base.mp4` is highest at the same time vs ±0.4 s

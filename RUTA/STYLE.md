@@ -132,6 +132,8 @@ shape. None anywhere.
   state on its word, zooms back out. Never a tiny screenshot on a panel. When
   her screenshot is too small to zoom (it blurs past 1.5×), rebuild it 1:1 in
   HTML from the screenshot (same layout, labels, text) — `reel-61/build.py`.
+  Her RUTA app: the old blue version (`app-ruta.jpg`) is retired and deleted
+  (2026-12-16); take current app screenshots only from her Google Drive.
 - **Excalidraw only for real highlights and schemes** (the half screen's
   diagram). Never red handwriting with a thick white halo over her footage.
 - **Everything else modern Google, slight glass occasionally** (`.glass` in

@@ -18,6 +18,11 @@ word-by-word captions, the render — and hands her back a finished file.
 design contract and it wins over instinct every time. This skill is the *run*;
 STYLE.md is the *look*.
 
+**Run [`RUTA/CHECKLIST.md`](../../../RUTA/CHECKLIST.md) before rendering and
+again on the rendered frames.** It lists every mistake she has already sent
+back, each with its rule and how to check it. A reel that fails a line is not
+delivered; a line that needs an asset you don't have means stop and ask.
+
 ## The deal
 
 - She delivers a cut, graded, **subtitle-free** plate. Never re-cut her footage.
@@ -66,7 +71,8 @@ python tools/align.py work/rN/words.json work/rN/script.txt work/rN/captions.jso
 # 4. author — build.py is the source of truth; index.html is generated
 cd reel-0N && python build.py && ../hf check
 
-# 5. render
+# 5. pre-flight: every line of CHECKLIST.md passes
+# 6. render
 ../hf cloud render
 ```
 
@@ -97,6 +103,7 @@ overlapping sound mixes corrupted a plate on 2026-11-23 (frozen, out-of-sync ren
 
 Non-negotiable, and cheap:
 
+- every line of `RUTA/CHECKLIST.md` checked on the rendered frames
 - `check` passes with 0 errors
 - rendered frame count equals `DUR × 30` exactly — a short render means a
   truncated tail, which is the one failure she will notice immediately
