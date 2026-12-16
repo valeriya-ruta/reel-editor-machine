@@ -74,6 +74,8 @@ cd reel-0N && python build.py && ../hf check
 One look only — `tools/gstyle.py`, white + `#7A1424`, Google Sans; big white words
 behind her (matte), the half screen for schemes (Excalidraw only there), full-screen
 platform-ad sequences for real UI (3D tilt, smooth zooms, the UI rebuilt in HTML),
+**zooms smooth with the tiniest bounce; jump-cut punch-ins only for reactions, jokes
+and accents (2026-12-16; `tools/cut.py` still bakes hard steps, smooth them in the build)**,
 a little glass, lists as a card `shuffle`, the CTA pill in the subtitle band. Not
 every phrase gets a graphic. **`reel-61/build.py` is the worked example and
 `BUILD-BRIEF.md` the standing brief** (a builder subagent gets that file and its

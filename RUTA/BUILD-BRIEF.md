@@ -50,6 +50,10 @@ don't ship a reel with none unless truly nothing fits.
 - *"there are other ways to do a scene change every 2–3 seconds, which also
   includes full screen animations"* — her own cuts/punch-ins, a behind-me word,
   a full screen, a camera move inside a full screen.
+- **Zooms (her note, 2026-12-16): smooth by default.** Hard jump-cut punch-ins
+  only for reactions, funny moments and accents. Every other zoom in or out is
+  smooth and eased, with the tiniest bit of bounce/overshoot that settles
+  (`back.out(1.2)` or gentler). See STYLE.md "Zooms: smooth by default".
 - **Behind-me big text in every reel**: 1–2 words, white, Google Sans 700,
   200–250 px, her hair overlapping the lower edge a little (needs a matte).
   Pick the **hook word that makes a good cover frame** (her note: «AI-агент»
