@@ -8,7 +8,8 @@ over and over (текст / інтерактив / візуал light up on her 
 -> FULL 2 the pick-from-a-list tool (example UI: dropdowns open, an item is
 picked on «обираю», «Готово» on «і все») -> meme 35 (полегшило життя) ->
 HALF 2 scheme: tools -> one platform -> behind «RUTA» -> FULL 3 her real RUTA
-home screen (app-screenshots/app-ruta.jpg) in 3D, zoom to «Дай мені ідеї» ->
+home screen (current Drive screenshot «RUTA app screenshots/phone/01-home-today.png»,
+synced by assets/screenshots/sync.py) in 3D, settles on the greeting + «Сьогодні» cards ->
 meme 30 (119 користувачів) -> CTA pill «Підпишись».
 
 usage: python3 build.py   (then: sh work/b1021/mattes.sh 89; python3 tools/sfx.py mix 89)
@@ -95,11 +96,9 @@ EXTRA = u'''
     #go { position: absolute; left: 44px; right: 44px; bottom: 44px; height: 110px; border-radius: 55px;
           background: #7A1424; color: #fff; font-size: 40px; font-weight: 700; text-align: center; line-height: 110px; }
 
-    /* FULL 3: her real RUTA home screen */
-    #uw3 { width: 1080px; height: 2102px; border-radius: 60px; }
-    #uw3 img { display: block; width: 1080px; height: 2102px; }
-    #ring3 { position: absolute; left: 36px; top: 1046px; width: 778px; height: 152px; border-radius: 30px;
-             box-shadow: 0 0 0 0 rgba(122,20,36,0); }
+    /* FULL 3: her real RUTA home screen (1170x2532 -> 1080x2337) */
+    #uw3 { width: 1080px; height: 2337px; border-radius: 60px; }
+    #uw3 img { display: block; width: 1080px; height: 2337px; }
 '''
 
 
@@ -251,19 +250,32 @@ g.sfx("whoosh-short", t_ru - 0.45)
 BLACKOUT.append((t_ru - 0.03, e_ru))
 
 # 10 · FULL 3 — her real RUTA home screen, «як ви її бачите» ---------------------------
-shutil.copy(os.path.join(ROOT, "app-screenshots", "app-ruta.jpg"), os.path.join(HERE, "assets", "app-ruta.jpg"))
+APP_SHOT = u"RUTA app screenshots/phone/01-home-today.png"   # current app, Drive, Dec 16
+
+
+def drive_shot(drive_path):
+    """local file in assets/screenshots for a Drive path (via drive-ids.tsv, so renames don't break it)"""
+    d = os.path.join(ROOT, "assets", "screenshots")
+    for line in open(os.path.join(d, "drive-ids.tsv"), encoding="utf-8"):
+        f, _, p = line.rstrip("\n").split("\t")
+        if p == drive_path and os.path.exists(os.path.join(d, f)):
+            return os.path.join(d, f)
+    sys.exit("missing %s: run python3 RUTA/assets/screenshots/sync.py" % drive_path)
+
+
+shutil.copy(drive_shot(APP_SHOT), os.path.join(HERE, "assets", "app-home.jpg"))
 r0 = S(u"зараз", 65.52) - 0.3
 r1 = E(u"бачите,", 67.18) + 0.35
 C.append(u'''
-        <div class="stage" id="st3"><div id="uw3" class="win"><img src="assets/app-ruta.jpg"><div id="ring3"></div></div></div>''')
-WIDE3 = cam(540, 1051, 0.55, 540, 1051, cy=820)
-ZM3 = cam(425, 1122, 1.02, 540, 1051, cy=700)
+        <div class="stage" id="st3"><div id="uw3" class="win"><img src="assets/app-home.jpg"></div></div>''')
+WIDE3 = cam(540, 1168, 0.55, 540, 1168, cy=1060)
+ZM3 = cam(540, 1000, 0.86, 540, 1168, cy=1240)   # screen top at y 380: captions sit above it, on the plain background
+g.WORD_TOP = [(r0 + 0.45, r1 + 0.4, 250)]   # word captions over FULL 3 (ink, cover is up)
 t_vygl = S(u"виглядає", 65.98)
 js(u'''
-  gsap.set("#uw3", {transformOrigin: "540px 1051px", x: %(wx)s, y: %(wy)s + 300, scale: .46, rotationX: 22, rotationY: -20, rotationZ: 4});
+  gsap.set("#uw3", {transformOrigin: "540px 1168px", x: %(wx)s, y: %(wy)s + 300, scale: .46, rotationX: 22, rotationY: -20, rotationZ: 4});
   tl.to("#uw3", {x: %(wx)s, y: %(wy)s, scale: %(ws)s, rotationX: 8, rotationY: -12, rotationZ: 2, duration: 1.1, ease: "power3.out"}, %(r0)s + .15);
-  tl.to("#uw3", {x: %(zx)s, y: %(zy)s, scale: %(zs)s, rotationX: 2, rotationY: 6, rotationZ: 0, duration: 1.2, ease: "power3.inOut"}, %(vy)s + .3);
-  tl.fromTo("#ring3", {boxShadow: "0 0 0 0 rgba(122,20,36,0)"}, X({boxShadow: "0 0 0 10px rgba(122,20,36,.35)", duration: .35}), %(vy)s + 1.3);
+  tl.to("#uw3", {x: %(zx)s, y: %(zy)s, scale: %(zs)s, rotationX: 0, rotationY: 0, rotationZ: 0, duration: 1.2, ease: "power3.inOut"}, %(vy)s + .3);
   full(%(r0)s, %(r1)s);
 ''' % {"wx": WIDE3[1], "wy": WIDE3[2], "ws": WIDE3[0], "zx": ZM3[1], "zy": ZM3[2], "zs": ZM3[0],
        "r0": "%.3f" % r0, "r1": "%.3f" % r1, "vy": "%.3f" % t_vygl})

@@ -14,7 +14,7 @@ Chain: hook (120$ MRR / 46$) -> pain (сторітели, copy-paste) -> the lis
 | 44.3 | meme 35 hamster sunglasses after «полегшило життя» (the win) | meme |
 | 46.4–55.9 | scheme: сторітели + інструмент + інструмент -> одна платформа | HALF 2 |
 | 61.7–64.0 | «RUTA» behind her | behind + matte b2 |
-| 65.2–67.5 | her real RUTA home (app-screenshots/app-ruta.jpg), 3D, zoom to «Дай мені ідеї» | FULL 3 |
+| 65.2–67.5 | her real current RUTA home (Drive «RUTA app screenshots/phone/01-home-today.png»), 3D, settles flat on greeting + «Сьогодні» cards | FULL 3 |
 | 69.8 | meme 30 «НІХУЯ СОБІ» after «119 користувачів» | meme |
 | 78.3–end | CTA pill «Підпишись» in subtitle band | above |
 

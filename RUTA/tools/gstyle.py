@@ -558,6 +558,7 @@ class G(object):
 
     # -- captions as before §00: kit.py's word rail ------------------------
     PANEL_TOP = 862      # on the half-screen panel: bottom 980, 40+ px clear of her hair
+    WORD_TOP = ()        # [(t0, t1, y)]: word captions starting in [t0, t1) sit at top y (e.g. above a full-screen shot)
 
     @staticmethod
     def spans(js, fn):
@@ -585,9 +586,13 @@ class G(object):
                 continue
             on_panel = any(a <= w["s"] < b for a, b in half)
             ink = on_panel or any(a <= w["s"] < b for a, b in full)
+            top = self.PANEL_TOP if on_panel else None
+            for a, b, y in self.WORD_TOP:
+                if a <= w["s"] < b:
+                    top = y
             H.append('<div class="wc%s" id="w%d"%s>%s</div>' % (
                 " inv" if ink else "", i,
-                (' style="top:%dpx"' % self.PANEL_TOP) if on_panel else "", esc(w["w"].upper())))
+                (' style="top:%dpx"' % top) if top is not None else "", esc(w["w"].upper())))
             J.append('  tl.set("#w%d", {autoAlpha: 1}, %.3f); tl.set("#w%d", {autoAlpha: 0}, %.3f);'
                      % (i, w["s"], i, w["e"]))
         if ws:
