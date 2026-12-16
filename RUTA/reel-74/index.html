@@ -153,8 +153,8 @@
               background: #7A1424; opacity: 0; box-shadow: 0 4px 14px rgba(122,20,36,.35); }
     .it .tx s { text-decoration: none; position: relative; }
 
-    /* the one illustration slot, left of her head, below the list */
-    .ill { position: absolute; left: 104px; top: 970px; background: #fff; border-radius: 36px;
+    /* the one illustration slot: on her chest, centred under her face (Ruta 12-16) */
+    .ill { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 1350px; background: #fff; border-radius: 36px;
            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 12px 34px rgba(20,12,12,.30); }
     .term { width: 250px; height: 168px; background: #1E1E1E; padding: 18px 22px; color: #fff;
             font-family: "Google Sans", monospace; font-size: 34px; border-radius: 28px; }
@@ -162,7 +162,7 @@
     .term .dots i { width: 14px; height: 14px; border-radius: 50%; background: #5a5555; display: block; }
     .term .dots i:first-child { background: #7A1424; }
     .sq { width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; }
-    .addr { left: 100px; height: 84px; padding: 0 30px 0 24px; border-radius: 42px; display: flex;
+    .addr { top: 1410px; height: 84px; padding: 0 30px 0 24px; border-radius: 42px; display: flex;
             align-items: center; gap: 16px; font-size: 32px; font-weight: 500; color: #241919; }
     .addr i { width: 26px; height: 26px; border-radius: 50%; border: 4px solid #574142; display: block; }
     .env { position: absolute; left: 30px; top: 28px; width: 190px; height: 160px; border-radius: 16px;
@@ -488,12 +488,8 @@
   tl.fromTo(PUSH, {scale: 1}, {scale: 1.045, duration: 37.250, ease: "none"}, 0);
 
   tl.set("#w40", {autoAlpha: 1}, 35.930); tl.set("#w40", {autoAlpha: 0}, 36.515);
-  tl.to("#scrim", {autoAlpha: 1, duration: 0.5}, 0.000);
-  tl.to("#scrim", {autoAlpha: 0, duration: 0.6}, 37.140);
-  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 0.000);
-  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 35.900);
-  tl.to("#scrim", {autoAlpha: 0, duration: 0.20}, 36.350);
-  tl.to("#scrim", {autoAlpha: 1, duration: 0.25}, 37.250);
+  tl.fromTo("#scrim", {autoAlpha: 0}, {autoAlpha: 1, duration: 0.20, immediateRender: false}, 35.730);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.25}, 36.515);
 
   (function () { var c = document.querySelectorAll("#tx0 s"); for (var k = 0; k < c.length; k++) tl.set(c[k], {autoAlpha: 1}, 0.000 + k * .022); })();
   tl.fromTo("#hl0", {opacity: 0, scale: .7}, X({opacity: 1, scale: 1, duration: .22, ease: POP}), 0.000); tl.to("#hl0", {opacity: 0, duration: .3}, 0.750);
