@@ -1,6 +1,6 @@
 # Screenshot library: real proof for Ruta's reels
 
-31 files, all in this folder as `NN-slug.jpg`, pulled from her Google Drive folder
+151 files, all in this folder as `NN-slug.jpg` (app videos `.mp4`), pulled from her Google Drive folder
 `Screenshots` (and, once she fills it, `RUTA app screenshots`). The NN is stable, don't
 renumber. Read this index and pick by **use**; never browse the images, never retype a
 number from them into a card (her rule: proof is her real screenshot, see `RUTA/CHECKLIST.md`).
@@ -15,12 +15,12 @@ It downloads every Drive file not yet in `drive-ids.tsv` as `NN-new-<name>.jpg` 
 For each NEW file: look at it (downscale first), rename `-new-<name>` to a short slug in both
 the file name and `drive-ids.tsv`, add a row below, fix the count at the top, commit.
 **Run it at the start of every reel build that needs a screenshot.** Last synced 2026-12-16
-07:45 UTC; `RUTA app screenshots` was still empty then (current app screens due ~09:00 UTC).
+09:00 UTC (120 current-app files added: 32-151). Convert new PNGs to JPG (1080 wide) when cataloging.
 
 ## Rules
 
 - **RUTA app UI:** only from the `RUTA app screenshots` section below (current app). The old
-  blue «Дай мені ідеї» UI is retired. Section empty or no screen fits = stop and ask her.
+  blue «Дай мені ідеї» UI is retired: NEVER use `RUTA/app-screenshots/app-ruta*` or any blue app shot. Section empty or no screen fits = stop and ask her.
   The admin screens (18-20) are her real numbers, not the user-facing app.
 - **Proof stays a screenshot.** Show it as an image (card/half/full screen per STYLE.md), crop
   or zoom to the number she's saying; don't rebuild it as an animated stat card.
@@ -110,6 +110,71 @@ Use for "how much my app earns / costs", MRR, how many people pay.
 | 08 | github-founder-skill-header | Jakeschincariol / founder-skill, Public, 13 issues, 7 PRs | naming the repo |
 | 09 | github-founder-skill-about | same repo: Watch 40, Fork 865, About: «Eleven free Claude skills that test a business before you launch…» | the founder/business-test skills reel (see also `RUTA/app-screenshots/founder/`) |
 
-### RUTA app screenshots (current app)
-_Empty: Drive folder `RUTA app screenshots` had no files on 2026-12-16 07:45 UTC. Run `sync.py`
-once she uploads, then catalog each screen here (what screen, what it shows, which reel line)._
+### RUTA app screenshots (current app, Dec 16 2026)
+Real live app (web.ruta.media) on her own account, Ukrainian UI, captured 2026-12-16. Her own
+notes: `151-app-readme-for-editor.md` (read it for what happens in each video). Phone shots
+were 1170x2532 PNG, stored here as 1080-wide JPG (`-long` = tall full page, for slow pans);
+laptop 1920x1200 JPG; videos 1170x2532 H.264 30 fps, no sound, real speed, grey circle = finger
+tap (keep it). No bezel baked in: put phone shots in our own phone mockup. **These replace the
+old blue UI everywhere.**
+
+**Videos (best for "this is my app" / demo beats; speed-ramp and zoom as needed)**
+| # | file | len | shows |
+|---|---|---|---|
+| 144 | app-video-01-braindump-to-reel | 33 s | Home, +, «Нова тема…», her dump typed, «Зробити контент →», Рілс, progress %, finished script scrolls. The main story |
+| 145 | app-video-02-reel-pull-to-next | 8 s | pull up at end of a script, next planned reel opens |
+| 146 | app-video-03-braindump-to-carousel | 22 s | same dump → Карусель, progress %, ready card, «Лишаємо», carousel editor |
+| 147 | app-video-04-carousel-styles | 30 s | «Стиль»: same slide flips through all 8 styles |
+| 148 | app-video-05-insights-week-recap | 14 s | Інсайти → «Твій тиждень» story-style weekly recap |
+| 149 | app-video-06-competitor-and-reel-scan | 22 s | «Аналіз конкурентів» + «Розібрати рілс» (Бери / Не бери) |
+| 150 | app-video-07-app-tour | 21 s | quick tour: Home scroll, + menu, План → Інсайти → Профіль → Головна |
+
+**Phone: home + create**
+| # | file | shows |
+|---|---|---|
+| 57 | app-phone-01-home-today | Home: greeting, «Сьогодні» cards, posts counter 88 |
+| 58 / 59 | app-phone-02-home-all-content / 02b-home-long | «Весь контент» with filters / whole page for a pan |
+| 60 | app-phone-03-create-menu | + menu: Сторіс / Карусель / Рілс / Threads + «Нова тема…» |
+| 61-69 | app-phone-04…10b | braindump → reel stills of video 144: 61 empty, 62 typing, 63 full dump + «Зробити контент →», 64 «Що зробимо з цієї ідеї?», 65 Рілс progress %, 66 ready reel card (Лишаємо/Ще раз/Підкрутити), 67 «Готово», 68/69 finished script in reel editor |
+
+**Phone: reels, carousels, stories, threads**
+| # | file | shows |
+|---|---|---|
+| 70 | app-phone-11-reels-list | all reels (210+), status + date |
+| 71 / 72 | app-phone-12-reel-editor-filled / 12b long | published reel script (OpenRouter, 12K views) |
+| 73 | app-phone-14-reel-more-formats | «Ще формати»: reel → carousel / stories / Threads |
+| 74 / 75 | app-phone-15-reel-pull-to-next / 15b | pull-up gesture, next reel opened |
+| 76 | app-phone-17-carousels-list | carousels with slide thumbnails |
+| 77 / 78 | app-phone-18-carousel-editor-ai-models / 19-…-webinar | carousel editor, text slide / photo slide |
+| 79-82 | app-phone-20a…20d | editor tabs Стиль / Тип / Текст / Медіа |
+| 83 | app-phone-21-carousel-styles-grid | style picker grid |
+| 84-87 | app-phone-22a…22d | braindump → carousel stills (video 146) |
+| 88-95 | app-phone-22e-style-* | same cover slide in each of 8 styles (fast flip-cut) |
+| 96 | app-phone-23-stories-start | Stories start: suggested topics + templates |
+| 97-99 | app-phone-24-stories-list, 25-stories-editor, 25b long | stories sequence frame by frame |
+| 100 / 101 | app-phone-26-threads-list / 27-threads-editor | Threads |
+
+**Phone: Інсайти, learning from others, ideas/plan/profile**
+| # | file | shows |
+|---|---|---|
+| 102 / 103 | app-phone-28-insights / 28b long | Інсайти home: weekly + monthly recaps, all posts with views |
+| 104-114 | app-phone-29-insights-week-recap-01…11 | weekly recap slide by slide (video 148) |
+| 115-124 | app-phone-30-insights-month-recap-01…10 | monthly recap slide by slide |
+| 125 / 126 | app-phone-31-insights-post-vibecoding / 31b | one post: vibecoding reel 8,677 views, «ХІТ» |
+| 127 | app-phone-32-competitor-analysis | «Аналіз конкурентів» start |
+| 128 / 129 | app-phone-33-competitor-result / 33b | «Що тут працює» + their top reels |
+| 130 | app-phone-34-reel-scan | «Розібрати рілс» start |
+| 131 / 132 | app-phone-35-reel-scan-result / 35b | one reel taken apart: «Бери!», why, your version |
+| 133 / 134 | app-phone-36-ideas-deck / 37-ideas-inbox | weekly ideas deck (swipe) / «Розбір» |
+| 135 / 136 | app-phone-38-plan-calendar / 39-plan-day | План calendar / one day's posts |
+| 137 / 138 | app-phone-40-profile / 40b | profile + subscription |
+| 139-143 | app-phone-41-rewards, 42-invite-friend, 43-branding-styles, 44-memory, 45-all-content | «Нагороди» (88 posts), «Запроси подругу», branding style, «Пам'ять», «Твій контент» |
+
+**Laptop browser (43-56)**: 43 Home, 44 reels list, 45 reel editor, 46 carousels list, 47/48
+carousel editor (text / photo), 49 Інсайти, 50/51 weekly recap slides, 52 План, 53 competitor
+analysis, 54 profile, 55 stories, 56 ideas deck. Use for "I built it", desktop/coding beats.
+
+**Empty states, blank test account (32-42)**: 32 Home, 33 reels list, 34 + menu, 35 new empty
+reel («Тисни мікрофон і розкажи»), 36 tutorial tip, 37 carousels list, 38 first carousel style
+picker, 39 stories list, 40 Threads list, 41 empty calendar, 42 Інсайти. Use for "new user /
+onboarding / starts from zero".
