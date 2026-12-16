@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from squircle import path as sq  # noqa: E402
+import capfit  # noqa: E402
 
 
 def esc(s):
@@ -272,8 +273,18 @@ class Kit(object):
             if any(a <= c["s"] < b for a, b, _ in blackout):
                 continue
             inv = " inv" if any(a <= c["s"] < b for a, b, _ in invert) else ""
-            out.append('<div class="cap%s" id="cap%d">%s</div>'
-                       % (inv, i, esc(c["w"].upper())))
+            # STYLE §2b "Line width": split at a hyphen or shrink, never clip
+            f = capfit.fit(c["w"].upper(), self.cap_size)
+            st = []
+            if len(f["lines"]) > 1:
+                lh = int(round(f["size"] * capfit.LINE_H))
+                st = ["top:%dpx" % (self.cap_y - 10 - lh), "height:%dpx" % (2 * lh),
+                      "line-height:%dpx" % lh]
+            if f["size"] != self.cap_size:
+                st.append("font-size:%dpx" % f["size"])
+            out.append('<div class="cap%s" id="cap%d"%s>%s</div>'
+                       % (inv, i, (' style="%s"' % ";".join(st)) if st else "",
+                          "<br>".join(esc(x) for x in f["lines"])))
         return "\n      ".join(out)
 
     def caption_js(self, caps, blackout=(), scrim_off=(), invert=()):

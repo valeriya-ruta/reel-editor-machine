@@ -26,6 +26,10 @@ import os
 import re
 import shutil
 import glob
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import capfit  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -590,9 +594,17 @@ class G(object):
             for a, b, y in self.WORD_TOP:
                 if a <= w["s"] < b:
                     top = y
+            f = capfit.fit(w["w"].upper())          # STYLE §2b "Line width"
+            st = ["top:%dpx" % top] if top is not None else []
+            if len(f["lines"]) > 1:                 # two lines, centred 10 px higher
+                lh = int(round(f["size"] * capfit.LINE_H))
+                st = ["top:%dpx" % ((1413 if top is None else top) + 59 - 10 - lh),
+                      "height:%dpx" % (2 * lh), "line-height:%dpx" % lh]
+            if f["size"] != 90:
+                st.append("font-size:%dpx" % f["size"])
             H.append('<div class="wc%s" id="w%d"%s>%s</div>' % (
-                " inv" if ink else "", i,
-                (' style="top:%dpx"' % top) if top is not None else "", esc(w["w"].upper())))
+                " inv" if ink else "", i, (' style="%s"' % ";".join(st)) if st else "",
+                "<br>".join(esc(x) for x in f["lines"])))
             J.append('  tl.set("#w%d", {autoAlpha: 1}, %.3f); tl.set("#w%d", {autoAlpha: 0}, %.3f);'
                      % (i, w["s"], i, w["e"]))
         # The plaque exists only for the white captions: it rides each run of

@@ -29,6 +29,10 @@ delivered; a line that needs an asset you don't have means stop and ask.
 - Captions come from `SCRIPTS.md`, never from ASR. Whisper supplies timing only.
 - Product Sans Black, white only, word by word, unless an animation replaces the
   words entirely.
+- **A caption never touches the frame edge.** Max line 920 px (~16 chars at
+  90 px). `tools/capfit.py` does it for you in `gstyle`/`kit`: split at a
+  space/hyphen into two lines, else shrink that one word (STYLE.md §2b "Line
+  width"). Don't bypass it with hand-written caption HTML.
 - **Phrase captions on request only.** If she asks for 2-3 / 3-4 word subtitles,
   phrase subtitles, or "just subtitles, nothing else", use
   `tools/phrasecaps.py` exactly (STYLE.md §2c): same look, 68 px, 3-4 words,
@@ -115,6 +119,8 @@ Non-negotiable, and cheap:
   truncated tail, which is the one failure she will notice immediately
 - no black tail, no missing audio
 - spot-check one frame per beat
+- `python3 -c "import sys;sys.path.insert(0,'tools');import capfit,json;print(capfit.report([w['w'] for w in json.load(open('work/rNN/captions.json'))['words']]))"`
+  lists any word over 920 px; each one must show as two lines or a smaller word
 - the plate (`assets/base.mp4`) and the render decode with zero errors, and the
   render is in sync with the plate (face-crop PSNR peaks at the same time, not
   ±0.4 s — `BUILD-BRIEF.md` step 10)
