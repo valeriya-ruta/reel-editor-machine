@@ -12,14 +12,16 @@ and `BUILD-BRIEF.md`; this file is the gate.
 ## Assets and truth
 
 1. **Old app screenshots** (78, 83, 89, 90; 12-15) → Her RUTA app is shown only
-   from *current* screenshots in her Google Drive. The blue «Дай мені ідеї» UI
-   (`app-ruta.jpg`) is retired. No current screenshot = stop and ask.
+   from *current* screenshots in her Google Drive, cataloged in
+   `assets/screenshots/SCREENSHOTS.md` (run `assets/screenshots/sync.py` first). The blue
+   «Дай мені ідеї» UI (`app-ruta.jpg`) is retired. No current screenshot = stop and ask.
    *Check:* `grep -rn "app-ruta\|blue" reel-NN/build.py` is empty; every app
    image path points at a file she uploaded this month.
 2. **Visual doesn't match what she says / points at** (83) → When she refers to
    something on screen ("this is what my reels look like", "this is my
    statistic"), show the *real* thing she means, on the side her gesture points
-   (up = above her, down = below her). Missing asset = ask for it.
+   (up = above her, down = below her). Pick it from
+   `assets/screenshots/SCREENSHOTS.md` (reels grid 24-28, stats 29-31). Missing asset = ask for it.
    *Check:* list every «це / ось / this is my…» line and every pointing gesture;
    each has its real asset, placed on the pointed side.
 3. **Invented numbers** (reel 20) → Views, followers, sums shown as hers come
