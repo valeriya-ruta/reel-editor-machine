@@ -232,6 +232,22 @@ align       centred horizontally
 position    vertical centre y ≈ 1472  (band 1445–1498)
 ```
 
+**Line width — never clip (her call, 2026-12-16, after reel 81).** A caption
+must fit inside **920 px** (80 px clear of each edge). At 90 px that is roughly
+**16 characters**; long compounds like «INSTAGRAM-СТАТИСТИКИ» (≈1194 px) do not
+fit. `tools/capfit.py` measures every caption against a per-glyph width table
+of the caption font (`tools/capwidth.json`, measured once in Chromium) and both
+`gstyle.words()` and `kit.caption_html()` apply it automatically:
+
+1. fits at 90 px → unchanged;
+2. has a space, hyphen or slash and both halves fit → **two lines**
+   («INSTAGRAM-» / «СТАТИСТИКИ»), leading 0.93 em, centred 10 px higher so the
+   pair stays above y 1536;
+3. otherwise → **that word alone shrinks** to fit (floor 56 px).
+
+Both outcomes are fine with her. Never hand-patch a caption around this; if a
+new caption font or size comes in, re-measure `capwidth.json`.
+
 Word timings come from ASR on her delivered cut; **spelling always from
 `SCRIPTS.md`**, never from ASR. Known caption bugs to guard against, all hit
 before: a word straddling a clip start gets clipped (clamp it), `%` splits off
