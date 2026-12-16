@@ -63,7 +63,8 @@ EXTRA = u'''
 
 # 1 · BEHIND — «Claude» (the hook; also the cover frame) ----------------------------
 t_cl = S(u"Claude", 1.11)
-B.append(u'        <div id="bw1" class="big" data-layout-allow-occlusion style="top:430px; font-size:250px">Claude</div>')
+# her 12-16 review: «/founder-skill» instead of «Claude»; 150px keeps the 14 chars ~880px wide inside 1080
+B.append(u'        <div id="bw1" class="big" data-layout-allow-occlusion style="top:468px; font-size:150px">/founder-skill</div>')
 g.matte("b1", 0.0, round(S(u"Більшість", 3.63) + 0.3, 3))
 e_bw = S(u"Більшість", 3.63) - 0.2
 js(u'  tl.fromTo("#bw1", {scale: .96}, {scale: 1, duration: %.3f, ease: "power1.out"}, 0);' % t_cl)
@@ -73,7 +74,7 @@ BLACKOUT.append((t_cl - 0.03, E(u"Claude", 1.11)))
 # 2 · FULL — her GitHub screenshot gh-2 (841x622), rebuilt 1:1 in HTML --------------
 # Coordinates are the screenshot's own pixels; GitHub light theme, real text only.
 f0 = S(u"безкоштовний", 4.94) - 0.5
-f1 = E(u"вечір.", 11.32) - 0.05
+f1 = None                # set below: hard cut back to her before «усіх» (her 12-16 review: no Fork beat)
 EYE = u'<svg width="26" height="26" viewBox="0 0 16 16"><path fill="#59636e" d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2ZM1.679 7.932a.12.12 0 0 0 0 .136c.411.622 1.241 1.75 2.366 2.717C5.176 11.758 6.527 12.5 8 12.5c1.473 0 2.825-.742 3.955-1.715 1.124-.967 1.954-2.096 2.366-2.717a.12.12 0 0 0 0-.136c-.412-.621-1.242-1.75-2.366-2.717C10.824 4.242 9.473 3.5 8 3.5c-1.473 0-2.825.742-3.955 1.715-1.124.967-1.954 2.096-2.366 2.717ZM8 10a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 10Z"/></svg>'
 FORK = u'<svg width="24" height="24" viewBox="0 0 16 16"><path fill="#59636e" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>'
 STAR_O = u'<svg id="star0" width="26" height="26" viewBox="0 0 16 16" style="position:absolute;left:0;top:0"><path fill="#59636e" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/></svg>'
@@ -151,7 +152,8 @@ EXTRA += u"""
           background-position: 0 60%; background-size: 0% 82%; border-radius: 4px; }
 """
 t_fs, t_dalyi = S(u"«founder-skill»,", 6.52), S(u"він", 7.78)
-t_biz, t_usikh, t_odyn = S(u"бізнес-ідею", 8.90), S(u"усіх", 9.82), S(u"один", 11.12)
+t_biz, t_usikh = S(u"бізнес-ідею", 8.90), S(u"усіх", 9.82)
+f1 = t_usikh - 0.12      # hard cut to her face-cam; the Fork/star zoom is gone
 
 
 def cam(px, py, sc, cx=540, cy=800):
@@ -162,7 +164,6 @@ def cam(px, py, sc, cx=540, cy=800):
 
 WIDE = (1.08,) + cam(420.5, 311, 1.08)
 ABOUT = (1.26,) + cam(420.5, 500, 1.26, cy=880)
-FORKC = (2.35,) + cam(434, 288, 2.35, cy=640)
 js(u"""
   gsap.set("#win", {transformOrigin: "420.5px 311px"});
   gsap.set("#win", {x: %(wx)s, y: %(wy)s + 240, scale: %(ws)s * .84, rotationX: 26, rotationY: -22, rotationZ: 5});
@@ -173,19 +174,14 @@ js(u"""
   tl.to("#hl1", {backgroundSize: "100%% 82%%", duration: .45, ease: "power2.out"}, %(dalyi)s + .5);
   tl.to("#hl2", {backgroundSize: "100%% 82%%", duration: .45, ease: "power2.out"}, %(biz)s);
   tl.to("#hl2b", {backgroundSize: "100%% 82%%", duration: .15, ease: "none"}, %(biz)s + .45);
-  tl.to("#win", {x: %(kx)s, y: %(ky)s, scale: %(ks)s, rotationX: -3, rotationY: -9, rotationZ: 0, duration: 1.1, ease: "power3.inOut"}, %(usikh)s - .35);
-  tl.fromTo("#forkb", {boxShadow: "0 0 0 0 rgba(122,20,36,0)"}, X({boxShadow: "0 0 0 5px rgba(122,20,36,.22)", duration: .35}), %(usikh)s + .75);
-  tl.to("#star1", {opacity: 1, duration: .15}, %(odyn)s);
-  tl.fromTo("#starb", {scale: 1}, X({keyframes: {scale: [1, 1.25, 1]}, duration: .35, ease: "power2.out"}), %(odyn)s);
-  tl.to("#win", {y: "-=120", rotationX: 12, duration: .9, ease: "power2.in"}, %(f1)s);
-  tl.set("#stage", {autoAlpha: 0}, %(f1)s + .9);
-  full(%(f0)s, %(f1)s);
+  tl.fromTo("#cover", {yPercent: 101}, X({yPercent: 0, duration: .85, ease: SLIDE}), %(f0)s);
+  tl.set("#cover", {yPercent: 101}, %(f1)s);
+  tl.set("#stage", {autoAlpha: 0}, %(f1)s);
 """ % {"wx": WIDE[1], "wy": WIDE[2], "ws": WIDE[0], "ax": ABOUT[1], "ay": ABOUT[2], "as": ABOUT[0],
-       "kx": FORKC[1], "ky": FORKC[2], "ks": FORKC[0], "f0": "%.3f" % f0, "f1": "%.3f" % f1,
-       "fs": "%.3f" % t_fs, "dalyi": "%.3f" % t_dalyi, "biz": "%.3f" % t_biz,
-       "usikh": "%.3f" % t_usikh, "odyn": "%.3f" % t_odyn})
+       "f0": "%.3f" % f0, "f1": "%.3f" % f1,
+       "fs": "%.3f" % t_fs, "dalyi": "%.3f" % t_dalyi, "biz": "%.3f" % t_biz})
 g.sfx("whoosh-short", f0); g.sfx("click-soft", t_fs); g.sfx("whoosh-short", t_dalyi - 0.45)
-g.sfx("whoosh-short", t_usikh - 0.35); g.sfx("click", t_odyn); g.sfx("whoosh-short", f1)
+
 
 # 3 · HALF 1 — founder-board: the idea through three experts' eyes -------------------
 # (the repo's own About: "a board trained on Hormozi, Thiel and Jobs")
