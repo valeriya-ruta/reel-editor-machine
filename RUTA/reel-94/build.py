@@ -23,16 +23,16 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from gstyle import G, Words, load_caps  # noqa: E402
 
 NN = "94"
-DUR = 43.283           # (1299 plate frames - 0.5) / 30
+DUR = 44.650           # (1340 plate frames - 0.5) / 30
 g = G(dur=DUR, reel=NN)
 
 FIX = {
     (u"із", 0.5): u"за",
     u"плайенс.": u"Plugins.",
-    (u"Нази", 21.7): u"Натискаємо", (u"скайму", 22.3): None,
-    (u"на", 31.1): u"натискаємо", (u"скайму,", 31.2): None, (u"ет.", 31.8): u"Add.",
-    u"Ізмінюємо": u"Змінюємо", u"нит": u"Needs", (u"за", 37.5): u"approval", u"проволок.": None,
-    (u"Не", 38.2): u"на", (u"завжди", 38.6): u"Always", u"залишайте!": u"allow.",
+    (u"Нази", 23.0): u"Натискаємо", (u"скайму", 23.6): None,
+    (u"на", 32.4): u"натискаємо", (u"скайму,", 32.6): None, (u"ет.", 33.2): u"Add.",
+    u"Ізмінюємо": u"Змінюємо", u"нит": u"Needs", (u"за", 38.9): u"approval", u"проволок.": None,
+    (u"Не", 39.5): u"на", (u"завжди", 40.0): u"Always", u"залишайте!": u"allow.",
 }
 CAPS = load_caps(NN, FIX)
 W = Words(CAPS)
@@ -48,7 +48,7 @@ def R(raw):
     raise ValueError(raw)
 
 
-g.cta_start = S(u"Якщо", 41.14)
+g.cta_start = S(u"Якщо", 42.51)
 B, F, J, BLACKOUT = [], [], [], []
 
 
@@ -125,10 +125,10 @@ cset(R(9.40), 1.0, 540, 900)
 czoom(R(9.40) + 0.4, 1.08, 540, 760, d=0.9, ease="power2.inOut")
 
 # key-mech on every click step (CHECKLIST 13: no tonal ticks)
-for w, near in [(u"openrouter.ai", 8.23), (u"дашборд.", 11.95), (u"акаунт.", 13.41), (u"Credits.", 15.04),
-                (u"кнопку", 16.84), (u"Plugins.", 21.04), (u"Add.", 22.90), (u"Add", 24.66),
-                (u"сюди.", 27.96), (u"Continue.", 28.29), (u"Add.", 31.83), (u"авторизацію.", 33.12),
-                (u"permissions.", 35.88), (u"Needs", 37.29), (u"Always", 38.62)]:
+for w, near in [(u"openrouter.ai", 9.60), (u"дашборд.", 13.32), (u"акаунт.", 14.78), (u"Credits.", 16.41),
+                (u"кнопку", 18.21), (u"Plugins.", 22.41), (u"Add.", 24.27), (u"Add", 26.03),
+                (u"сюди.", 29.33), (u"Continue.", 29.66), (u"Add.", 33.20), (u"авторизацію.", 34.49),
+                (u"permissions.", 37.25), (u"Needs", 38.66), (u"Always", 39.99)]:
     g.sfx("key-mech", S(w, near))
 g.sfx("whoosh-short", R(21.85) - 0.15)       # hook -> screen
 
@@ -141,16 +141,16 @@ g.sfx("whoosh-short", t_or - 0.15)
 BLACKOUT.append((t_or - 0.03, E(u"OpenRouter", 2.51)))
 
 # 2 · ABOVE — the link she pastes, as clean text (read off her own screen) ------
-t_vst, t_cont = S(u"Вставляємо", 25.88), S(u"Continue.", 28.29)
+t_vst, t_cont = S(u"Вставляємо", 27.25), S(u"Continue.", 29.66)
 F.append(u'        <div id="url" class="glass url hid"><i></i>https://mcp.openrouter.ai/mcp</div>')
-js(u'  rise("#url", %.3f); sink("#url", %.3f);' % (S(u"посилання", 27.16) - 0.15, t_cont - 0.05))
-g.sfx("pop", S(u"посилання", 27.16) - 0.15)
+js(u'  rise("#url", %.3f); sink("#url", %.3f);' % (S(u"посилання", 28.53) - 0.15, t_cont - 0.05))
+g.sfx("pop", S(u"посилання", 28.53) - 0.15)
 
 # 3 · meme — after the last click: every row on Always allow, done -------------
 g.meme(F, J, "35", R(125.95), dur=1.05)
 
 # 4 · CTA — «Підпишись» pill in the subtitle band --------------------------------
-t_pid = S(u"підпишись.", 42.83)
+t_pid = S(u"підпишись.", 44.20)
 F.append(u'''        <div id="ctp" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
              font-size:52px; padding:28px 60px">Підпишись</div>''')
 js(u'  pop("#ctp", %.3f);' % (t_pid - 0.05))
