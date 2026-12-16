@@ -63,6 +63,9 @@ don't ship a reel with none unless truly nothing fits.
   as clean HTML. If you have her real screenshot (`app-screenshots/`), rebuild
   it 1:1 from it; otherwise a clean, plausible Material/product UI with only the
   labels she says — never fake numbers or fake proof (stats, DMs, reviews).
+  **Her RUTA app: the old blue screenshots (`app-ruta.jpg`, blue «Дай мені ідеї»
+  button) are RETIRED and deleted (2026-12-16). Never rebuild or reuse that UI.
+  Current app screenshots come only from her Google Drive.**
 - **Excalidraw only for real schemes / highlights** (a half-screen diagram).
   No red handwriting with a white halo over her footage, no doodles, no
   decorative arrows (the CTA arrow "is shit").
