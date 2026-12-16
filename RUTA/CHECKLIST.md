@@ -76,6 +76,10 @@ and `BUILD-BRIEF.md`; this file is the gate.
 13. **Tonal "ting" click on list items** (74) → Use the mechanical `key-mech`
     ("chich") from the synth kit for typing/list ticks, not the tonal clicks.
     *Check:* `grep -n "click\|key-press\|ting" reel-NN/build.py` shows none on list items.
+13b. **Subtitle plaque with no subtitles** (74, 85; 12-16) → The dark caption
+    underlay (#scrim) shows only while white captions are on screen, never behind an
+    illustration alone. gstyle.words builds it from the visible words. Check: in a
+    fully blacked-out reel, a frame with an illustration has no grey plate behind it.
 14. **ТЕСТ CTA left in** (reel 60+) → Always cut out entirely.
 
 ## Vlogs
