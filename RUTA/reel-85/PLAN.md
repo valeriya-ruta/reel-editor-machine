@@ -1,19 +1,12 @@
-# Reel 85 — «30 обов'язкових правил монтажу…»
+# Reel 85 — «30 ПРАВИЛ AI-МОНТАЖУ» (list format, rebuilt 12-16)
 
-Chain: cover frame «30 ПРАВИЛ / МОНТАЖУ» behind her -> the header takes over above her head
-and every rule passes through one shuffle slot as a numbered white card on its first word
-(the card is the caption: captions blacked out from 2.95 s) -> FULL: the whole list in the
-list-format reference's layout (title + 3 numbered columns), platform-ad camera, rules 25-29
-fill in on their words -> rule 30 back on her + the script's CTA pill «+ в коментарях».
+Same build as reel 74 (work/b1215/LIST-FORMAT.md + Ruta's 12-16 notes): white title
+«30 ПРАВИЛ AI-МОНТАЖУ» / «щоб Claude монтував вдвічі швидше», 30 empty numbers in
+3×10 columns from frame 0, each rule types in on her word with a key-mech click and stays.
+Her plate pushed down 200 px so the list sits above her head. Captions blacked out.
 
-| time | layer | what |
-|---|---|---|
-| 0.00-2.95 | behind (matte b1) | «30 ПРАВИЛ / МОНТАЖУ», word captions under it |
-| 2.95 | above | header «30 ОБОВ'ЯЗКОВИХ / правил монтажу» rises |
-| 3.2-43.8 | above | shuffle cards 3…24, one per rule, on its first word |
-| 7.93 | meme 07 (side-eye), 1.2 s | after «Перевіряти, чи дивишся в камеру» — the not-looking-at-camera look |
-| 35.43 | meme 51 (Shrek smirk), 1.2 s | after «Меми з папки з описом емоцій» — the meta wink |
-| 43.77-51.35 | full | list rebuilt 1:1 from app-screenshots/list-format: 3D in wide, zoom col 3, 25-29 fill + red pill, pan, out wide |
-| 51.47-end | above + CTA | card 30, pill «+ в коментарях / налаштую такий файл під тебе» (subtitle band) |
-
-Memes: 07 @7.93 («…в камеру»), 51 @35.43 («…з описом емоцій»). g.cta_start = 51.47.
+Illustrations: one per rule (1-29) in the chest slot (top 1428, centred), simple
+HTML/SVG, literal; three on the video itself: 7 safe zone (dashed frame + red outside),
+8 a picture sliding past the right edge, 13 a box around her face. Rule 23 uses
+simple-icons claude/canva/figma/notion. Memes 07 @8.15 and 51 @35.6 (slot r, left of her head).
+CTA pill «+ в коментарях / налаштую такий файл під тебе» on her chest from rule 30 + 0.45 s.
