@@ -18,6 +18,11 @@ word-by-word captions, the render — and hands her back a finished file.
 design contract and it wins over instinct every time. This skill is the *run*;
 STYLE.md is the *look*.
 
+**Run [`RUTA/CHECKLIST.md`](../../../RUTA/CHECKLIST.md) before rendering and
+again on the rendered frames.** It lists every mistake she has already sent
+back, each with its rule and how to check it. A reel that fails a line is not
+delivered; a line that needs an asset you don't have means stop and ask.
+
 ## The deal
 
 - She delivers a cut, graded, **subtitle-free** plate. Never re-cut her footage.
@@ -66,7 +71,8 @@ python tools/align.py work/rN/words.json work/rN/script.txt work/rN/captions.jso
 # 4. author — build.py is the source of truth; index.html is generated
 cd reel-0N && python build.py && ../hf check
 
-# 5. render
+# 5. pre-flight: every line of CHECKLIST.md passes
+# 6. render
 ../hf cloud render
 ```
 
@@ -74,6 +80,8 @@ cd reel-0N && python build.py && ../hf check
 One look only — `tools/gstyle.py`, white + `#7A1424`, Google Sans; big white words
 behind her (matte), the half screen for schemes (Excalidraw only there), full-screen
 platform-ad sequences for real UI (3D tilt, smooth zooms, the UI rebuilt in HTML),
+**zooms smooth with the tiniest bounce; jump-cut punch-ins only for reactions, jokes
+and accents (2026-12-16; `tools/cut.py` still bakes hard steps, smooth them in the build)**,
 a little glass, lists as a card `shuffle`, the CTA pill in the subtitle band. Not
 every phrase gets a graphic. **`reel-61/build.py` is the worked example and
 `BUILD-BRIEF.md` the standing brief** (a builder subagent gets that file and its
@@ -86,6 +94,12 @@ Pick from `RUTA/assets/memes/MEMES.md` (index + rules: max 3, a pair only with a
 between animations, never in the CTA, profanity fine, first 3 s fine) and place them with
 `g.meme()` in `tools/gstyle.py`; `BUILD-BRIEF.md` says how.
 
+**Screenshots (her rule, 2026-12-16): proof and app screens come only from
+`RUTA/assets/screenshots/SCREENSHOTS.md`** (index of her Drive `Screenshots` + `RUTA app
+screenshots` folders: reels grid with view counts, IG stats, reel insights, widgets, screen
+time, RUTA admin numbers, current app). Run `python3 RUTA/assets/screenshots/sync.py` first;
+it pulls anything she uploaded since and tells you what to catalog. Nothing fits = ask her.
+
 **Render locally, never HeyGen** (her call, 2026-11-20): from `RUTA/`,
 `sh work/b1021/heavy.sh <hyperframes> render reel-NN -o reel-NN/renders/REEL-NN.mp4 --workers 3 --low-memory-mode`.
 Every heavy step (cut, sound mix, matte, render) goes through `heavy.sh` — two
@@ -95,6 +109,7 @@ overlapping sound mixes corrupted a plate on 2026-11-23 (frozen, out-of-sync ren
 
 Non-negotiable, and cheap:
 
+- every line of `RUTA/CHECKLIST.md` checked on the rendered frames
 - `check` passes with 0 errors
 - rendered frame count equals `DUR × 30` exactly — a short render means a
   truncated tail, which is the one failure she will notice immediately
