@@ -17,4 +17,16 @@ Pulled from IG reel DUrV2mgDeIc ("My most used sound effects", 12 s). Names are 
 | camera.wav | 0.3 s | camera shutter |
 | explosion.wav | 2.1 s | explosion |
 
+## Usage (Ruta's own notes, Dec 17)
+
+- swish-whoosh: perfect for transitions.
+- click: transitions and the appearing of elements.
+- pop: elements appearing.
+- metallic-riser: the beginning of a reel, to build tension. Ruta confirmed this is the riser she wants.
+- typing-keyboard: text appearing.
+- culin: money-ish things and anything successful.
+- money-coin-cash-register: money.
+- camera: transitions and appearances too.
+- gear, mouse, glitch, explosion: no usage note from her yet.
+
 Copies: /mnt/project-files/sfx-lib/. Existing synthesized kit: tools/sfx.py, tools/sfxsynth.py.
