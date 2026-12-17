@@ -27,6 +27,7 @@ Pulled from IG reel DUrV2mgDeIc ("My most used sound effects", 12 s). Names are 
 - culin: money-ish things and anything successful.
 - money-coin-cash-register: money.
 - camera: transitions and appearances too.
-- gear, mouse, glitch, explosion: no usage note from her yet.
+- explosion: NOT used in her reels (kept in the library only).
+- gear, mouse, glitch: no usage note from her yet.
 
 Copies: /mnt/project-files/sfx-lib/. Existing synthesized kit: tools/sfx.py, tools/sfxsynth.py.
