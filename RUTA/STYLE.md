@@ -493,6 +493,14 @@ beats illustrated are inside the gag too.
 
 ---
 
+## 4b. Sound effects library (Ruta, Dec 17)
+
+Use the sounds in `RUTA/assets/sfx-lib/` (see its INDEX.md) the way she describes:
+swish-whoosh = transitions; click = transitions + elements appearing; pop = elements appearing;
+metallic-riser = start of the reel, builds tension; typing-keyboard = text appearing;
+culin = money-ish things and anything successful; money-coin-cash-register = money; camera = transitions + appearances.
+Do not use explosion in her reels.
+
 ## 5. Palette and type
 
 ```
