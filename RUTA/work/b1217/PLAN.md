@@ -60,4 +60,4 @@ Proposed per reel (key word big):
 3. «хочеш набрати / ПІДПИСНИКІВ? / в 2027» (last line right-aligned under the big word, as in her sketch)
 Font: her sketches use a Roboto/Google Sans-like bold; use GoogleSans-700 / ProductSans-Black (already in repo).
 Subtitles: her own words, 2–3 at a time, small white bold, lower third, no word-by-word highlight.
-Title stays the whole hook, then fades as the screen part starts (to confirm).
+Title shows only for the hook, ~2–3 s, then disappears (Ruta 11:48).
