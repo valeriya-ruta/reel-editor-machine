@@ -67,3 +67,6 @@ Title shows only for the hook, ~2–3 s, then disappears (Ruta 11:48).
   (project files batch-1217/whoosh/*.mp3), waiting for her pick.
 - Snapchat bar text (no-speech reel): «ЧОМУ МЕНІ НІХТО ЦЕ НЕ ПОКАЗАВ??😭». Look: full-width translucent black strip
   (~92 px, alpha 0.6) at ~70% height, white Google Sans 500 centered, Noto emoji. Mock: batch-1217/snapchat-bar-mock.jpg.
+- End CTA keyword (11:50): NOT animated. Static centered text, white bold sans, light shadow, lower middle
+  (y ≈ 1380–1620): «пиши в коментарі» (small) / «АНАЛІЗ» (big caps) / «щоб спробувати безкоштовно» (small).
+  Ref: work/b1217/ruta-cta-ref.jpg. Shown for the whole CTA clip, replacing the bottom subtitles there.
