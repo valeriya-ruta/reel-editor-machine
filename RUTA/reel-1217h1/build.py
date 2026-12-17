@@ -26,11 +26,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from gstyle import G, esc  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "work", "b1217"))
+import body  # noqa: E402  shared body: SUBS, FOCUS, SFX_RAW (round 2)
 
 NN = "1217h1"
 CUT = json.load(open(os.path.join(ROOT, "work", "r" + NN, "cut.json"), encoding="utf-8"))
 CLIPS = CUT["clips"]
-DUR = 55.483           # (1665 plate frames - 0.5) / 30
+DUR = 43.550           # (1307 plate frames - 0.5) / 30
 g = G(dur=DUR, reel=NN)
 J, F = [], []
 
@@ -54,24 +56,7 @@ H, S, E = "143043", "143849", "144157"
 SUBS = [
     (H, 1.22, u"якщо ти СММ,"), (H, 2.36, u"яка веде"), (H, 2.74, u"б'юті-експертку,"),
     (H, 3.66, u"то цей сайт"), (H, 4.42, u"змінить твоє життя"), (H, 5.85, None),
-    (S, 1.10, u"відкрий сторінку"), (S, 2.08, u"свого конкурента"), (S, 3.25, None),
-    (S, 4.35, u"скопіюй посилання"), (S, 5.90, None),
-    (S, 9.38, u"відкрий нову вкладку"), (S, 10.95, None),
-    (S, 17.10, u"і зайди"), (S, 17.66, u"на ось цей сайт"), (S, 19.20, None),
-    (S, 20.65, u"тепер натискай"), (S, 21.98, u"«нік конкурента»"), (S, 23.00, None),
-    (S, 34.15, u"сюди встав посилання"), (S, 35.40, u"на конкурента"), (S, 36.30, None),
-    (S, 47.55, u"а сюди"), (S, 48.70, u"нік клієнтки"), (S, 52.60, None),
-    (S, 56.80, u"натискай сюди"), (S, 58.15, None),
-    (S, 71.10, u"і ти отримуєш"), (S, 72.06, u"повний аналіз"), (S, 73.20, u"цього конкурента,"), (S, 74.25, None),
-    (S, 76.62, u"який розбирає"), (S, 77.98, u"формат найкращих"), (S, 79.40, u"рілсів"), (S, 79.95, None),
-    (S, 81.10, u"пояснює, що"), (S, 82.16, u"взяти саме тобі"), (S, 83.45, None),
-    (S, 87.50, u"і кожен"), (S, 88.40, u"з цих рілсів"), (S, 89.40, None),
-    (S, 97.50, u"розбирається"), (S, 98.48, u"на формат,"), (S, 99.35, None),
-    (S, 102.87, u"з чого ти"), (S, 103.50, u"можеш написати"), (S, 104.28, u"свою версію"),
-    (S, 105.50, u"під свій акаунт"), (S, 106.55, None),
-    (S, 109.80, u"ідеї, відео,"), (S, 110.98, u"поради для зйомки"), (S, 112.22, u"та питання"),
-    (S, 112.86, u"в коментарях"), (S, 113.70, None),
-]
+] + body.SUBS
 CAPS_HTML = []
 for i, ((src, t, txt), (src2, t2, _)) in enumerate(zip(SUBS, SUBS[1:])):
     if txt is None:
@@ -109,19 +94,17 @@ def cam(s, px, py):
 
 
 js(u'  gsap.set(PUSH, {transformOrigin: "0px 0px"});')
-# hook: one slow, smooth push on her (no hard zoom)
-s, x, y = cam(1.0, 540, 900)
-js(u'  tl.set(PUSH, {scale: 1, x: 0, y: 0}, 0);')
-s, x, y = cam(1.06, 540, 820)
-js(u'  tl.to(PUSH, {scale: %.3f, x: %s, y: %s, duration: 4.6, ease: "power1.inOut"}, 0.1);' % (s, x, y))
-FOCUS = {  # screen clip src_in -> (start scale, end scale, focus x, focus y)  in plate px
-    1.00: (1.10, 1.22, 540, 950), 4.25: (1.15, 1.32, 480, 930), 9.25: (1.12, 1.28, 420, 880),
-    17.00: (1.12, 1.28, 560, 760), 20.45: (1.12, 1.28, 560, 990), 33.95: (1.12, 1.26, 600, 950),
-    47.50: (1.10, 1.24, 560, 950), 56.60: (1.12, 1.28, 600, 1100), 58.20: (1.10, 1.14, 540, 900),
-    70.90: (1.10, 1.20, 560, 900), 76.45: (1.12, 1.26, 600, 780), 80.95: (1.12, 1.26, 560, 800),
-    87.30: (1.08, 1.18, 540, 1060), 96.50: (1.10, 1.24, 600, 900), 102.70: (1.10, 1.24, 600, 860),
-    109.00: (1.10, 1.24, 600, 820),
-}
+# hook (round 2): opening pull-out 300% -> 100% on her face in the first 0.5 s,
+# slow drift, then a smooth eased zoom-in on «змінить твоє життя» (no jump cut)
+FACE = (650, 800)
+t_zoom = R(H, 4.42) - 0.08
+t_scr0 = [c for c in CLIPS if c["source"].endswith(S)][0]["tl"]
+js(u'  tl.set(PUSH, {scale: %.3f, x: %s, y: %s}, 0);' % cam(3.0, *FACE))
+js(u'  tl.to(PUSH, {scale: %.3f, x: %s, y: %s, duration: 0.5, ease: "power2.out"}, 0);' % cam(1.0, *FACE))
+js(u'  tl.to(PUSH, {scale: %.3f, x: %s, y: %s, duration: %.2f, ease: "none"}, 0.5);' % (cam(1.03, *FACE) + (t_zoom - 0.5,)))
+js(u'  tl.to(PUSH, {scale: %.3f, x: %s, y: %s, duration: 0.7, ease: "power2.inOut"}, %.3f);' % (cam(1.32, *FACE) + (t_zoom,)))
+js(u'  tl.to(PUSH, {scale: %.3f, x: %s, y: %s, duration: %.2f, ease: "none"}, %.3f);' % (cam(1.36, *FACE) + (t_scr0 - t_zoom - 0.7, t_zoom + 0.7)))
+FOCUS = body.FOCUS
 for c in CLIPS:
     if c["source"].endswith(S):
         s0, s1, fx, fy = FOCUS[c["src_in"]]
@@ -135,9 +118,9 @@ js(u'  tl.set(PUSH, {scale: 1, x: 0, y: 0}, %.3f);' % t_cta)
 g.sfx("metallic-riser", 0.0, db=4)                       # the opening, her pick
 t_scr = [c for c in CLIPS if c["source"].endswith(S)][0]["tl"]
 g.sfx("swish-whoosh", t_scr - 0.12)                     # hook -> screen
-g.sfx("mouse", R(S, 22.10))                             # «натискай … нік конкурента»
-g.sfx("mouse", R(S, 57.20))                             # «натискай сюди»
-g.sfx("culin", R(S, 72.10), db=-4)                      # the analysis is ready (success)
+for raw in body.SFX_RAW["mouse"]:
+    g.sfx("mouse", R(S, raw))                           # «натискай … нік конкурента», «натискай сюди»
+g.sfx("culin", R(S, body.SFX_RAW["culin"][0]), db=-4)   # the analysis is ready (success)
 g.sfx("swish-whoosh", t_cta - 0.12)                     # screen -> her CTA
 g.sfx("pop", t_cta + 0.02, db=-3)                       # CTA text appears
 
