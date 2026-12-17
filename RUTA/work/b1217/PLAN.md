@@ -61,3 +61,9 @@ Proposed per reel (key word big):
 Font: her sketches use a Roboto/Google Sans-like bold; use GoogleSans-700 / ProductSans-Black (already in repo).
 Subtitles: her own words, 2–3 at a time, small white bold, lower third, no word-by-word highlight.
 Title shows only for the hook, ~2–3 s, then disappears (Ruta 11:48).
+
+## More pointers (Dec 17, 11:48 UTC)
+- Ringing whoosh at the very start of the reels: 4 candidates from work/b1217/whoosh_gen.py
+  (project files batch-1217/whoosh/*.mp3), waiting for her pick.
+- Snapchat bar text (no-speech reel): «ЧОМУ МЕНІ НІХТО ЦЕ НЕ ПОКАЗАВ??😭». Look: full-width translucent black strip
+  (~92 px, alpha 0.6) at ~70% height, white Google Sans 500 centered, Noto emoji. Mock: batch-1217/snapchat-bar-mock.jpg.
