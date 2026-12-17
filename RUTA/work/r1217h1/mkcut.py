@@ -1,39 +1,22 @@
 # -*- coding: utf-8 -*-
 """Reel 1217-H1's plate, cut by hand (like work/r94/mkcut.py, but from three raw
-files): hook H1 to camera, the competitor-analysis screen tutorial with dead air
-cut and the loading bar sped up, then end CTA take 1. Raw files in
+files): hook H1 to camera, then the shared body from work/b1217/body.py
+(screen tutorial, tightened in round 2, loading cut) and end CTA take 1. Raw files in
 work/inbox-1217 (CUT_RAW). Writes reel-1217h1/assets/voice.mp4 and
 work/r1217h1/cut.json, cut.txt.
     CUT_SCRATCH=/tmp/cutw python3 work/r1217h1/mkcut.py
 """
-import json, os, subprocess, wave
+import json, os, subprocess, sys, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.environ.get("CUT_RAW", os.path.join(ROOT, "work", "inbox-1217"))
 SCR = os.path.join(os.environ.get("CUT_SCRATCH", "/tmp/cutw"), "r1217h1")
 FPS, SR = 30, 48000
-HOOK, SCREEN, END = "20261217_143043", "20261217_143849", "20261217_144157"
-CLIPS = [  # (source, src_in, src_out, speed, what)
-    (HOOK, 1.05, 5.95, 1, "H1: Якщо ти СММ, яка веде б'юті-експертку, то цей сайт змінить твоє життя."),
-    (SCREEN, 1.00, 3.30, 1, "Відкрий сторінку свого конкурента."),
-    (SCREEN, 4.25, 6.00, 1, "Скопіюй посилання."),
-    (SCREEN, 9.25, 11.00, 1, "Відкрий нову вкладку"),
-    (SCREEN, 17.00, 19.30, 1, "і зайди на ось цей сайт."),
-    (SCREEN, 20.45, 23.05, 1, "Тепер натискай «нік конкурента»."),
-    (SCREEN, 33.95, 36.35, 1, "Сюди встав посилання на конкурента. (take 2)"),
-    (SCREEN, 47.50, 52.75, 1, "А сюди нік клієнтки."),
-    (SCREEN, 56.60, 58.20, 1, "Натискай сюди."),
-    (SCREEN, 58.20, 70.80, 6, "loading bar, 6x, muted"),
-    (SCREEN, 70.90, 74.30, 1, "І ти отримуєш повний аналіз цього конкурента,"),
-    (SCREEN, 76.45, 80.00, 1, "який розбирає формат найкращих рілсів."),
-    (SCREEN, 80.95, 83.50, 1, "Пояснює, що взяти саме тобі."),
-    (SCREEN, 87.30, 89.45, 1, "І кожен з цих рілсів"),
-    (SCREEN, 96.50, 99.40, 1, "розбирається на формат,"),
-    (SCREEN, 102.70, 106.60, 1, "з чого ти можеш написати свою версію під свій акаунт."),
-    (SCREEN, 109.00, 113.75, 1, "Ідеї, відео, поради для зйомки та питання в коментарях."),
-    (END, 0.45, 5.85, 1, "CTA take 1: Пиши слово аналіз, щоб отримати посилання. І це безкоштовно."),
-]
+sys.path.insert(0, os.path.join(ROOT, "work", "b1217"))
+from body import BODY, CTA, SCREEN, END  # noqa: E402  (shared body, round 2)
+HOOK = "20261217_143043"
+CLIPS = [(HOOK, 1.05, 5.95, 1, "H1: Якщо ти СММ, яка веде б'юті-експертку, то цей сайт змінить твоє життя.")] + BODY + [CTA]
 
 
 def main():
