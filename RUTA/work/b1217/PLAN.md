@@ -1,0 +1,44 @@
+# Batch 1217: competitor-analysis screen reels (prep, Dec 17)
+
+Raw clips: Drive folder 1OlsTGi9HKdvc3t0pkSpf-vUK0FHuEL0A, downloaded to work/inbox-1217/ (not in git).
+All four are phone video, 1920x1080 with rotation 90 (portrait 1080x1920 after autorotate).
+
+| clip | Drive id | dur | what |
+|---|---|---|---|
+| 20261217_143043 | 1vZRmfVFLpXwQ7iPeZ6oBmOLRLrumgMwd | 46.1 s | the 3 spoken hooks (desk, holding a USB drive) + silent shocked takes + «Дякую за перегляд» |
+| 20261217_143226 | 1fGbWBo21i7t6UFCSa9T2CVlYrdPBs-Rd | 9.3 s | reaction (4th hook): close selfie, hand over mouth, shocked, no speech |
+| 20261217_143849 | 1orLwKuVXxi3dhSALPRQo3FIjGMlufI4R | 114.9 s | screen tutorial: laptop filmed by phone, red foam pointer hand, her voiceover |
+| 20261217_144157 | 13AMpXPDSrhjMghl6NPMRlccd7zjHKQR4 | 9.7 s | end CTA with keyword «аналіз» (2 takes) |
+
+## Transcripts (faster-whisper large-v3 / medium for screen)
+Hooks (143043):
+- H1 1.22–5.82 «Якщо ти СММ, яка веде б'юті-експертку, то цей сайт змінить твоє життя.»
+- H2 8.12–12.80 «Цей сайт зробить з тебе дуже дорогу і затребовану СММ-спеціалістку.»
+- H3 15.32–21.08 «Якщо ти плануєш стати відомою у 2027 році і набрати тисячі(?) підписників, то дивись це відео.» (large-v3 hears «1000», medium «тисячі»; check by ear)
+- 21–38 silent shocked takes (hand over mouth), 38.1–45.0 «Дякую за перегляд!» (not used)
+
+Reaction (143226): no speech; best shocked beats around 1.0–3.0 s and 7.5–9.3 s (pick 2 s).
+
+Screen (143849), voiceover lines (medium model; recheck before captions):
+- 0.0–3.5 Відкрий сторінку свого конкурента. / 4.6–6.2 Скопіюй посилання.
+- 9.6–12.5 Відкрий нову вкладку / 16.7–19.3 і зайди на ось цей сайт.
+- 20.4–23.3 Тепер натискай «Ввести конкурента»(?)
+- 31.1–36.7 Сюди встав посилання на конкурента. (said twice, take the better one)
+- 48.0–51.8 А сюди свій(?) / 56.9–58.1 Натискай сюди.
+- 58–70 loading bar (30% → 61%): speed-ramp / cut
+- 70.0–84.1 І ти отримуєш повний аналіз цього конкурента, який розбирає формат найкращих рілсів. Пояснює, що взяти саме тобі.
+- 87.0–108.1 І кожен з цих рілсів розбирається на формат, з чого ти можеш написати свою версію під свій акаунт.
+- 109.8–113.7 Ідеї(?), відео, поради для зйомки та питання в коментарях.
+
+End (144157): take 1 «Пишу слово аналіз, щоб отримати посилання. І це безкоштовно.» 1.58–5.72; take 2 repeats the first sentence 5.72–7.60.
+
+## Build plan (draft, waiting for Ruta's pointers)
+Hand cut like work/r94/mkcut.py (cut.py's silence trim would eat clicks). Minimal subtitles: short phrase captions,
+not the usual word-by-word style. Follow RUTA/CHECKLIST.md.
+
+A. Speaking reel(s): hook → screen tutorial with voiceover, dead air cut (gaps 23–31, 37–48, 58–70 loading sped up,
+   84–87, 100–103) → end CTA take 1 (+ «аналіз» keyword pop). Target ~45–55 s.
+   Each of H1/H2/H3 can front its own version (same body), pending Ruta.
+B. No-speech reel: reaction 2 s → same screen cut with the voiceover muted → end CTA (?). Audio: music bed + key-mech
+   click SFX on the pointer taps (?). Snapchat-style text bar near the bottom (translucent black strip, white centered
+   text) over the reaction and/or the whole reel; text comes from Ruta.
