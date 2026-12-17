@@ -70,3 +70,7 @@ Title shows only for the hook, ~2–3 s, then disappears (Ruta 11:48).
 - End CTA keyword (11:50): NOT animated. Static centered text, white bold sans, light shadow, lower middle
   (y ≈ 1380–1620): «пиши в коментарі» (small) / «АНАЛІЗ» (big caps) / «щоб спробувати безкоштовно» (small).
   Ref: work/b1217/ruta-cta-ref.jpg. Shown for the whole CTA clip, replacing the bottom subtitles there.
+- SFX (11:55): opening = /mnt/project-files/sfx-lib/metallic-riser.wav (Ruta approved). Library + her usage notes in
+  PR 39 (RUTA/assets/sfx-lib/): swish/whoosh = transitions, click = transitions + element appear, pop = elements,
+  typing = text appearing, money/"culin" = money/success, camera = transitions + appear. Short synth whooshes and
+  riser candidates (b1217/*.mp3) are rejected/fallback only.
