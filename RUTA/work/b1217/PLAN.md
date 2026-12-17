@@ -42,3 +42,11 @@ A. Speaking reel(s): hook → screen tutorial with voiceover, dead air cut (gaps
 B. No-speech reel: reaction 2 s → same screen cut with the voiceover muted → end CTA (?). Audio: music bed + key-mech
    click SFX on the pointer taps (?). Snapchat-style text bar near the bottom (translucent black strip, white centered
    text) over the reaction and/or the whole reel; text comes from Ruta.
+
+## Ruta's pointers (Dec 17, 11:45 UTC)
+- One speaking reel per hook (3 reels, same body). Subtitles = her words, 2–3 words at a time.
+- Title per reel, on top (or oversized, left-aligned, behind her via person matte; her sketch pending):
+  1. «Сайт, що врятує СММ для бьюті» 2. «Кращий друг СММ» 3. «Хочеш набрати підписників в 2027?»
+- Style ref: IG reel screenshot, stacked condensed title, first word red, white heavy lines, last line italic,
+  small 3-line white subtitle block right-aligned. Rough mock: work/b1217/title_mock.py (Fira Sans Extra Condensed
+  Black/BlackItalic, Cyrillic, fonts in work/b1217/fonts).
