@@ -121,11 +121,14 @@ and `BUILD-BRIEF.md`; this file is the gate.
     *Check:* speech onset in the render ≤ 0.1 s; frame at 0.05 s already has her voice.
 23. **Reference copied instead of used as inspiration** (1217 titles) → Her sketches
     show the vibe (hierarchy, placement). Build a designed title: tight leading
-    (lines almost touching), considered hierarchy, a condensed display face for the
-    key word. No default line gaps.
-    *Check:* gap between title lines ≤ ~10 px; it looks designed next to her IG reference.
+    (lines almost touching), considered hierarchy. Keep HER fonts: Google Sans 700 +
+    ProductSans Black for the key word (she rejected Fira Condensed, 12-17). The
+    "weird gap" comes from the empty font box above lowercase letters: stack lines by
+    glyph ink (canvas measureText), not by line-height.
+    *Check:* ink-to-ink gap between title lines ~14 px, equal between all lines.
 24. **First take kept on a double take** (1217 CTA) → When she repeats a line, keep
     her LAST take, whole («і це безкоштовно…» was in take 2).
     *Check:* transcribe the CTA/hook raw; list repeated sentences; the cut uses the last.
 25. **Body too slow** (1217) → Screen-tutorial bodies: cut every piece to her
     speech (≈0.05 s before / 0.08 s after), collapse inner pauses, ~1.1x speed.
+    The end CTA is never sped up (she said so, 12-17).

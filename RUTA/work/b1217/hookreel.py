@@ -11,10 +11,11 @@ Ruta's round-3 notes (Dec 17 13:11 UTC) and how each is met here:
 - the opening is a transition-style punch that happens WHILE she talks: the hook
   is cut to start on her first sound (0.06 s pre-roll) and the frame spins/zooms
   in from blur + flash and lands in 0.45 s, under her first words.
-- titles: tight condensed stack (Fira Sans Extra Condensed Black + Google Sans),
-  leading ~0.75, inspired by her sketches + the IG reference, not a copy of either.
+- titles (3b): Google Sans 700 + ProductSans Black key word, stacked by glyph ink with a
+  14 px gap (her "weird gap" was the empty font box above lowercase letters).
 - CTA = her last take, which includes «і це безкоштовно» once (body.CTA3).
-- body: speech-only pieces (body.BODY3), whole plate at 1.1x (body.SPEED).
+- body: speech-only pieces (body.BODY3); hook + body at 1.1x (body.SPEED), CTA at 1x
+  (round 3b: "dont speed up the CTA").
 """
 import json
 import os
@@ -38,20 +39,34 @@ SP = body.SPEED
 HOOKS = {
     "1217h1": dict(
         hook=(1.58, 5.97), zoom=4.44, zoom_what=u"змінить твоє життя",
-        title=(u"сайт, що", u"врятує", u"СММ для бьюті"), layout="stack",
+        title=(u"сайт, що", u"врятує", u"СММ для бьюті"), layout="stack", sizes=(88, 270, 92), bottom=530,
         subs=[(1.58, u"якщо ти СММ,"), (2.36, u"яка веде"), (2.78, u"б'юті-експертку,"),
               (3.66, u"то цей сайт"), (4.44, u"змінить твоє життя"), (5.92, None)]),
     "1217h2": dict(
         hook=(8.52, 12.97), zoom=9.96, zoom_what=u"дуже дорогу",
-        title=(u"кращий", u"друг", u"СММ"), layout="side",
+        title=(u"кращий", u"друг", u"СММ"), layout="stack", sizes=(100, 320, 120), bottom=545,
         subs=[(8.52, u"цей сайт"), (9.22, u"зробить з тебе"), (9.96, u"дуже дорогу"),
               (11.08, u"і затребовану"), (11.78, u"СММ-спеціалістку"), (12.92, None)]),
     "1217h3": dict(
         hook=(15.68, 21.24), zoom=18.76, zoom_what=u"тисячі підписників",
-        title=(u"хочеш набрати", u"підписників?", u"в 2027"), layout="stack",
+        title=(u"хочеш набрати", u"підписників?", u"в 2027"), layout="stack", sizes=(86, 150, 120), bottom=530,
         subs=[(15.68, u"якщо ти плануєш"), (16.44, u"стати відомою"), (17.10, u"у 2027 році"),
               (18.34, u"і набрати тисячі"), (19.38, u"підписників,"), (20.00, u"то дивись"),
               (20.70, u"це відео"), (21.20, None)]),
+}
+
+
+# (ascent, descent, font-box ascent, left bearing) per 1 px of font size, ink of the exact string
+TITLE_METRICS = {
+    u"сайт, що": (63 / 88., 14 / 88., 85 / 88., -3 / 88.),
+    u"врятує": (139.22 / 270., 59.06 / 270., 259 / 270., -12.66 / 270.),
+    u"СММ для бьюті": (68 / 92., 14 / 92., 89 / 92., -4 / 92.),
+    u"кращий": (72 / 100., 22 / 100., 97 / 100., -6 / 100.),
+    u"друг": (185.63 / 360., 78.75 / 360., 346 / 360., -5.63 / 360.),
+    u"СММ": (96 / 130., 3 / 130., 126 / 130., -5 / 130.),
+    u"хочеш набрати": (62 / 86., 19 / 86., 83 / 86., 0.),
+    u"підписників?": (123 / 168., 26 / 168., 161 / 168., -9 / 168.),
+    u"в 2027": (88 / 120., 2 / 120., 116 / 120., -7 / 120.),
 }
 
 
@@ -105,8 +120,10 @@ def cut(nn):
         clips.append({"tl1x": round(tl, 4), "tl": round(tl / SP, 4), "source": stem, "src_in": a, "src_out": b,
                       "kind": kind, "parent": parent, "dur1x": round(n / FPS, 4), "dur": round(n / FPS / SP, 4)})
         tl += n / FPS
+    # hook + body play at SP; the CTA stays at her natural speed (Ruta, round 3b)
+    nm = len(segs) - 1
     lst = os.path.join(scr, "list.txt")
-    open(lst, "w").write("".join("file '%s'\n" % s for s in segs))
+    open(lst, "w").write("".join("file '%s'\n" % s for s in segs[:nm]))
     vcat = os.path.join(scr, "video.mp4")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vcat],
                    check=True)
@@ -123,24 +140,43 @@ def cut(nn):
         gl.setdefault(gk, []).append(x)
     lv = {gk: act(np.vstack(xs)) for gk, xs in gl.items()}
     tgt = float(np.median(list(lv.values())))
-    vo = np.vstack([x * min(4.0, tgt / lv[gk]) for x, gk in zip(parts, groups)])
-    ow = os.path.join(scr, "voice.wav")
-    with wave.open(ow, "w") as f:
-        f.setnchannels(2)
-        f.setsampwidth(2)
-        f.setframerate(SR)
-        f.writeframes(np.clip(vo, -32768, 32767).astype(np.int16).tobytes())
+    lev = [x * min(4.0, tgt / lv[gk]) for x, gk in zip(parts, groups)]
+
+    def wav(path, arr):
+        with wave.open(path, "w") as f:
+            f.setnchannels(2)
+            f.setsampwidth(2)
+            f.setframerate(SR)
+            f.writeframes(np.clip(arr, -32768, 32767).astype(np.int16).tobytes())
+    wm, wc = os.path.join(scr, "voice_main.wav"), os.path.join(scr, "voice_cta.wav")
+    wav(wm, np.vstack(lev[:nm]))
+    wav(wc, lev[nm])
+    # main part sped up first, so the CTA lands on a whole frame
+    fast = os.path.join(scr, "main_fast.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", vcat, "-i", wm, "-filter_complex",
+                    "[0:v]setpts=PTS/%.4f,fps=30[v];[1:a]atempo=%.4f,aresample=48000[a]" % (SP, SP),
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "15", "-preset", "fast", "-pix_fmt", "yuv420p",
+                    "-c:a", "pcm_s16le", fast.replace(".mp4", ".mkv")], check=True)
+    fast = fast.replace(".mp4", ".mkv")
+    fm = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries",
+                             "stream=nb_read_packets", "-of", "csv=p=0", fast], capture_output=True, text=True).stdout.strip())
     out = os.path.join(ROOT, "reel-" + nn, "assets", "voice.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", vcat, "-i", ow, "-filter_complex",
-                    "[0:v]setpts=PTS/%.4f,fps=30[v];[1:a]atempo=%.4f,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]" % (SP, SP),
+    nc = int(round(clips[nm]["dur1x"] * FPS))
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", fast, "-i", segs[nm], "-i", wc, "-filter_complex",
+                    "[0:v]trim=end_frame=%d,setpts=PTS-STARTPTS[v0];[1:v]setpts=PTS-STARTPTS[v1];[v0][v1]concat=n=2:v=1:a=0[v];"
+                    "[0:a]atrim=end=%.6f,asetpts=PTS-STARTPTS[a0];[a0][2:a]concat=n=2:v=0:a=1,"
+                    "loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000[a]" % (fm, fm / FPS),
                     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "15", "-preset", "fast", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+                    "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    for c in clips[:nm]:
+        c["speed"] = SP
+    clips[nm].update(speed=1.0, tl=round(fm / FPS, 4), dur=clips[nm]["dur1x"])
     fr = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries",
                              "stream=nb_read_packets", "-of", "csv=p=0", out], capture_output=True, text=True).stdout.strip())
     wdir = os.path.join(ROOT, "work", "r" + nn)
     os.makedirs(wdir, exist_ok=True)
-    json.dump({"speed": SP, "frames": fr, "duration": round((fr - 0.5) / FPS, 3), "clips": clips},
+    json.dump({"speed": SP, "cta_speed": 1.0, "frames": fr, "duration": round((fr - 0.5) / FPS, 3), "clips": clips},
               open(os.path.join(wdir, "cut.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with open(os.path.join(wdir, "cut.txt"), "w", encoding="utf-8") as f:
         f.write("plate %d frames = %.2f s at %.1fx, %d pieces (work/b1217/hookreel.py)\n\n" % (fr, fr / FPS, SP, len(clips)))
@@ -168,7 +204,7 @@ def build(nn):
         cs = [c for c in clips if c["source"].endswith(src)]
         for c in cs:
             if c["src_in"] - 1e-3 <= raw <= c["src_out"] + 1e-3:
-                return round(c["tl"] + (raw - c["src_in"]) / SP, 3)
+                return round(c["tl"] + (raw - c["src_in"]) / c.get("speed", SP), 3)
         nxt = [c for c in cs if c["src_in"] > raw]
         if nxt:
             return nxt[0]["tl"]
@@ -189,18 +225,28 @@ def build(nn):
         js(u'  tl.set("#s%d", {autoAlpha: 1}, %.3f); tl.set("#s%d", {autoAlpha: 0}, %.3f);' % (i, a, i, b - 0.02))
 
     # ------------------------------------------------ title (hook only)
-    t1, t2, t3 = cfg["title"]
-    if cfg["layout"] == "side":
-        F.append(u'''        <div id="ttl" class="r%s">
-          <div class="t1 tl">%s</div>
-          <div class="row"><div class="t2 tl">%s</div><div class="t3 tl">%s</div></div>
-        </div>''' % (nn, esc(t1), esc(t2), esc(t3)))
-    else:
-        F.append(u'''        <div id="ttl" class="r%s">
-          <div class="t1 tl">%s</div>
-          <div class="t2 tl">%s</div>
-          <div class="t3 tl">%s</div>
-        </div>''' % (nn, esc(t1), esc(t2), esc(t3)))
+    # round 3b: Google Sans 700 lines + ProductSans Black key word (her "normal google sans
+    # extra black"). Lines are placed by their INK, not their font boxes: a lowercase word's
+    # font box has ~45 % empty space above the x-height, which was the "weird gap".
+    # Ink-to-ink gap GAP px; ink left edges aligned at X0. Metrics: canvas measureText in
+    # Chromium on these exact strings (per 1 px of font size).
+    GAP, X0 = 14, 70
+    y = None
+    rows = []
+    for k, (txt, size) in enumerate(zip(cfg["title"], cfg["sizes"])):
+        fam = "PSB" if k == 1 else "GS"
+        asc, desc, fa, left = [v * size for v in TITLE_METRICS[txt]]
+        fd = (0.252 if fam == "PSB" else 0.284) * size   # font-box descent (line box = fa + fd)
+        rows.append((k, txt, fam, size, asc, desc, fa, left, fd))
+    total = sum(r[4] + r[5] for r in rows) + GAP * (len(rows) - 1)
+    y = cfg["bottom"] - total
+    lines = []
+    for k, txt, fam, size, asc, desc, fa, left, fd in rows:
+        top = y - (fa - asc)
+        lines.append(u'          <div class="tl t%d" style="top:%.1fpx; left:%.1fpx; font-size:%dpx; line-height:%.1fpx">%s</div>'
+                     % (k + 1, top, X0 + left, size, fa + fd, esc(txt)))
+        y += asc + desc + GAP
+    F.append(u'        <div id="ttl">\n%s\n        </div>' % u"\n".join(lines))
     T_IN, T_OFF = 0.30, 2.80
     js(u'  tl.fromTo("#ttl .tl", {autoAlpha: 0, y: 46, scale: 1.08}, {autoAlpha: 1, y: 0, scale: 1, duration: 0.34, '
        u'ease: "power3.out", stagger: 0.07, transformOrigin: "0%% 100%%"}, %.3f);' % T_IN)
@@ -268,26 +314,13 @@ def build(nn):
     g.sfx("pop", t_cta + 0.02, db=-3)
 
     extra = u'''
-    @font-face { font-family: "FXC"; font-weight: 900; font-display: block;
-                 src: url("assets/fonts/FiraSansExtraCondensed-Black.ttf") format("truetype"); }
-    @font-face { font-family: "FXCI"; font-weight: 900; font-display: block;
-                 src: url("assets/fonts/FiraSansExtraCondensed-BlackItalic.ttf") format("truetype"); }
     .hid { visibility: hidden; opacity: 0; }
     #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-    #ttl { position: absolute; left: 70px; bottom: 1395px; width: max-content; color: #fff;
+    #ttl { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; color: #fff;
            text-shadow: 0 4px 22px rgba(0,0,0,.30), 0 1px 3px rgba(0,0,0,.22); }
-    #ttl div { white-space: nowrap; }
-    #ttl .t1 { font-family: "Google Sans"; font-weight: 700; font-size: 86px; letter-spacing: -0.025em;
-               line-height: 1; margin-left: 6px; }
-    #ttl .t2 { font-family: "FXC"; font-size: 290px; letter-spacing: -0.02em; line-height: .74; margin-top: -2px; }
-    #ttl .t3 { font-family: "FXCI"; font-size: 124px; letter-spacing: -0.01em; line-height: .8; margin-top: -6px;
-               margin-left: 4px; }
-    #ttl .row { display: flex; align-items: baseline; gap: 22px; }
-    #ttl.r1217h2 .t1 { font-size: 96px; }
-    #ttl.r1217h2 .t2 { font-size: 368px; }
-    #ttl.r1217h2 .t3 { font-size: 150px; margin: 0; }
-    #ttl.r1217h3 .t2 { font-size: 190px; margin-top: 22px; }
-    #ttl.r1217h3 .t3 { font-size: 150px; margin-top: -2px; }
+    #ttl .tl { position: absolute; white-space: nowrap; font-family: "Google Sans"; font-weight: 700;
+               letter-spacing: 0; }
+    #ttl .t2 { font-family: "ProductSans"; font-weight: 900; }
     .sub { position: absolute; left: 60px; right: 60px; top: 1410px; text-align: center; color: #fff;
            font-family: "Google Sans"; font-weight: 700; font-size: 64px; line-height: 1.1;
            text-shadow: 0 2px 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45); }
