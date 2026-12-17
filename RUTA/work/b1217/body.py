@@ -64,3 +64,23 @@ FOCUS = {
 
 # raw screen-file times of the click / success SFX
 SFX_RAW = {"mouse": (22.10, 57.20), "culin": (72.10,)}
+
+
+# ---------------------------------------------------------------- round 3 (Ruta, Dec 17 13:11 UTC)
+# "the body could be even tighter, almost overlapping, but not actually, maybe 1.1x".
+# Each BODY clip is cut down to its speech: 0.06 s before her first sound, 0.08 s
+# after the last; pauses >= 0.26 s inside a clip collapse to 0.10 s (envelope of the
+# raw audio, 10 ms RMS frames, -40 dBFS; noise floor is ~-60). The whole plate then
+# plays at SPEED (setpts + atempo, pitch kept). (parent src_in, [(in, out), ...])
+SPEED = 1.1
+BODY3 = [
+    (0.78, [(1.09, 3.07)]), (4.22, [(4.29, 5.67)]), (17.02, [(17.10, 18.86)]),
+    (20.72, [(21.08, 22.88)]), (34.06, [(34.12, 36.18)]), (50.18, [(50.24, 51.72)]),
+    (56.70, [(56.77, 57.69)]), (70.98, [(71.06, 74.20)]), (76.85, [(76.91, 79.87)]),
+    (80.80, [(81.13, 83.37)]), (87.40, [(87.46, 89.32)]), (97.40, [(97.46, 99.15)]),
+    (102.77, [(102.84, 105.18), (105.47, 106.48)]), (110.06, [(110.13, 112.05), (112.23, 113.60)]),
+]
+# CTA = her LAST take (double-take rule): «І це безкоштовно. Пиши слово аналіз, щоб
+# отримати посилання.» raw 4.82-7.70 (take 1 «Пиши слово аналіз, щоб отримати
+# посилання.» 1.6-4.15 is dropped). Starts on her first sound, no lead-in.
+CTA3 = (END, 4.76, 7.80)
