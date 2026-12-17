@@ -50,3 +50,14 @@ B. No-speech reel: reaction 2 s → same screen cut with the voiceover muted →
 - Style ref: IG reel screenshot, stacked condensed title, first word red, white heavy lines, last line italic,
   small 3-line white subtitle block right-aligned. Rough mock: work/b1217/title_mock.py (Fira Sans Extra Condensed
   Black/BlackItalic, Cyrillic, fonts in work/b1217/fonts).
+
+## Ruta's title sketches (Dec 17, 11:47 UTC; "general vibe, none definite") → work/b1217/ruta-title-sketches.jpg
+Replaces the condensed/red mock. Bold white sans, mostly lowercase, LEFT-aligned in the wall space above her head
+(y ≈ 300–560 of 1920, x from ≈ 70), no box, light shadow only. Mixed sizes: one key word big.
+Proposed per reel (key word big):
+1. «сайт, що / ВРЯТУЄ / СММ для бьюті» (+ 💅 emoji optional)
+2. «кращий / ДРУГ / СММ»
+3. «хочеш набрати / ПІДПИСНИКІВ? / в 2027» (last line right-aligned under the big word, as in her sketch)
+Font: her sketches use a Roboto/Google Sans-like bold; use GoogleSans-700 / ProductSans-Black (already in repo).
+Subtitles: her own words, 2–3 at a time, small white bold, lower third, no word-by-word highlight.
+Title stays the whole hook, then fades as the screen part starts (to confirm).
