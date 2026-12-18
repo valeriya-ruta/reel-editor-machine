@@ -22,3 +22,5 @@ Build: `python3 work/r1218-ruta/clips.py`, `python3 work/r1218-ruta/recut.py --r
 | 81.8–89.8 | full 4 | Інсайти weekly recap (rec 148) |
 | 92.7–96.9 | above | pill icon + «рішення для експерток» |
 | 105.8– | CTA | gift «14 днів безкоштовно»; static «пиши в коментарі / RUTA / і отримай посилання» |
+
+**12-18 later edit:** 6 comment screenshots (assets/screenshots 152-157) shuffle above her chest on «всі питали в коментарях… А що це таке?» (10.5-14.9 s); subtitle now «Мєжду прочім,» exactly as she says it. Cut unchanged. Fresh-container render needs assets/emoji/wrapped-gift.png (gitignored; iamcal img-apple-160/1f381.png) copied to reel-1218-ruta/assets/emoji/.
