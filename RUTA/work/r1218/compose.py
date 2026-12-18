@@ -39,6 +39,10 @@ def rgba(im):
 subimgs = [rgba(sub_png(t)[0]) + (sub_png(t)[1],) for _, _, t in SUBS]
 t_rgb, t_a = rgba(Image.open(TITLE).convert("RGBA"))
 
+# optional dissolve over the jump cut at 8.87 s, OFF by default (ghosts badly: camera moves). XF_DIR=dir of 6 outgoing raw frames turns it on
+XF_AT, XF_N = 266, 6
+XF = [np.asarray(Image.open(os.path.join(os.environ.get("XF_DIR", "xf"), "%02d.png" % (k + 1))).convert("RGB"), np.float32) for k in range(XF_N)] \
+    if os.environ.get("XF_DIR") else []
 meta = json.load(open(os.path.join(os.path.dirname(PLATE), "cut.json")))
 N = meta["frames"] if UNTIL is None else int(UNTIL * FPS)
 dec = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-i", PLATE, "-frames:v", str(N), "-f", "rawvideo",
@@ -52,6 +56,8 @@ for i in range(N):
     if len(buf) < W * H * 3: break
     fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3).astype(np.float32)
     t = i / FPS
+    if XF and XF_AT <= i < XF_AT + XF_N:
+        al = (i - XF_AT + 1) / (XF_N + 1); fr = XF[i - XF_AT] * (1 - al) + fr * al
     if t < TITLE_OFF + TITLE_FADE:
         k = 1.0 if t < TITLE_OFF else 1 - (t - TITLE_OFF) / TITLE_FADE
         mp = os.path.join(MASKS, "%03d.png" % (i + 1))

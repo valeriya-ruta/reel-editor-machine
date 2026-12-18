@@ -1,5 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-R = "/home/user/reel-editor-machine/RUTA/assets/"
+import os
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets") + "/"
 GS = R + "fonts/GoogleSans-700.ttf"; PSB = R + "captions/ProductSans-Black.woff"
 X0, GAP, BOTTOM, MAXW = 70, 14, 540, 940
 lines = [("проблема з", GS, None), ("застосунком", PSB, MAXW)]
