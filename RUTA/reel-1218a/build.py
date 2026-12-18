@@ -35,7 +35,7 @@ FIX = {
     u"Клодконсоль.": [u"Клод", u"Консоль."], u"Клодконсоль,": [u"Клод", u"Консоль,"],
     u"-30": None, u"20": u"20-30",
     u"руту": u"RUTA", u"антропіку,": u"Anthropic.", u"витрачають": u"Витрачаю", u"Клод.": u"Клод,",
-    u"витрачаєш,": u"витрачаєш.", u"корисно.": u"корисно,", u"Так,": u"то", (u"це", 58.0): None,
+    u"витрачаєш,": u"витрачаєш.", u"корисно.": u"корисно,", u"Так,": u"то", (u"це", 58.4): None,
     u"підпишемо.": u"підпишись.",
 }
 
@@ -71,7 +71,7 @@ def js(s):
     J.append(s)
 
 
-t_cta = S(u"Якщо", 57.0)
+t_cta = S(u"Якщо", 57.4)
 g.cta_start = t_cta
 CLAUDE = mark("claude", 60).replace(u'class="mark"', u'class="mark cl"')
 
@@ -142,7 +142,7 @@ g.sfx("money-coin-cash-register", t_100 - 0.05, db=-3)
 
 # 6 · LINK — platform.claude.com ------------------------------------------------------
 t_link = S(u"посилання.", 49.5) - 0.12
-t_link_end = E(u"витрачаєш.", 56.8) + 0.05
+t_link_end = E(u"витрачаєш.", 57.2) + 0.05
 F.append(u'''        <div id="url" class="chest glass url hid">%s<span class="tx">platform.claude.com</span></div>''' % CLAUDE)
 js(u'  pop("#url", %.3f);' % t_link)
 js(u'  sink("#url", %.3f);' % t_link_end)
