@@ -1,15 +1,24 @@
 # Reel 1218-ruta — «Що ж таке мій застосунок RUTA» (app ad), raw 20261218_161326
 
-Cut 150 s -> 59.4 s (Ruta 12-18: under a minute; work/r1218-ruta/cut-fix.json says what went).
-Build: `python3 work/r1218-ruta/clips.py` (speed-ramped phone clips from recordings 144/148/149), `python3 build.py`, `tools/sfx.py mix 1218-ruta`.
+**Rework 12-18** (her review of the 59 s cut: over-cut, choppy, the expert setup gone, «наприклад» cut to «на»):
+cut 150 s -> 110.5 s by `work/r1218-ruta/recut.py` (explicit KEEP spans in raw seconds, checked against
+`raw-words.json`, a fresh faster-whisper pass; utt.jsonl times were off by ~0.7 s there). Captions: align.py, then fixcaps.py.
+Still left out: 96.5-110.6 «дуже-дуже багато маленьких функцій» + the daily reminder, 127.6-140.9 the MCP aside.
+The old cut-fix.json / tools/cut.py path is no longer used for this reel.
+
+Build: `python3 work/r1218-ruta/clips.py`, `python3 work/r1218-ruta/recut.py --render`, `python3 build.py`, `tools/sfx.py mix 1218-ruta`.
 
 | time | layer | what |
 |---|---|---|
-| 0–3.4 | front | «RUTA» big white over her hair (first clip is a close-up: behind her it was unreadable) |
-| 4.7–5.9 | above | card «$130 MRR» on her number |
-| 6.1–12.4 | full 1 | RUTA wordmark + «застосунок для створення контенту», home screen 57 in a phone, voice chip on «голосових» |
-| 14.9–17.4 | shuffle | рілс / карусель / Threads / сторіс |
-| 17.6–18.6 | meme | 43 «Бля шо куда» on «то ти губишся» |
-| 19.2–39.7 | full 2 | 1 voice -> reel (recording 144: dump, tap Рілс + ring, progress, ready, editor) + checklist гачок/формат/заклик; 2 carousel styles 88-95 flip + badge 8; 3 Threads 101; 4 stories 99 pan |
-| 42.3–54.3 | full 3 | competitor analysis + reel scan (149), Інсайти weekly recap (148) |
-| 54.5– | CTA | gift card «14 днів безкоштовно»; static «пиши в коментарі / RUTA / і отримай посилання» |
+| 0–4.6 | top | app icon (assets/brand/ruta-icon-512.png) + «що таке RUTA» (cover frame) |
+| 4.9–7.5 | above | card «$130 MRR» |
+| 15.0–22.4 | full 1 | RUTA wordmark + «застосунок для створення контенту», home screen 57, voice chip |
+| 22.8–28.9 | above | pills «ти — експерка», «вебінари годинами» |
+| 31.2–34.6 | shuffle | рілс / карусель / Threads / сторіс; meme 43 on «губишся» |
+| 39.1–42.0 | above | pill icon + «голосові → контент» («Так от, RUTA крутиться навколо голосових») |
+| 42.1–64.9 | full 2 | 1 voice -> reel (rec 144) + checklist; 2 carousel styles flip + «8»; 3 Threads; 4 stories pan |
+| 70.1–74.3 | full 3 | competitor analysis + reel scan (rec 149) |
+| 74.7–82.0 | above | pills «найкращий аналіз конкурентів», «✓ гарантую» |
+| 81.8–89.8 | full 4 | Інсайти weekly recap (rec 148) |
+| 92.7–96.9 | above | pill icon + «рішення для експерток» |
+| 105.8– | CTA | gift «14 днів безкоштовно»; static «пиши в коментарі / RUTA / і отримай посилання» |
