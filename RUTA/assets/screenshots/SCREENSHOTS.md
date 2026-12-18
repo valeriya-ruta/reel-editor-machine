@@ -1,6 +1,6 @@
 # Screenshot library: real proof for Ruta's reels
 
-151 files, all in this folder as `NN-slug.jpg` (app videos `.mp4`), pulled from her Google Drive folder
+157 files, all in this folder as `NN-slug.jpg` (app videos `.mp4`), pulled from her Google Drive folder
 `Screenshots` (and, once she fills it, `RUTA app screenshots`). The NN is stable, don't
 renumber. Read this index and pick by **use**; never browse the images, never retype a
 number from them into a card (her rule: proof is her real screenshot, see `RUTA/CHECKLIST.md`).
@@ -100,7 +100,6 @@ Use for "how much my app earns / costs", MRR, how many people pay.
 ### Claude doing her admin (chat + DM)
 | # | file | shows | use when… |
 |---|---|---|---|
-| 15 | claude-cant-open-reel-link | she pastes an IG reel link «Хочу такий рілс повторити», Claude says it can't open Instagram, asks for topic/hook/CTA or a screenshot | Claude's limits, "it can't watch reels" |
 | 16 | claude-confirmed-call-ops-calendar | Claude confirmed a call with Аня (Tue 24.11, 11:30 Kyiv): Ops deal moved, Google Calendar + Meet, IG confirmation sent | Claude books calls / runs her CRM |
 | 17 | ig-dm-ai-assistant-call-invite | purple IG DM bubble: thanks, invite on email, Meet link + payment link (blurred), signed «— AI-асистентка Рути» | the AI assistant answering DMs for her |
 
@@ -127,7 +126,6 @@ old blue UI everywhere.**
 | 147 | app-video-04-carousel-styles | 30 s | «Стиль»: same slide flips through all 8 styles |
 | 148 | app-video-05-insights-week-recap | 14 s | Інсайти → «Твій тиждень» story-style weekly recap |
 | 149 | app-video-06-competitor-and-reel-scan | 22 s | «Аналіз конкурентів» + «Розібрати рілс» (Бери / Не бери) |
-| 150 | app-video-07-app-tour | 21 s | quick tour: Home scroll, + menu, План → Інсайти → Профіль → Головна |
 
 **Phone: home + create**
 | # | file | shows |
@@ -178,3 +176,5 @@ analysis, 54 profile, 55 stories, 56 ideas deck. Use for "I built it", desktop/c
 reel («Тисни мікрофон і розкажи»), 36 tutorial tip, 37 carousels list, 38 first carousel style
 picker, 39 stories list, 40 Threads list, 41 empty calendar, 42 Інсайти. Use for "new user /
 onboarding / starts from zero".
+
+**Comments under her viral reel (152-157, Dec 18, dark IG UI, 1080 wide)**: 152 m.mehanik «Що таке рута?», 153 nazar325242 «Що це за додаток?», 154 igorko__romanchuk «Розкажи будь ласка про додаток», 155 aleksandrovich168 (asks about the $100 Anthropic tariff), 156 tolik_dolinskiy «Щоб робить застосунок ?», 157 е3е6 «цікаво що ви навіть не написали що апка робить» + 2 replies (top ~250 px = the main comment). Use for "everyone asked in the comments".

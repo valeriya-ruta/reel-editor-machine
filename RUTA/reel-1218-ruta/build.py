@@ -113,6 +113,9 @@ EXTRA = u'''
     #gift { left: 0; right: 0; margin: auto; width: max-content; top: 290px; padding: 22px 44px 22px 26px;
             display: flex; align-items: center; gap: 22px; font-size: 60px; font-weight: 700; color: #241919; }
     #gift img { width: 96px; height: 96px; }
+    .cmt { position: absolute; left: 80px; width: 920px; top: 1010px; border-radius: 36px; overflow: hidden;
+           box-shadow: 0 18px 44px rgba(20,12,12,.35); background: #1f2024; }
+    .cmt img { display: block; width: 920px; }
     #cta { position: absolute; left: 0; width: 1080px; top: 1180px; text-align: center; color: #fff;
            text-shadow: 0 4px 24px rgba(20,12,12,.45), 0 2px 6px rgba(20,12,12,.35); }
     #cta .a { font-size: 58px; font-weight: 700; }
@@ -132,8 +135,24 @@ F.append(u'''        <div id="mrr" class="wcard hid"><span class="up"><svg width
           <path d="M4 16l6-6 4 4 6-7" fill="none" stroke="#1E8E3E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M15 7h5v5" fill="none" stroke="#1E8E3E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           $130 MRR</div>''')
-js(u'  pop("#mrr", %s); out("#mrr", %s);' % (f3(t_130 - 0.05), f3(S(u"Між прочим,", 6.52) + 1.0)))
+js(u'  pop("#mrr", %s); out("#mrr", %s);' % (f3(t_130 - 0.05), f3(S(u"Мєжду прочім,", 6.52) + 1.0)))
 g.sfx("pop", t_130 - 0.05)
+
+F1_START = S(u"RUTA", 15.26) - 0.25
+# 2b · ON CAMERA — the comments under her viral reel on «всі питали в коментарях… А що це таке?» (her 12-18 note)
+CM = [("152-comment-what-is-ruta.jpg", u"Що таке рута?", 183), ("153-comment-what-app-is-this.jpg", u"Що це за додаток?", 181),
+      ("154-comment-tell-about-app.jpg", u"", 238), ("156-comment-what-does-it-make.jpg", u"", 194)]
+for f in [c[0] for c in CM] + ["157-comment-didnt-say-what-app-does.jpg"]:
+    shutil.copy(os.path.join(ROOT, "assets", "screenshots", f), os.path.join(HERE, "assets", "ui", f))
+cm_t = [S(u"всі", 10.58) - 0.1, S(u"коментарі", 11.1) - 0.15, S(u"під", 11.56) - 0.05, S(u"це що", 12.12) - 0.05]
+t_a_shcho = S(u"А що", 13.0)
+for i, (f, _, h) in enumerate(CM):
+    F.append(u'        <div id="cm%d" class="cmt hid"><img src="assets/ui/%s" alt=""></div>' % (i, f))
+    g.sfx("pop", cm_t[i])
+F.append(u'        <div id="cm4" class="cmt hid" style="height:213px"><img src="assets/ui/157-comment-didnt-say-what-app-does.jpg" alt=""></div>')
+g.sfx("pop", t_a_shcho - 0.05)
+js(u'  shuffle(["#cm0", "#cm1", "#cm2", "#cm3"], [%s], %s);' % (", ".join(f3(t) for t in cm_t), f3(t_a_shcho - 0.05)))
+js(u'  shuffle(["#cm4"], [%s], %s);' % (f3(t_a_shcho - 0.05), f3(F1_START - 0.15)))
 
 # ---- the cover: one phone for all three full screens --------------------------------
 SHOTS = ["57-app-phone-01-home-today.jpg", "99-app-phone-25b-stories-editor-long.jpg", "101-app-phone-27-threads-editor.jpg"]
