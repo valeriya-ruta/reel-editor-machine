@@ -39,8 +39,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from gstyle import G, Words, load_caps, esc  # noqa: E402
 
-NN = "1218"
-DUR = 58.183           # (1746 plate frames - 0.5) / 30
+NN = "1218s"
+DUR = 58.850           # (1766 plate frames - 0.5) / 30
 g = G(dur=DUR, reel=NN)
 g.PANEL_TOP = 720      # her pushed head sits at ≈ y 940 on the half screen
 
@@ -70,7 +70,7 @@ for c in CAPS:
 CAPS = out
 # «Коротше, можливості» (the restart's first words fall outside whisper's word times)
 i = next(i for i, c in enumerate(CAPS) if c["w"] == u"монтажу" and c["s"] > 50)
-CAPS[i:i] = [{"w": u"Коротше,", "s": 50.40, "e": 50.86}, {"w": u"можливості", "s": 50.92, "e": 51.42}]
+CAPS[i:i] = [{"w": u"Коротше,", "s": 51.07, "e": 51.53}, {"w": u"можливості", "s": 51.59, "e": 52.09}]
 # «Напиши мені в директ знову»: «тепер» is a slip, the DM is the point
 W = Words(CAPS)
 S, E = W.s, W.e
@@ -173,6 +173,10 @@ EXTRA = FF + u'''
                box-shadow: 0 10px 30px rgba(20,12,12,.30); opacity: 0; }
     #wall .t img { width: 100%; height: 100%; object-fit: cover; display: block; }
     #wallsh { position: absolute; inset: 0; background: rgba(20,12,12,.32); opacity: 0; visibility: hidden; }
+    /* her three ref reels, above and a bit behind her head (12-18 ask) */
+    .rf { position: absolute; width: 300px; height: 375px; border-radius: 22px; overflow: hidden;
+          box-shadow: 0 12px 34px rgba(20,12,12,.35); opacity: 0; visibility: hidden; }
+    .rf img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* half-screen scheme labels */
     .pl { position: absolute; font-family: "Pangolin"; color: #1E1E1E; font-size: 50px; white-space: nowrap;
@@ -255,16 +259,33 @@ def words_in(sel, t0, t1, how="fade"):
 
 
 # ======================================================================
+# 0b · «Ти мені скинула три референси»: one frame from each of her refs,
+#      above and slightly behind her head, one after another
+# ======================================================================
+t_ty = S(u"Ти", 5.63)
+t_ref = S(u"референси,", 6.35)
+t_out = S(u"Ось", 7.17) - .12
+RF = [(70, 205, -7, t_ty), (390, 150, 2, S(u"скинула", 5.93)), (710, 205, 8, S(u"три", 6.19))]
+for k, (x, y, rot, t) in enumerate(RF):
+    B.append(u'        <div id="rf%d" class="rf" style="left:%dpx; top:%dpx"><img src="assets/refs/ref%d.jpg"></div>'
+             % (k, x, y, k + 1))
+    js(u'  tl.fromTo("#rf%d", {autoAlpha: 0, scale: .6, y: 90, rotation: %d}, X({autoAlpha: 1, scale: 1, y: 0, rotation: %d, duration: .42, ease: "back.out(1.8)"}), %.3f);'
+       % (k, rot - 10, rot, t))
+    g.sfx("pop", t)
+js(u'  tl.to(".rf", {autoAlpha: 0, scale: .8, y: -60, duration: .25, stagger: .04, ease: "power2.in"}, %.3f);' % t_out)
+g.matte("refs", round(t_ty - .1, 3), round(t_out + .45 - t_ty + .1, 3))
+
+# ======================================================================
 # 1-3 · her three refs as subtitle styles
 # ======================================================================
 t_os = S(u"Ось", 7.17)
-t_klod = S(u"Клод", 9.96)
-t_kol = S(u"будь-який", 12.78)
-t_vin = S(u"Він", 14.33)
+t_klod = S(u"Загалом", 10.21)   # «Загалом» kept since 12-18 (it was cut mid-voice)
+t_kol = S(u"будь-який", 13.45)
+t_vin = S(u"Він", 15.00)
 
 # style A — «Ось зараз буде перший. / Це один формат субтитрів.» on her chest
-a1 = ws(t_os - .05, S(u"Це", 8.38) - .05)       # Ось зараз буде перший.
-a2 = ws(S(u"Це", 8.38) - .05, t_klod - .05)     # Це один формат субтитрів.
+a1 = ws(t_os - .05, S(u"Це", 8.65) - .05)       # Ось зараз буде перший.
+a2 = ws(S(u"Це", 8.65) - .05, t_klod - .05)     # Це один формат субтитрів.
 i1 = layer(u'<div class="sm">%s</div><div class="bg">%s</div>' % (
     u" ".join(wspan(c) for c in a1[:2]), u" ".join(wspan(c) for c in a1[2:])), 1180, "sa", t_os, a2[0]["s"] - .02)
 i2 = layer(u'<div class="sm">%s</div><div class="bg">%s</div>' % (
@@ -275,7 +296,7 @@ g.sfx("sparkle", t_os)
 # style B — «Клод може робити / будь-який формат / субтитрів,» above her head
 b = ws(t_klod - .05, t_kol - .05)
 i3 = layer(u'<div class="sm">%s</div><div class="bg">%s</div><div class="sm">%s</div>' % (
-    u" ".join(wspan(c) for c in b[:3]), u" ".join(wspan(c) for c in b[3:5]), u" ".join(wspan(c) for c in b[5:])),
+    u" ".join(wspan(c) for c in b[:4]), u" ".join(wspan(c) for c in b[4:6]), u" ".join(wspan(c) for c in b[6:])),
     70, "sb", t_klod, t_kol - .02)
 words_in("#" + i3, 0, 99)
 g.sfx("whoosh-short", t_klod - .05)
@@ -295,10 +316,10 @@ g.sfx("pop", cw[1]["s"]); g.sfx("pop", cw[3]["s"])
 # ======================================================================
 # 4 · «субтитри тут, тут і тут» — each lands where her hand points
 # ======================================================================
-tut = [c for c in CAPS if c["w"].startswith(u"тут") and 22 < c["s"] < 26]
-sub = [c for c in CAPS if c["w"] == u"субтитри" and 22 < c["s"] < 26]
+tut = [c for c in CAPS if c["w"].startswith(u"тут") and 22.5 < c["s"] < 26.8]
+sub = [c for c in CAPS if c["w"] == u"субтитри" and 22.5 < c["s"] < 26.8]
 SPOTS = [(330, 1650), (820, 440), (255, 440)]   # measured: down-left, up-right, up-left
-t_mozhna2 = S(u"Можна", 25.48)
+t_mozhna2 = S(u"Можна", 26.15)
 for k, ((x, y), s0) in enumerate(zip(SPOTS, sub)):
     F.append(u'        <div id="tut%d" class="tut" style="left:%dpx; top:%dpx">субтитри тут</div>' % (k, x, y))
     js(u'  tl.fromTo("#tut%d", {autoAlpha: 0, scale: .3}, X({autoAlpha: 1, scale: 1, duration: .38, ease: POP}), %.3f);'
@@ -310,13 +331,13 @@ BLACKOUT.append((sub[0]["s"] - .02, t_mozhna2 - .02))
 # ======================================================================
 # 5 · «будь-якому шрифті, будь-якому кольорі»: every letter flickers
 # ======================================================================
-t_vony = S(u"Вони", 29.84)
+t_vony = S(u"Вони", 30.51)
 fw = ws(t_mozhna2 - .05, t_vony - .05)       # Можна їх робити в будь-якому шрифті, в будь-якому кольорі.
 lines = [fw[:3], fw[3:6], fw[6:]]
 html = u"".join(u'<div>%s</div>' % u" ".join(
     u'<span class="w" data-t="%.3f">%s</span>' % (c["s"], u"".join(u'<span class="l">%s</span>' % esc(ch) for ch in c["w"]))
     for c in ln) for ln in lines)
-i6 = layer(html, 1120, "fl", fw[0]["s"], t_vony - .03)
+i6 = layer(html, 600, "fl", fw[0]["s"], t_vony - .03)
 js(u'  document.querySelectorAll("#%s .w").forEach(function (el) { tl.fromTo(el, {opacity: 0}, X({opacity: 1, duration: .01}), parseFloat(el.dataset.t)); });' % i6)
 fam = json.dumps([f for f, _ in FLICK] + ["Playfair", "Cormorant", "Nunito", "Caveat", "PressStart"])
 js(u'''
@@ -341,9 +362,9 @@ g.sfx("glitch-1", fw[3]["s"], db=-4)
 # ======================================================================
 # 6 · word by word / the whole line at once / typing
 # ======================================================================
-t_mozh2 = S(u"можуть", 32.24)
-t_mozh3 = S(u"можуть", 34.34)
-t_napr = S(u"Наприклад,", 37.44)
+t_mozh2 = S(u"можуть", 32.91)
+t_mozh3 = S(u"можуть", 35.01)
+t_napr = S(u"Наприклад,", 38.11)
 w1 = ws(t_vony - .05, t_mozh2 - .05)
 w2 = ws(t_mozh2 - .05, t_mozh3 - .05)
 w3 = ws(t_mozh3 - .05, t_napr - .05)
@@ -359,7 +380,7 @@ i9 = layer(u" ".join(u'<span style="white-space:nowrap">%s</span>' % u"".join(u'
                      for w in txt.split(u" ")) + u'<i id="tcur"></i>',
            1300, "ty", t_mozh3, t_napr - .1)
 # type at her pace: the line spans her three words, last letter on «друкуватися»'s end
-ta, tb = t_mozh3, E(u"друкуватися.", 36.28) - .05
+ta, tb = t_mozh3, E(u"друкуватися.", 36.95) - .05
 n = len(txt)
 js(u'''  document.querySelectorAll("#%s .k").forEach(function (el, i) {
     tl.set(el, {display: "inline"}, %.3f + i * %.4f);   // spaces are not .k: the pace counts letters only
@@ -373,8 +394,8 @@ for k in range(0, n, 2):
 # ======================================================================
 # 7 · HALF — «моє відео спускається, і тут зверху … схемки»
 # ======================================================================
-h0 = S(u"спускається,", 39.92) - .3
-h1 = E(u"пояснення.", 42.48) + .35
+h0 = S(u"спускається,", 40.59) - .3
+h1 = E(u"пояснення.", 43.15) + .35
 P.append(u'<svg class="sk" id="skP" data-layout-allow-occlusion width="1080" height="1240" viewBox="0 0 1080 1240"></svg>')
 js(u'''
   sketch("h1", "skP"); box("h1", 36, 380, 300, 170, {seed: 3}); label("h1", 186, 484, "питання", {size: 60});
@@ -386,25 +407,25 @@ js(u'''
   box("h3", 808, 380, 236, 170, {seed: 11}); label("h3", 926, 484, "рілс", {size: 60});
   draw("h3", %.3f, .35);
   erase("h1", %.3f); erase("h2", %.3f); erase("h3", %.3f);
-''' % (h0 + .5, h0 + 1.2, S(u"схемки", 41.90) - .1, h1, h1, h1))
+''' % (h0 + .5, h0 + 1.2, S(u"схемки", 42.57) - .1, h1, h1, h1))
 js(u"  half(%.3f, %.3f);" % (h0, h1))
 g.matte("half", round(h0 - .1, 3), round(h1 - h0 + 1.0, 3))
 PLACE.append((h0 + .4, h1 + .2, "bottom", 938))
-g.sfx("whoosh-short", h0); g.sfx("pencil", S(u"схемки", 41.90) - .1); g.sfx("whoosh-short", h1)
+g.sfx("whoosh-short", h0); g.sfx("pencil", S(u"схемки", 42.57) - .1); g.sfx("whoosh-short", h1)
 
 # ======================================================================
 # 8 · the wall of her reels behind her; captions in style A
 # ======================================================================
-t_za = S(u"за", 44.73)
-t_kor = S(u"Коротше,", 50.40)
+t_za = S(u"за", 45.40)
+t_kor = S(u"Коротше,", 51.07)
 tiles = sorted(f for f in os.listdir(os.path.join(HERE, "assets", "wall")) if f.endswith(".jpg"))
 order = (tiles * 2)[:25]
 B.append(u'        <div id="wallsh"></div>')
 B.append(u'        <div id="wall">%s</div>' % u"".join(
     u'<div class="t"><img src="assets/wall/%s"></div>' % f for f in order))
-g.matte("wall", 44.401, round(54.667 - 44.401, 3))
-t_bb = S(u"багато-багато", 45.77)
-t_kar = S(u"каруселі", 48.29)
+g.matte("wall", 45.068, round(55.334 - 45.068, 3))
+t_bb = S(u"багато-багато", 46.44)
+t_kar = S(u"каруселі", 48.96)
 js(u'''
   tl.set("#wall", {autoAlpha: 1}, %(a).3f);
   tl.fromTo("#wallsh", {autoAlpha: 0}, X({autoAlpha: 1, duration: .4}), %(a).3f);
@@ -419,7 +440,7 @@ js(u'''
 ''' % {"a": t_za - .15, "bb": t_bb, "d": t_kor + .8 - t_za, "z": t_kor - .1})
 g.sfx("whoosh-short", t_za - .15); g.sfx("pop", t_bb); g.sfx("whoosh-short", t_kor - .1)
 # captions over the wall: style A, two-line phrases
-wa = ws(S(u"А", 43.33) - .05, t_kor - .05)
+wa = ws(S(u"А", 44.00) - .05, t_kor - .05)
 groups = [wa[:4], wa[4:9], wa[9:11], wa[11:14], wa[14:17], wa[17:]]   # А ще я люблю, / коли у мене за спиною / багато-багато елементів, / які показують … щось.
 for k, gr in enumerate(groups):
     if not gr:
@@ -434,18 +455,18 @@ for k, gr in enumerate(groups):
 # ======================================================================
 # 9 · behind her: «нелімітовані»
 # ======================================================================
-t_abs = S(u"абсолютно", 52.50)
-t_ne = S(u"нелімітовані.", 53.63)
+t_abs = S(u"абсолютно", 53.17)
+t_ne = S(u"нелімітовані.", 54.30)
 B.append(u'        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:420px; font-size:150px">нелімітовані</div>')
-js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (t_abs - .1, 54.55))
+js(u'  rise("#bw1", %.3f); sink("#bw1", %.3f);' % (t_abs - .1, 55.22))
 g.sfx("whoosh-short", t_abs - .1)
-BLACKOUT.append((t_ne - .03, E(u"нелімітовані.", 53.63)))
+BLACKOUT.append((t_ne - .03, E(u"нелімітовані.", 54.30)))
 
 # ======================================================================
 # 10 · CTA
 # ======================================================================
-t_nap = S(u"Напиши", 54.75)
-t_zap = S(u"записуйся", 56.65)
+t_nap = S(u"Напиши", 55.42)
+t_zap = S(u"записуйся", 57.32)
 F.append(u'''        <div id="ct1" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
              font-size:52px; padding:30px 60px">Напиши мені в директ</div>''')
 F.append(u'''        <div id="ct2" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
@@ -462,7 +483,7 @@ def main():
                      js="\n".join(J), chunks=chunks, blackout=BLACKOUT, extra_css=EXTRA)
     doc = doc.replace("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js", "assets/js/gsap.min.js")
     g.write(HERE, doc)
-    io.open(os.path.join(HERE, "..", "work", "r1218", "caps-final.json"), "w", encoding="utf-8").write(
+    io.open(os.path.join(HERE, "..", "work", "r1218s", "caps-final.json"), "w", encoding="utf-8").write(
         json.dumps(CAPS, ensure_ascii=False, indent=0))
     print("index.html  %d caption chunks, %d sfx cues, %d mattes" % (len(chunks), len(g.cues), len(g.mattes)))
 
