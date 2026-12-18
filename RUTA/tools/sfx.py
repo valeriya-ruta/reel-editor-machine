@@ -36,7 +36,7 @@ LEVEL = {
     "click-soft": 14, "click": 14, "key-press": 15, "key-mech": 12, "typing": 17,
     "pop": 13, "whoosh-short": 15, "whoosh": 15, "whoosh-cinematic": 18,
     "kaching": 10, "notification": 13, "ping": 15, "chime": 17, "sparkle": 18,
-    "impact-bass-1": 16, "pencil": 19, "riser": 20, "glitch-1": 20,
+    "impact-bass-1": 16, "pencil": 19, "riser": 20, "metallic-riser": 14, "swish-whoosh": 15, "mouse": 13, "culin": 12, "glitch-1": 20,
 }
 
 
