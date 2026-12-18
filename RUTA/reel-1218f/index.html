@@ -126,11 +126,13 @@
     .cap .kt { position: relative; }
 
     /* cover title: top band, above her head */
-    #ttl { position: absolute; left: 0; width: 1080px; top: 150px; text-align: center; color: #fff;
-           text-shadow: 0 4px 22px rgba(0,0,0,.30), 0 1px 3px rgba(0,0,0,.22); }
-    #ttl .t1 { font-family: "Google Sans"; font-weight: 700; font-size: 66px; line-height: 64px; }
-    #ttl .t2 { font-family: "ProductSans"; font-weight: 900; font-size: 118px; line-height: 108px;
-               letter-spacing: -0.015em; white-space: nowrap; }
+    /* her default cover look (12-18, grid screenshot): big bold white Google Sans, lines
+       almost touching, centred because the two lines are about equal */
+    #ttl { position: absolute; left: 0; width: 1080px; top: 175px; text-align: center; color: #fff;
+           font-family: "Google Sans"; font-weight: 700; font-size: 176px; line-height: 150px;
+           letter-spacing: -0.045em; white-space: nowrap;
+           text-shadow: 0 6px 40px rgba(20,12,12,.30), 0 2px 8px rgba(20,12,12,.22); }
+    #ttl .tl { display: block; }
     /* 2-3 word subtitles (batch-1217 look) */
     .sub { position: absolute; left: 30px; width: 1020px; top: 1410px; text-align: center; color: #fff;
            font-family: "Google Sans"; font-weight: 700; font-size: 64px; line-height: 80px; white-space: nowrap;
@@ -156,6 +158,16 @@
                   background: #7A1424; transform-origin: 0 50%; transform: scaleX(0); }
     .sync .dot { position: absolute; top: -9px; left: 0; width: 28px; height: 28px; border-radius: 50%;
                  background: #7A1424; box-shadow: 0 0 0 6px rgba(122,20,36,.15); }
+    /* follow card: her profile screenshot + fake IG button */
+    .fcard { width: 680px; padding: 20px; border-radius: 34px; background: #fff;
+             box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.16); }
+    .fbtn { position: relative; height: 64px; margin-top: 10px; }
+    .fb { position: absolute; inset: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+          font-size: 32px; font-weight: 700; }
+    .fb.on { background: #0095F6; color: #fff; }
+    .fb.off { background: #EFEFEF; color: #000; }
+    .tap { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+           border-radius: 50%; background: rgba(0,0,0,.35); }
     /* Vercel env vars */
     .env { width: 820px; padding: 26px 32px 30px; border-radius: 34px; background: #fff;
            box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.16); }
@@ -170,10 +182,10 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0"
-         data-width="1080" data-height="1920" data-duration="125.616" data-fps="30">
+         data-width="1080" data-height="1920" data-duration="124.750" data-fps="30">
 
       <video id="vid" class="plate" src="assets/base.mp4"
-             data-start="0" data-duration="125.616" data-media-start="0"
+             data-start="0" data-duration="124.750" data-media-start="0"
              muted playsinline></video>
       <div id="behind" class="L">
 
@@ -184,8 +196,8 @@
 
       <div id="front" class="L">
         <div id="ttl" data-layout-allow-overlap>
-          <div class="t1 tl" data-layout-allow-overlap>свій власний</div>
-          <div class="t2 tl" data-layout-allow-overlap>трекер фінансів</div>
+          <div class="tl" data-layout-allow-overlap>трекер</div>
+          <div class="tl" data-layout-allow-overlap>фінансів</div>
         </div>
         <div id="ai1" class="chest hid"><div class="pc"><img class="tile" src="assets/logos/chatgpt.png" style="width:64px;height:64px"><span class="nm">ChatGPT</span><span class="ar">→</span><img class="tile" src="assets/logos/codex.png" style="width:64px;height:64px"><span class="nm">Codex</span></div></div>
         <div id="ai2" class="chest hid"><div class="pc"><img class="tile" src="assets/logos/claude.webp" style="width:64px;height:64px"><span class="nm">Claude</span><span class="ar">→</span><span class="nm">Claude Code</span></div></div>
@@ -217,12 +229,16 @@
           <div class="side vside"><img class="tile" src="assets/logos/vercel.png" style="width:72px;height:72px"><span class="lb">Vercel</span></div>
         </div></div>
         <div id="hr" class="chest hid"><div class="pc"><span class="emo">⏱</span><span class="nm">1–2 години</span></div></div>
+        <div id="fol" class="chest hid" style="top:1050px"><div class="fcard">
+          <img src="assets/profile.jpg" style="width:640px;display:block;border-radius:18px">
+          <div class="fbtn"><div class="fb on">Follow</div><div class="fb off">Following ⌄</div><div class="tap"></div></div>
+        </div></div>
         <div class="sub" id="s0">Що робити,</div>
         <div class="sub" id="s1">якщо ти реально</div>
         <div class="sub" id="s2">хочеш зробити собі</div>
         <div class="sub" id="s3">трекер фінансів,</div>
         <div class="sub" id="s4">самостійно, сама собі</div>
-        <div class="sub" id="s5">мати класний дашборд?</div>
+        <div class="sub" id="s5">мати класний дажборд?</div>
         <div class="sub" id="s6">Розповідаю.</div>
         <div class="sub" id="s7">Перше, це штучний</div>
         <div class="sub" id="s8">інтелект, тобто там,</div>
@@ -262,7 +278,7 @@
         <div class="sub" id="s42">база даних.</div>
         <div class="sub" id="s43">База даних нам</div>
         <div class="sub" id="s44">потрібна для того,</div>
-        <div class="sub" id="s45">щоб зберігалась інформація.</div>
+        <div class="sub" id="s45">щоб зберігалась інформація,</div>
         <div class="sub" id="s46">Обираєш або Supabase,</div>
         <div class="sub" id="s47">або Neon.</div>
         <div class="sub" id="s48">Різниці я в</div>
@@ -276,11 +292,11 @@
         <div class="sub" id="s56">API-ключ.</div>
         <div class="sub" id="s57">Третє, що тобі</div>
         <div class="sub" id="s58">потрібно, це хостинг,</div>
-        <div class="sub" id="s59">тобто там,</div>
+        <div class="sub" id="s59">Тобто там,</div>
         <div class="sub" id="s60">де в тебе</div>
         <div class="sub" id="s61">буде власне жити</div>
-        <div class="sub" id="s62">цей трекер фінансів.</div>
-        <div class="sub" id="s63">Для цього ми</div>
+        <div class="sub" id="s62">цей трекер фінацій,</div>
+        <div class="sub" id="s63">для цього ми</div>
         <div class="sub" id="s64">відкриваємо сайт Vercel,</div>
         <div class="sub" id="s65">реєструємось там,</div>
         <div class="sub" id="s66">підключаємо акаунт</div>
@@ -309,8 +325,8 @@
         <div class="sub" id="s89">дані.</div>
         <div class="sub" id="s90">Останній дуже важливий</div>
         <div class="sub" id="s91">крок, це ти</div>
-        <div class="sub" id="s92">відкриваєш Vercel,</div>
-        <div class="sub" id="s93">в лівій панелі</div>
+        <div class="sub" id="s92">відкриваєш Vercel.</div>
+        <div class="sub" id="s93">В лівій панелі</div>
         <div class="sub" id="s94">ти знаходиш Environment</div>
         <div class="sub" id="s95">Variables і додаєш</div>
         <div class="sub" id="s96">туди API-ключі,</div>
@@ -334,14 +350,14 @@
         <div class="sub" id="s114">все в GitHub,</div>
         <div class="sub" id="s115">Vercel автоматично</div>
         <div class="sub" id="s116">оновиться і за</div>
-        <div class="sub" id="s117">цим же посиланням</div>
+        <div class="sub" id="s117">цим же посиленням</div>
         <div class="sub" id="s118">в тебе буде</div>
         <div class="sub" id="s119">твій власний трекер</div>
         <div class="sub" id="s120">фінансів.</div>
         <div class="sub" id="s121">Ура!</div>
-        <div class="sub" id="s122">На це піде</div>
+        <div class="sub" id="s122">на це піде</div>
         <div class="sub" id="s123">десь година,</div>
-        <div class="sub" id="s124">можливо, дві,</div>
+        <div class="sub" id="s124">можливо дві,</div>
         <div class="sub" id="s125">якщо ти вперше</div>
         <div class="sub" id="s126">з цим розбираєшся.</div>
         <div class="sub" id="s127">Але я тобі</div>
@@ -365,7 +381,7 @@
       </div>
 
       <audio id="vo" src="assets/base.mp4"
-             data-start="0" data-duration="125.616" data-media-start="0"></audio>
+             data-start="0" data-duration="124.750" data-media-start="0"></audio>
     </div>
 
     <script>
@@ -558,54 +574,59 @@
 
 
   tl.fromTo("#ttl .tl", {autoAlpha: 0, y: 40, scale: 1.06}, {autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: "power3.out", stagger: 0.08}, 0.08);
-  tl.to("#ttl", {autoAlpha: 0, y: -24, duration: 0.2, ease: "power2.in"}, 5.710);
+  tl.to("#ttl", {autoAlpha: 0, y: -24, duration: 0.2, ease: "power2.in"}, 5.750);
   gsap.set(PUSH, {transformOrigin: "530px 790px"});
   tl.to(PUSH, {scale: 1.14, duration: 0.5, ease: "back.out(1.2)"}, 22.420);
   tl.set(PUSH, {scale: 1}, 23.440);
-  tl.set(PUSH, {scale: 1.12}, 112.290);
-  tl.set(PUSH, {scale: 1}, 112.700);
+  tl.set(PUSH, {scale: 1.12}, 111.050);
+  tl.set(PUSH, {scale: 1}, 111.860);
   shuffle(["#ai1", "#ai2"], [11.940, 14.940], 23.390);
-  shuffle(["#gh1", "#gh2", "#gh3"], [24.600, 30.560, 34.040], 36.010);
-  pop("#db1", 41.660); pop("#db2", 42.540);
-  sink("#db", 46.860);
-  pop("#key", 50.640);
-  sink("#key", 53.030);
-  pop("#vc", 59.740);
-  sink("#vc", 65.570);
-  pop("#sy1", 66.730);
-  tl.fromTo("#sy1 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 67.180);
-  tl.fromTo("#sy1 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 67.180);
-  tl.fromTo("#sy1 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 67.880);
-  tl.fromTo("#sy1 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 68.680);
-  tl.fromTo("#sy1 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 68.680);
-  tl.fromTo("#sy1 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 69.380);
-  sink("#sy1", 71.450);
-  shuffle(["#mb1", "#mb2"], [74.180, 76.600], 82.190);
+  shuffle(["#gh1", "#gh2", "#gh3"], [24.620, 30.560, 34.040], 36.010);
+  pop("#db1", 41.680); pop("#db2", 42.540);
+  sink("#db", 46.840);
+  pop("#key", 50.320);
+  sink("#key", 52.670);
+  pop("#vc", 59.380);
+  sink("#vc", 65.230);
+  pop("#sy1", 66.350);
+  tl.fromTo("#sy1 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 66.800);
+  tl.fromTo("#sy1 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 66.800);
+  tl.fromTo("#sy1 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 67.500);
+  tl.fromTo("#sy1 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 68.300);
+  tl.fromTo("#sy1 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 68.300);
+  tl.fromTo("#sy1 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 69.000);
+  sink("#sy1", 71.070);
+  shuffle(["#mb1", "#mb2"], [73.800, 76.240], 81.790);
   gsap.set("#env .kv, #env .sec", {autoAlpha: 0});
-  pop("#env", 87.060);
-  tl.fromTo("#env .kv1", {autoAlpha: 0, y: 20}, X({autoAlpha: 1, y: 0, duration: .35, ease: "power2.out"}), 89.760);
-  tl.fromTo("#env .kv2", {autoAlpha: 0, y: 20}, X({autoAlpha: 1, y: 0, duration: .35, ease: "power2.out"}), 90.110);
-  tl.fromTo("#env .sec", {autoAlpha: 0, scale: .6}, X({autoAlpha: 1, scale: 1, duration: .4, ease: POP, stagger: .12}), 92.820);
-  sink("#env", 94.660);
-  pop("#cc", 96.080);
-  sink("#cc", 104.380);
-  pop("#sy2", 106.380);
-  tl.fromTo("#sy2 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 106.830);
-  tl.fromTo("#sy2 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 106.830);
-  tl.fromTo("#sy2 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 107.530);
-  tl.fromTo("#sy2 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 108.330);
-  tl.fromTo("#sy2 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 108.330);
-  tl.fromTo("#sy2 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 109.030);
-  sink("#sy2", 112.120);
-  pop("#hr", 113.700);
-  sink("#hr", 117.230);
+  pop("#env", 86.180);
+  tl.fromTo("#env .kv1", {autoAlpha: 0, y: 20}, X({autoAlpha: 1, y: 0, duration: .35, ease: "power2.out"}), 88.920);
+  tl.fromTo("#env .kv2", {autoAlpha: 0, y: 20}, X({autoAlpha: 1, y: 0, duration: .35, ease: "power2.out"}), 89.270);
+  tl.fromTo("#env .sec", {autoAlpha: 0, scale: .6}, X({autoAlpha: 1, scale: 1, duration: .4, ease: POP, stagger: .12}), 91.960);
+  sink("#env", 93.800);
+  pop("#cc", 95.220);
+  sink("#cc", 103.500);
+  pop("#sy2", 105.520);
+  tl.fromTo("#sy2 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 105.970);
+  tl.fromTo("#sy2 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 105.970);
+  tl.fromTo("#sy2 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 106.670);
+  tl.fromTo("#sy2 .fill", {scaleX: 0}, X({scaleX: 1, duration: .7, ease: "power1.inOut"}), 107.470);
+  tl.fromTo("#sy2 .dot", {x: 0}, X({x: 202, duration: .7, ease: "power1.inOut"}), 107.470);
+  tl.fromTo("#sy2 .vside", {scale: 1}, X({scale: 1.14, duration: .16, yoyo: true, repeat: 1, ease: "power2.out"}), 108.170);
+  sink("#sy2", 111.160);
+  pop("#hr", 112.820);
+  sink("#hr", 116.370);
+  gsap.set("#fol .off, #fol .tap", {autoAlpha: 0});
+  pop("#fol", 122.460);
+  tl.fromTo("#fol .tap", {autoAlpha: .55, scale: .2}, X({autoAlpha: 0, scale: 1.6, duration: .45, ease: "power2.out"}), 124.200);
+  tl.fromTo("#fol .fbtn", {scale: 1}, X({scale: .94, duration: .08, yoyo: true, repeat: 1, ease: "power2.out"}), 124.200);
+  tl.set("#fol .on", {autoAlpha: 0}, 124.280); tl.set("#fol .off", {autoAlpha: 1}, 124.280);
   tl.set("#s0", {autoAlpha: 1}, 0.000); tl.set("#s0", {autoAlpha: 0}, 0.560);
   tl.set("#s1", {autoAlpha: 1}, 0.580); tl.set("#s1", {autoAlpha: 0}, 1.240);
   tl.set("#s2", {autoAlpha: 1}, 1.260); tl.set("#s2", {autoAlpha: 0}, 2.280);
   tl.set("#s3", {autoAlpha: 1}, 2.300); tl.set("#s3", {autoAlpha: 0}, 3.220);
   tl.set("#s4", {autoAlpha: 1}, 3.240); tl.set("#s4", {autoAlpha: 0}, 4.520);
-  tl.set("#s5", {autoAlpha: 1}, 4.540); tl.set("#s5", {autoAlpha: 0}, 5.740);
-  tl.set("#s6", {autoAlpha: 1}, 5.760); tl.set("#s6", {autoAlpha: 0}, 6.260);
+  tl.set("#s5", {autoAlpha: 1}, 4.540); tl.set("#s5", {autoAlpha: 0}, 5.780);
+  tl.set("#s6", {autoAlpha: 1}, 5.800); tl.set("#s6", {autoAlpha: 0}, 6.260);
   tl.set("#s7", {autoAlpha: 1}, 6.280); tl.set("#s7", {autoAlpha: 0}, 7.540);
   tl.set("#s8", {autoAlpha: 1}, 7.560); tl.set("#s8", {autoAlpha: 0}, 8.580);
   tl.set("#s9", {autoAlpha: 1}, 8.600); tl.set("#s9", {autoAlpha: 0}, 8.840);
@@ -614,14 +635,14 @@
   tl.set("#s12", {autoAlpha: 1}, 11.120); tl.set("#s12", {autoAlpha: 0}, 12.020);
   tl.set("#s13", {autoAlpha: 1}, 12.040); tl.set("#s13", {autoAlpha: 0}, 12.760);
   tl.set("#s14", {autoAlpha: 1}, 12.780); tl.set("#s14", {autoAlpha: 0}, 13.500);
-  tl.set("#s15", {autoAlpha: 1}, 13.520); tl.set("#s15", {autoAlpha: 0}, 14.060);
-  tl.set("#s16", {autoAlpha: 1}, 14.080); tl.set("#s16", {autoAlpha: 0}, 15.020);
+  tl.set("#s15", {autoAlpha: 1}, 13.520); tl.set("#s15", {autoAlpha: 0}, 14.040);
+  tl.set("#s16", {autoAlpha: 1}, 14.060); tl.set("#s16", {autoAlpha: 0}, 15.020);
   tl.set("#s17", {autoAlpha: 1}, 15.040); tl.set("#s17", {autoAlpha: 0}, 15.760);
-  tl.set("#s18", {autoAlpha: 1}, 15.780); tl.set("#s18", {autoAlpha: 0}, 16.400);
-  tl.set("#s19", {autoAlpha: 1}, 16.420); tl.set("#s19", {autoAlpha: 0}, 17.940);
+  tl.set("#s18", {autoAlpha: 1}, 15.780); tl.set("#s18", {autoAlpha: 0}, 16.440);
+  tl.set("#s19", {autoAlpha: 1}, 16.460); tl.set("#s19", {autoAlpha: 0}, 17.940);
   tl.set("#s20", {autoAlpha: 1}, 17.960); tl.set("#s20", {autoAlpha: 0}, 18.640);
-  tl.set("#s21", {autoAlpha: 1}, 18.660); tl.set("#s21", {autoAlpha: 0}, 18.940);
-  tl.set("#s22", {autoAlpha: 1}, 18.960); tl.set("#s22", {autoAlpha: 0}, 19.640);
+  tl.set("#s21", {autoAlpha: 1}, 18.660); tl.set("#s21", {autoAlpha: 0}, 18.960);
+  tl.set("#s22", {autoAlpha: 1}, 18.980); tl.set("#s22", {autoAlpha: 0}, 19.640);
   tl.set("#s23", {autoAlpha: 1}, 19.660); tl.set("#s23", {autoAlpha: 0}, 20.520);
   tl.set("#s24", {autoAlpha: 1}, 20.540); tl.set("#s24", {autoAlpha: 0}, 21.020);
   tl.set("#s25", {autoAlpha: 1}, 21.040); tl.set("#s25", {autoAlpha: 0}, 21.540);
@@ -639,104 +660,104 @@
   tl.set("#s37", {autoAlpha: 1}, 31.900); tl.set("#s37", {autoAlpha: 0}, 33.040);
   tl.set("#s38", {autoAlpha: 1}, 33.060); tl.set("#s38", {autoAlpha: 0}, 34.120);
   tl.set("#s39", {autoAlpha: 1}, 34.140); tl.set("#s39", {autoAlpha: 0}, 35.220);
-  tl.set("#s40", {autoAlpha: 1}, 35.240); tl.set("#s40", {autoAlpha: 0}, 35.980);
-  tl.set("#s41", {autoAlpha: 1}, 36.000); tl.set("#s41", {autoAlpha: 0}, 37.100);
-  tl.set("#s42", {autoAlpha: 1}, 37.120); tl.set("#s42", {autoAlpha: 0}, 38.160);
+  tl.set("#s40", {autoAlpha: 1}, 35.240); tl.set("#s40", {autoAlpha: 0}, 36.000);
+  tl.set("#s41", {autoAlpha: 1}, 36.020); tl.set("#s41", {autoAlpha: 0}, 37.120);
+  tl.set("#s42", {autoAlpha: 1}, 37.140); tl.set("#s42", {autoAlpha: 0}, 38.160);
   tl.set("#s43", {autoAlpha: 1}, 38.180); tl.set("#s43", {autoAlpha: 0}, 38.780);
-  tl.set("#s44", {autoAlpha: 1}, 38.800); tl.set("#s44", {autoAlpha: 0}, 39.600);
-  tl.set("#s45", {autoAlpha: 1}, 39.620); tl.set("#s45", {autoAlpha: 0}, 41.180);
-  tl.set("#s46", {autoAlpha: 1}, 41.200); tl.set("#s46", {autoAlpha: 0}, 42.440);
-  tl.set("#s47", {autoAlpha: 1}, 42.460); tl.set("#s47", {autoAlpha: 0}, 43.100);
-  tl.set("#s48", {autoAlpha: 1}, 43.120); tl.set("#s48", {autoAlpha: 0}, 43.620);
+  tl.set("#s44", {autoAlpha: 1}, 38.800); tl.set("#s44", {autoAlpha: 0}, 39.620);
+  tl.set("#s45", {autoAlpha: 1}, 39.640); tl.set("#s45", {autoAlpha: 0}, 41.200);
+  tl.set("#s46", {autoAlpha: 1}, 41.220); tl.set("#s46", {autoAlpha: 0}, 42.420);
+  tl.set("#s47", {autoAlpha: 1}, 42.440); tl.set("#s47", {autoAlpha: 0}, 43.120);
+  tl.set("#s48", {autoAlpha: 1}, 43.140); tl.set("#s48", {autoAlpha: 0}, 43.620);
   tl.set("#s49", {autoAlpha: 1}, 43.640); tl.set("#s49", {autoAlpha: 0}, 44.320);
   tl.set("#s50", {autoAlpha: 1}, 44.340); tl.set("#s50", {autoAlpha: 0}, 45.420);
   tl.set("#s51", {autoAlpha: 1}, 45.440); tl.set("#s51", {autoAlpha: 0}, 46.820);
   tl.set("#s52", {autoAlpha: 1}, 46.840); tl.set("#s52", {autoAlpha: 0}, 47.780);
-  tl.set("#s53", {autoAlpha: 1}, 47.800); tl.set("#s53", {autoAlpha: 0}, 48.540);
-  tl.set("#s54", {autoAlpha: 1}, 48.560); tl.set("#s54", {autoAlpha: 0}, 49.540);
-  tl.set("#s55", {autoAlpha: 1}, 49.560); tl.set("#s55", {autoAlpha: 0}, 51.760);
-  tl.set("#s56", {autoAlpha: 1}, 51.780); tl.set("#s56", {autoAlpha: 0}, 52.680);
-  tl.set("#s57", {autoAlpha: 1}, 52.700); tl.set("#s57", {autoAlpha: 0}, 53.360);
-  tl.set("#s58", {autoAlpha: 1}, 53.380); tl.set("#s58", {autoAlpha: 0}, 54.980);
-  tl.set("#s59", {autoAlpha: 1}, 55.000); tl.set("#s59", {autoAlpha: 0}, 55.180);
-  tl.set("#s60", {autoAlpha: 1}, 55.200); tl.set("#s60", {autoAlpha: 0}, 55.620);
-  tl.set("#s61", {autoAlpha: 1}, 55.640); tl.set("#s61", {autoAlpha: 0}, 56.780);
-  tl.set("#s62", {autoAlpha: 1}, 56.800); tl.set("#s62", {autoAlpha: 0}, 58.020);
-  tl.set("#s63", {autoAlpha: 1}, 58.040); tl.set("#s63", {autoAlpha: 0}, 58.960);
-  tl.set("#s64", {autoAlpha: 1}, 58.980); tl.set("#s64", {autoAlpha: 0}, 60.560);
-  tl.set("#s65", {autoAlpha: 1}, 60.580); tl.set("#s65", {autoAlpha: 0}, 61.680);
-  tl.set("#s66", {autoAlpha: 1}, 61.700); tl.set("#s66", {autoAlpha: 0}, 63.320);
-  tl.set("#s67", {autoAlpha: 1}, 63.340); tl.set("#s67", {autoAlpha: 0}, 64.460);
-  tl.set("#s68", {autoAlpha: 1}, 64.480); tl.set("#s68", {autoAlpha: 0}, 65.660);
-  tl.set("#s69", {autoAlpha: 1}, 65.680); tl.set("#s69", {autoAlpha: 0}, 66.480);
-  tl.set("#s70", {autoAlpha: 1}, 66.500); tl.set("#s70", {autoAlpha: 0}, 67.360);
-  tl.set("#s71", {autoAlpha: 1}, 67.380); tl.set("#s71", {autoAlpha: 0}, 68.200);
-  tl.set("#s72", {autoAlpha: 1}, 68.220); tl.set("#s72", {autoAlpha: 0}, 68.960);
-  tl.set("#s73", {autoAlpha: 1}, 68.980); tl.set("#s73", {autoAlpha: 0}, 69.820);
-  tl.set("#s74", {autoAlpha: 1}, 69.840); tl.set("#s74", {autoAlpha: 0}, 70.340);
-  tl.set("#s75", {autoAlpha: 1}, 70.360); tl.set("#s75", {autoAlpha: 0}, 71.360);
-  tl.set("#s76", {autoAlpha: 1}, 71.380); tl.set("#s76", {autoAlpha: 0}, 71.900);
-  tl.set("#s77", {autoAlpha: 1}, 71.920); tl.set("#s77", {autoAlpha: 0}, 72.640);
-  tl.set("#s78", {autoAlpha: 1}, 72.660); tl.set("#s78", {autoAlpha: 0}, 73.740);
-  tl.set("#s79", {autoAlpha: 1}, 73.760); tl.set("#s79", {autoAlpha: 0}, 74.040);
-  tl.set("#s80", {autoAlpha: 1}, 74.060); tl.set("#s80", {autoAlpha: 0}, 74.720);
-  tl.set("#s81", {autoAlpha: 1}, 74.740); tl.set("#s81", {autoAlpha: 0}, 75.640);
-  tl.set("#s82", {autoAlpha: 1}, 75.660); tl.set("#s82", {autoAlpha: 0}, 75.980);
-  tl.set("#s83", {autoAlpha: 1}, 76.000); tl.set("#s83", {autoAlpha: 0}, 76.680);
-  tl.set("#s84", {autoAlpha: 1}, 76.700); tl.set("#s84", {autoAlpha: 0}, 77.560);
-  tl.set("#s85", {autoAlpha: 1}, 77.580); tl.set("#s85", {autoAlpha: 0}, 78.520);
-  tl.set("#s86", {autoAlpha: 1}, 78.540); tl.set("#s86", {autoAlpha: 0}, 79.980);
-  tl.set("#s87", {autoAlpha: 1}, 80.000); tl.set("#s87", {autoAlpha: 0}, 80.980);
-  tl.set("#s88", {autoAlpha: 1}, 81.000); tl.set("#s88", {autoAlpha: 0}, 81.720);
-  tl.set("#s89", {autoAlpha: 1}, 81.740); tl.set("#s89", {autoAlpha: 0}, 82.590);
-  tl.set("#s90", {autoAlpha: 1}, 82.640); tl.set("#s90", {autoAlpha: 0}, 83.800);
-  tl.set("#s91", {autoAlpha: 1}, 83.820); tl.set("#s91", {autoAlpha: 0}, 84.540);
-  tl.set("#s92", {autoAlpha: 1}, 84.560); tl.set("#s92", {autoAlpha: 0}, 85.760);
-  tl.set("#s93", {autoAlpha: 1}, 85.780); tl.set("#s93", {autoAlpha: 0}, 86.500);
-  tl.set("#s94", {autoAlpha: 1}, 86.520); tl.set("#s94", {autoAlpha: 0}, 88.060);
-  tl.set("#s95", {autoAlpha: 1}, 88.080); tl.set("#s95", {autoAlpha: 0}, 89.420);
-  tl.set("#s96", {autoAlpha: 1}, 89.440); tl.set("#s96", {autoAlpha: 0}, 90.820);
-  tl.set("#s97", {autoAlpha: 1}, 90.840); tl.set("#s97", {autoAlpha: 0}, 91.320);
-  tl.set("#s98", {autoAlpha: 1}, 91.340); tl.set("#s98", {autoAlpha: 0}, 92.100);
-  tl.set("#s99", {autoAlpha: 1}, 92.120); tl.set("#s99", {autoAlpha: 0}, 92.900);
-  tl.set("#s100", {autoAlpha: 1}, 92.920); tl.set("#s100", {autoAlpha: 0}, 93.560);
-  tl.set("#s101", {autoAlpha: 1}, 93.580); tl.set("#s101", {autoAlpha: 0}, 94.640);
-  tl.set("#s102", {autoAlpha: 1}, 94.660); tl.set("#s102", {autoAlpha: 0}, 95.280);
-  tl.set("#s103", {autoAlpha: 1}, 95.300); tl.set("#s103", {autoAlpha: 0}, 96.420);
-  tl.set("#s104", {autoAlpha: 1}, 96.440); tl.set("#s104", {autoAlpha: 0}, 97.360);
-  tl.set("#s105", {autoAlpha: 1}, 97.380); tl.set("#s105", {autoAlpha: 0}, 98.160);
-  tl.set("#s106", {autoAlpha: 1}, 98.180); tl.set("#s106", {autoAlpha: 0}, 99.060);
-  tl.set("#s107", {autoAlpha: 1}, 99.080); tl.set("#s107", {autoAlpha: 0}, 100.340);
-  tl.set("#s108", {autoAlpha: 1}, 100.360); tl.set("#s108", {autoAlpha: 0}, 101.420);
-  tl.set("#s109", {autoAlpha: 1}, 101.440); tl.set("#s109", {autoAlpha: 0}, 102.980);
-  tl.set("#s110", {autoAlpha: 1}, 103.000); tl.set("#s110", {autoAlpha: 0}, 103.520);
-  tl.set("#s111", {autoAlpha: 1}, 103.540); tl.set("#s111", {autoAlpha: 0}, 104.420);
-  tl.set("#s112", {autoAlpha: 1}, 104.440); tl.set("#s112", {autoAlpha: 0}, 105.000);
-  tl.set("#s113", {autoAlpha: 1}, 105.020); tl.set("#s113", {autoAlpha: 0}, 106.080);
-  tl.set("#s114", {autoAlpha: 1}, 106.100); tl.set("#s114", {autoAlpha: 0}, 106.960);
-  tl.set("#s115", {autoAlpha: 1}, 106.980); tl.set("#s115", {autoAlpha: 0}, 108.080);
-  tl.set("#s116", {autoAlpha: 1}, 108.100); tl.set("#s116", {autoAlpha: 0}, 108.880);
-  tl.set("#s117", {autoAlpha: 1}, 108.900); tl.set("#s117", {autoAlpha: 0}, 109.700);
-  tl.set("#s118", {autoAlpha: 1}, 109.720); tl.set("#s118", {autoAlpha: 0}, 110.200);
-  tl.set("#s119", {autoAlpha: 1}, 110.220); tl.set("#s119", {autoAlpha: 0}, 111.440);
-  tl.set("#s120", {autoAlpha: 1}, 111.460); tl.set("#s120", {autoAlpha: 0}, 112.300);
-  tl.set("#s121", {autoAlpha: 1}, 112.320); tl.set("#s121", {autoAlpha: 0}, 112.700);
-  tl.set("#s122", {autoAlpha: 1}, 112.720); tl.set("#s122", {autoAlpha: 0}, 113.320);
-  tl.set("#s123", {autoAlpha: 1}, 113.340); tl.set("#s123", {autoAlpha: 0}, 114.580);
-  tl.set("#s124", {autoAlpha: 1}, 114.600); tl.set("#s124", {autoAlpha: 0}, 115.400);
-  tl.set("#s125", {autoAlpha: 1}, 115.420); tl.set("#s125", {autoAlpha: 0}, 116.120);
-  tl.set("#s126", {autoAlpha: 1}, 116.140); tl.set("#s126", {autoAlpha: 0}, 117.360);
-  tl.set("#s127", {autoAlpha: 1}, 117.380); tl.set("#s127", {autoAlpha: 0}, 117.680);
-  tl.set("#s128", {autoAlpha: 1}, 117.700); tl.set("#s128", {autoAlpha: 0}, 118.400);
-  tl.set("#s129", {autoAlpha: 1}, 118.420); tl.set("#s129", {autoAlpha: 0}, 119.020);
-  tl.set("#s130", {autoAlpha: 1}, 119.040); tl.set("#s130", {autoAlpha: 0}, 119.720);
-  tl.set("#s131", {autoAlpha: 1}, 119.740); tl.set("#s131", {autoAlpha: 0}, 120.180);
-  tl.set("#s132", {autoAlpha: 1}, 120.200); tl.set("#s132", {autoAlpha: 0}, 121.780);
-  tl.set("#s133", {autoAlpha: 1}, 121.800); tl.set("#s133", {autoAlpha: 0}, 122.580);
-  tl.set("#s134", {autoAlpha: 1}, 122.600); tl.set("#s134", {autoAlpha: 0}, 123.440);
-  tl.set("#s135", {autoAlpha: 1}, 123.460); tl.set("#s135", {autoAlpha: 0}, 123.880);
-  tl.set("#s136", {autoAlpha: 1}, 123.900); tl.set("#s136", {autoAlpha: 0}, 125.040);
-  tl.set("#s137", {autoAlpha: 1}, 125.060); tl.set("#s137", {autoAlpha: 0}, 125.670);
+  tl.set("#s53", {autoAlpha: 1}, 47.800); tl.set("#s53", {autoAlpha: 0}, 48.560);
+  tl.set("#s54", {autoAlpha: 1}, 48.580); tl.set("#s54", {autoAlpha: 0}, 49.540);
+  tl.set("#s55", {autoAlpha: 1}, 49.560); tl.set("#s55", {autoAlpha: 0}, 51.360);
+  tl.set("#s56", {autoAlpha: 1}, 51.380); tl.set("#s56", {autoAlpha: 0}, 52.320);
+  tl.set("#s57", {autoAlpha: 1}, 52.340); tl.set("#s57", {autoAlpha: 0}, 53.000);
+  tl.set("#s58", {autoAlpha: 1}, 53.020); tl.set("#s58", {autoAlpha: 0}, 54.440);
+  tl.set("#s59", {autoAlpha: 1}, 54.460); tl.set("#s59", {autoAlpha: 0}, 54.860);
+  tl.set("#s60", {autoAlpha: 1}, 54.880); tl.set("#s60", {autoAlpha: 0}, 55.260);
+  tl.set("#s61", {autoAlpha: 1}, 55.280); tl.set("#s61", {autoAlpha: 0}, 56.400);
+  tl.set("#s62", {autoAlpha: 1}, 56.420); tl.set("#s62", {autoAlpha: 0}, 57.660);
+  tl.set("#s63", {autoAlpha: 1}, 57.680); tl.set("#s63", {autoAlpha: 0}, 58.600);
+  tl.set("#s64", {autoAlpha: 1}, 58.620); tl.set("#s64", {autoAlpha: 0}, 60.200);
+  tl.set("#s65", {autoAlpha: 1}, 60.220); tl.set("#s65", {autoAlpha: 0}, 61.650);
+  tl.set("#s66", {autoAlpha: 1}, 61.980); tl.set("#s66", {autoAlpha: 0}, 62.920);
+  tl.set("#s67", {autoAlpha: 1}, 62.940); tl.set("#s67", {autoAlpha: 0}, 64.100);
+  tl.set("#s68", {autoAlpha: 1}, 64.120); tl.set("#s68", {autoAlpha: 0}, 65.320);
+  tl.set("#s69", {autoAlpha: 1}, 65.340); tl.set("#s69", {autoAlpha: 0}, 66.100);
+  tl.set("#s70", {autoAlpha: 1}, 66.120); tl.set("#s70", {autoAlpha: 0}, 67.000);
+  tl.set("#s71", {autoAlpha: 1}, 67.020); tl.set("#s71", {autoAlpha: 0}, 67.820);
+  tl.set("#s72", {autoAlpha: 1}, 67.840); tl.set("#s72", {autoAlpha: 0}, 68.600);
+  tl.set("#s73", {autoAlpha: 1}, 68.620); tl.set("#s73", {autoAlpha: 0}, 69.460);
+  tl.set("#s74", {autoAlpha: 1}, 69.480); tl.set("#s74", {autoAlpha: 0}, 69.980);
+  tl.set("#s75", {autoAlpha: 1}, 70.000); tl.set("#s75", {autoAlpha: 0}, 70.980);
+  tl.set("#s76", {autoAlpha: 1}, 71.000); tl.set("#s76", {autoAlpha: 0}, 71.540);
+  tl.set("#s77", {autoAlpha: 1}, 71.560); tl.set("#s77", {autoAlpha: 0}, 72.300);
+  tl.set("#s78", {autoAlpha: 1}, 72.320); tl.set("#s78", {autoAlpha: 0}, 73.340);
+  tl.set("#s79", {autoAlpha: 1}, 73.360); tl.set("#s79", {autoAlpha: 0}, 73.680);
+  tl.set("#s80", {autoAlpha: 1}, 73.700); tl.set("#s80", {autoAlpha: 0}, 74.360);
+  tl.set("#s81", {autoAlpha: 1}, 74.380); tl.set("#s81", {autoAlpha: 0}, 75.280);
+  tl.set("#s82", {autoAlpha: 1}, 75.300); tl.set("#s82", {autoAlpha: 0}, 75.620);
+  tl.set("#s83", {autoAlpha: 1}, 75.640); tl.set("#s83", {autoAlpha: 0}, 76.320);
+  tl.set("#s84", {autoAlpha: 1}, 76.340); tl.set("#s84", {autoAlpha: 0}, 77.180);
+  tl.set("#s85", {autoAlpha: 1}, 77.200); tl.set("#s85", {autoAlpha: 0}, 78.140);
+  tl.set("#s86", {autoAlpha: 1}, 78.160); tl.set("#s86", {autoAlpha: 0}, 79.600);
+  tl.set("#s87", {autoAlpha: 1}, 79.620); tl.set("#s87", {autoAlpha: 0}, 80.600);
+  tl.set("#s88", {autoAlpha: 1}, 80.620); tl.set("#s88", {autoAlpha: 0}, 81.260);
+  tl.set("#s89", {autoAlpha: 1}, 81.280); tl.set("#s89", {autoAlpha: 0}, 81.640);
+  tl.set("#s90", {autoAlpha: 1}, 81.660); tl.set("#s90", {autoAlpha: 0}, 82.920);
+  tl.set("#s91", {autoAlpha: 1}, 82.940); tl.set("#s91", {autoAlpha: 0}, 83.680);
+  tl.set("#s92", {autoAlpha: 1}, 83.700); tl.set("#s92", {autoAlpha: 0}, 84.860);
+  tl.set("#s93", {autoAlpha: 1}, 84.880); tl.set("#s93", {autoAlpha: 0}, 85.640);
+  tl.set("#s94", {autoAlpha: 1}, 85.660); tl.set("#s94", {autoAlpha: 0}, 87.200);
+  tl.set("#s95", {autoAlpha: 1}, 87.220); tl.set("#s95", {autoAlpha: 0}, 88.560);
+  tl.set("#s96", {autoAlpha: 1}, 88.580); tl.set("#s96", {autoAlpha: 0}, 90.000);
+  tl.set("#s97", {autoAlpha: 1}, 90.020); tl.set("#s97", {autoAlpha: 0}, 90.420);
+  tl.set("#s98", {autoAlpha: 1}, 90.440); tl.set("#s98", {autoAlpha: 0}, 91.220);
+  tl.set("#s99", {autoAlpha: 1}, 91.240); tl.set("#s99", {autoAlpha: 0}, 92.040);
+  tl.set("#s100", {autoAlpha: 1}, 92.060); tl.set("#s100", {autoAlpha: 0}, 92.680);
+  tl.set("#s101", {autoAlpha: 1}, 92.700); tl.set("#s101", {autoAlpha: 0}, 93.760);
+  tl.set("#s102", {autoAlpha: 1}, 93.780); tl.set("#s102", {autoAlpha: 0}, 94.400);
+  tl.set("#s103", {autoAlpha: 1}, 94.420); tl.set("#s103", {autoAlpha: 0}, 95.560);
+  tl.set("#s104", {autoAlpha: 1}, 95.580); tl.set("#s104", {autoAlpha: 0}, 96.500);
+  tl.set("#s105", {autoAlpha: 1}, 96.520); tl.set("#s105", {autoAlpha: 0}, 97.280);
+  tl.set("#s106", {autoAlpha: 1}, 97.300); tl.set("#s106", {autoAlpha: 0}, 98.220);
+  tl.set("#s107", {autoAlpha: 1}, 98.240); tl.set("#s107", {autoAlpha: 0}, 99.480);
+  tl.set("#s108", {autoAlpha: 1}, 99.500); tl.set("#s108", {autoAlpha: 0}, 100.540);
+  tl.set("#s109", {autoAlpha: 1}, 100.560); tl.set("#s109", {autoAlpha: 0}, 102.120);
+  tl.set("#s110", {autoAlpha: 1}, 102.140); tl.set("#s110", {autoAlpha: 0}, 102.660);
+  tl.set("#s111", {autoAlpha: 1}, 102.680); tl.set("#s111", {autoAlpha: 0}, 103.560);
+  tl.set("#s112", {autoAlpha: 1}, 103.580); tl.set("#s112", {autoAlpha: 0}, 104.140);
+  tl.set("#s113", {autoAlpha: 1}, 104.160); tl.set("#s113", {autoAlpha: 0}, 105.220);
+  tl.set("#s114", {autoAlpha: 1}, 105.240); tl.set("#s114", {autoAlpha: 0}, 106.280);
+  tl.set("#s115", {autoAlpha: 1}, 106.300); tl.set("#s115", {autoAlpha: 0}, 107.220);
+  tl.set("#s116", {autoAlpha: 1}, 107.240); tl.set("#s116", {autoAlpha: 0}, 108.020);
+  tl.set("#s117", {autoAlpha: 1}, 108.040); tl.set("#s117", {autoAlpha: 0}, 108.800);
+  tl.set("#s118", {autoAlpha: 1}, 108.820); tl.set("#s118", {autoAlpha: 0}, 109.300);
+  tl.set("#s119", {autoAlpha: 1}, 109.320); tl.set("#s119", {autoAlpha: 0}, 110.580);
+  tl.set("#s120", {autoAlpha: 1}, 110.600); tl.set("#s120", {autoAlpha: 0}, 111.060);
+  tl.set("#s121", {autoAlpha: 1}, 111.080); tl.set("#s121", {autoAlpha: 0}, 111.860);
+  tl.set("#s122", {autoAlpha: 1}, 111.880); tl.set("#s122", {autoAlpha: 0}, 112.460);
+  tl.set("#s123", {autoAlpha: 1}, 112.480); tl.set("#s123", {autoAlpha: 0}, 113.740);
+  tl.set("#s124", {autoAlpha: 1}, 113.760); tl.set("#s124", {autoAlpha: 0}, 114.520);
+  tl.set("#s125", {autoAlpha: 1}, 114.540); tl.set("#s125", {autoAlpha: 0}, 115.240);
+  tl.set("#s126", {autoAlpha: 1}, 115.260); tl.set("#s126", {autoAlpha: 0}, 116.500);
+  tl.set("#s127", {autoAlpha: 1}, 116.520); tl.set("#s127", {autoAlpha: 0}, 116.800);
+  tl.set("#s128", {autoAlpha: 1}, 116.820); tl.set("#s128", {autoAlpha: 0}, 117.520);
+  tl.set("#s129", {autoAlpha: 1}, 117.540); tl.set("#s129", {autoAlpha: 0}, 118.380);
+  tl.set("#s130", {autoAlpha: 1}, 118.400); tl.set("#s130", {autoAlpha: 0}, 118.820);
+  tl.set("#s131", {autoAlpha: 1}, 118.840); tl.set("#s131", {autoAlpha: 0}, 119.400);
+  tl.set("#s132", {autoAlpha: 1}, 119.420); tl.set("#s132", {autoAlpha: 0}, 120.900);
+  tl.set("#s133", {autoAlpha: 1}, 120.920); tl.set("#s133", {autoAlpha: 0}, 121.720);
+  tl.set("#s134", {autoAlpha: 1}, 121.740); tl.set("#s134", {autoAlpha: 0}, 122.540);
+  tl.set("#s135", {autoAlpha: 1}, 122.560); tl.set("#s135", {autoAlpha: 0}, 123.020);
+  tl.set("#s136", {autoAlpha: 1}, 123.040); tl.set("#s136", {autoAlpha: 0}, 124.180);
+  tl.set("#s137", {autoAlpha: 1}, 124.200); tl.set("#s137", {autoAlpha: 0}, 124.830);
 
         window.__timelines["main"] = tl;
       }

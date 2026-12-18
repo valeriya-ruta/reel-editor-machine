@@ -34,9 +34,8 @@ FIX = {
     u"фінацій": u"фінансів", u"аккаунт": u"акаунт", u"четверто,": u"четверте,", u"знімного": [u"з", u"нього"],
     u"сікрет,": u"секрет,", u"кулот": u"Claude", u"код": u"Code", u"клод": u"Claude", u"-код.": u"Code.",
     u"автоматичного": u"автоматично", u"новиця": u"оновиться", u"офіційно": u"офіційна",
-    u"коли": None, (u"коли", 66.1): u"коли", u"Environmental": u"Environment", u"бачити,": u"бачити.",
-    u"він": u"він", (u"він", 104.4): u"Він", u"просто": u"просто", (u"просто", 118.7): u"просто.",
-    (u"і", 119.0): u"І", u"моя": u"–\u00a0моя",
+    u"коли": None, (u"коли", 65.7): u"коли", u"Environmental": u"Environment", u"бачити,": u"бачити.",
+    u"моя": u"–\u00a0моя", u"Ура,": u"Ура!", u"на": u"на", u"Тоді": u"тобто", u"обираєш": u"Обираєш", u"декож": u"також", u"Hosting.": u"хостинг,", u"хостинг.": u"хостинг,",
 }
 
 
@@ -69,7 +68,20 @@ def load():
 
 CAPS = load()
 W = Words(CAPS)
-S, E = W.s, W.e
+
+
+def _shift(n):
+    """12-18 fix round: «near» times below were read off the first cut; the filler cut at
+    ~50 s took 0.47 s out and the look-away cut at ~82 s another 0.53 s."""
+    return n - (0.47 if n > 50.2 else 0) - (0.53 if n > 82.0 else 0)
+
+
+def S(w, n):
+    return W.s(w, _shift(n))
+
+
+def E(w, n):
+    return W.e(w, _shift(n))
 
 # ---- 2-3 word subtitle phrases ----------------------------------------------------------
 SHORT = set(u"в у з і й а та що на не я ти ми бо як до за це то або ось".split())
@@ -126,11 +138,13 @@ LOCK = u'<span class="emo">🔒</span>'
 
 EXTRA = u'''
     /* cover title: top band, above her head */
-    #ttl { position: absolute; left: 0; width: 1080px; top: 150px; text-align: center; color: #fff;
-           text-shadow: 0 4px 22px rgba(0,0,0,.30), 0 1px 3px rgba(0,0,0,.22); }
-    #ttl .t1 { font-family: "Google Sans"; font-weight: 700; font-size: 66px; line-height: 64px; }
-    #ttl .t2 { font-family: "ProductSans"; font-weight: 900; font-size: 118px; line-height: 108px;
-               letter-spacing: -0.015em; white-space: nowrap; }
+    /* her default cover look (12-18, grid screenshot): big bold white Google Sans, lines
+       almost touching, centred because the two lines are about equal */
+    #ttl { position: absolute; left: 0; width: 1080px; top: 175px; text-align: center; color: #fff;
+           font-family: "Google Sans"; font-weight: 700; font-size: 176px; line-height: 150px;
+           letter-spacing: -0.045em; white-space: nowrap;
+           text-shadow: 0 6px 40px rgba(20,12,12,.30), 0 2px 8px rgba(20,12,12,.22); }
+    #ttl .tl { display: block; }
     /* 2-3 word subtitles (batch-1217 look) */
     .sub { position: absolute; left: 30px; width: 1020px; top: 1410px; text-align: center; color: #fff;
            font-family: "Google Sans"; font-weight: 700; font-size: 64px; line-height: 80px; white-space: nowrap;
@@ -156,6 +170,16 @@ EXTRA = u'''
                   background: #7A1424; transform-origin: 0 50%; transform: scaleX(0); }
     .sync .dot { position: absolute; top: -9px; left: 0; width: 28px; height: 28px; border-radius: 50%;
                  background: #7A1424; box-shadow: 0 0 0 6px rgba(122,20,36,.15); }
+    /* follow card: her profile screenshot + fake IG button */
+    .fcard { width: 680px; padding: 20px; border-radius: 34px; background: #fff;
+             box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.16); }
+    .fbtn { position: relative; height: 64px; margin-top: 10px; }
+    .fb { position: absolute; inset: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+          font-size: 32px; font-weight: 700; }
+    .fb.on { background: #0095F6; color: #fff; }
+    .fb.off { background: #EFEFEF; color: #000; }
+    .tap { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+           border-radius: 50%; background: rgba(0,0,0,.35); }
     /* Vercel env vars */
     .env { width: 820px; padding: 26px 32px 30px; border-radius: 34px; background: #fff;
            box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.16); }
@@ -169,8 +193,8 @@ EXTRA = u'''
 
 # 1 · COVER TITLE ------------------------------------------------------------------------
 F.append(u'''        <div id="ttl" data-layout-allow-overlap>
-          <div class="t1 tl" data-layout-allow-overlap>свій власний</div>
-          <div class="t2 tl" data-layout-allow-overlap>трекер фінансів</div>
+          <div class="tl" data-layout-allow-overlap>трекер</div>
+          <div class="tl" data-layout-allow-overlap>фінансів</div>
         </div>''')
 js(u'  tl.fromTo("#ttl .tl", {autoAlpha: 0, y: 40, scale: 1.06}, {autoAlpha: 1, y: 0, scale: 1, duration: 0.34, '
    u'ease: "power3.out", stagger: 0.08}, 0.08);')
@@ -302,6 +326,21 @@ F.append(u'''        <div id="hr" class="chest hid"><div class="pc"><span class=
 js(u'  pop("#hr", %.3f);' % t_h)
 js(u'  sink("#hr", %.3f);' % (E(u"розбираєшся.", 116.42) + 0.15))
 g.sfx("pop", t_h)
+
+# 10 · FOLLOW: her profile screenshot at mic level, a fake Follow button clicked -> Following
+t_f = S(u"А", 123.46) - 0.1
+t_click = W.s(u"підпишись.", 124.2)
+F.append(u'''        <div id="fol" class="chest hid" style="top:1050px"><div class="fcard">
+          <img src="assets/profile.jpg" style="width:640px;display:block;border-radius:18px">
+          <div class="fbtn"><div class="fb on">Follow</div><div class="fb off">Following ⌄</div><div class="tap"></div></div>
+        </div></div>''')
+js(u'  gsap.set("#fol .off, #fol .tap", {autoAlpha: 0});')
+js(u'  pop("#fol", %.3f);' % t_f)
+js(u'  tl.fromTo("#fol .tap", {autoAlpha: .55, scale: .2}, X({autoAlpha: 0, scale: 1.6, duration: .45, ease: "power2.out"}), %.3f);' % t_click)
+js(u'  tl.fromTo("#fol .fbtn", {scale: 1}, X({scale: .94, duration: .08, yoyo: true, repeat: 1, ease: "power2.out"}), %.3f);' % t_click)
+js(u'  tl.set("#fol .on", {autoAlpha: 0}, %.3f); tl.set("#fol .off", {autoAlpha: 1}, %.3f);' % (t_click + 0.08, t_click + 0.08))
+g.sfx("pop", t_f)
+g.sfx("click", t_click)
 
 # ---- subtitles --------------------------------------------------------------------------
 for i, (a, b, t) in enumerate(SUBS):
