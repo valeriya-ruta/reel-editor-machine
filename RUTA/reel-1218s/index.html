@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <title>Reel 1218 — showcase</title>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/rough-4.6.6.js"></script>
+    <style>
+    @font-face { font-family: "Google Sans"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/GoogleSans-400.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 500; font-display: block;
+                 src: url("assets/fonts/GoogleSans-500.ttf") format("truetype"); }
+    @font-face { font-family: "Google Sans"; font-weight: 700; font-display: block;
+                 src: url("assets/fonts/GoogleSans-700.ttf") format("truetype"); }
+    @font-face { font-family: "ProductSans"; font-weight: 900; font-display: block;
+                 src: url("assets/fonts/ProductSans-Black.woff") format("woff"); }
+    @font-face { font-family: "Pangolin"; font-weight: 400; font-display: block;
+                 src: url("assets/fonts/Pangolin.ttf") format("truetype"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+            background: #fff; font-family: "Google Sans", system-ui, sans-serif;
+            color: #241919;
+            --primary: #7A1424; --on-surface: #241919; --on-surface-var: #574142;
+            --outline-var: #DEBFBF; --container-low: #FFF0F0; --chip: #FFF8F7; }
+    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             object-fit: cover; }
+    .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+         pointer-events: none; }
+    .hid { opacity: 0; visibility: hidden; }
+
+    /* §00.3.1 above me */
+    .card { position: absolute; background: #FFFFFF; border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10);
+            padding: 36px 40px; }
+    .card .lbl { display: block; font-weight: 500; font-size: 28px;
+                 color: var(--on-surface-var); margin-bottom: 20px; }
+    .card .ttl { display: block; font-weight: 700; font-size: 56px; line-height: 1.08;
+                 letter-spacing: -0.02em; color: var(--on-surface); }
+    .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+    .chip { display: inline-flex; align-items: center; gap: 12px;
+            border: 2px solid var(--outline-var); border-radius: 16px;
+            padding: 14px 24px; font-weight: 500; font-size: 36px;
+            color: var(--on-surface); background: var(--chip); }
+    .chip i { width: 16px; height: 16px; border-radius: 50%; background: var(--primary);
+              display: inline-block; flex: none; }
+    .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.on i { background: #fff; }
+    .pill { position: absolute; display: inline-flex; align-items: center; gap: 16px;
+            background: var(--primary); color: #fff; border-radius: 999px;
+            padding: 30px 54px; font-weight: 500; font-size: 46px; white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(36,25,25,.12), 0 10px 30px rgba(122,20,36,.22); }
+    .pill.light { background: #fff; color: var(--on-surface);
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.10); }
+    .num { font-weight: 700; letter-spacing: -0.04em; color: var(--primary); line-height: 1; }
+    .row { display: flex; align-items: center; gap: 18px; }
+    .check { width: 44px; height: 44px; border-radius: 12px; flex: none;
+             border: 3px solid var(--outline-var); background: #fff; position: relative; }
+    .check.on { background: var(--primary); border-color: var(--primary); }
+    .check.on::after { content: ""; position: absolute; left: 13px; top: 5px; width: 11px;
+                       height: 22px; border: solid #fff; border-width: 0 5px 5px 0;
+                       transform: rotate(45deg); }
+    .line { display: block; height: 18px; border-radius: 9px; background: #EFE3E3; }
+    .logo { width: 64px; height: 64px; flex: none; }
+    .logo path { fill: var(--primary); }
+    .mark { display: block; }
+    .mark path { fill: currentColor; }
+
+    /* glass (her review of 61): frosted white over her footage, a hairline rim */
+    .glass { position: absolute; border-radius: 36px; background: rgba(255,255,255,.62);
+             -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.45),
+                         0 12px 36px rgba(36,25,25,.16); }
+    /* shuffle slot: one item at a time, centred above her head */
+    /* her note: a plain white card, no glass around it */
+    .shuf { position: absolute; left: 0; right: 0; margin: auto; width: max-content; top: 340px;
+            transform-origin: 50% 100%; }
+    .shuf .chip { font-size: 40px; padding: 16px 28px; background: #fff; border-color: #fff;
+                  box-shadow: 0 1px 3px rgba(36,25,25,.10), 0 10px 30px rgba(36,25,25,.14); }
+
+    /* §00.3.2 behind me */
+    .big { position: absolute; left: 0; width: 1080px; text-align: center;
+           font-weight: 700; line-height: 0.9; letter-spacing: -0.04em;
+           /* white, her call 2026-10-21: the red read badly over the room */
+           color: #FFFFFF; white-space: nowrap;
+           text-shadow: 0 6px 40px rgba(20,12,12,.30), 0 2px 8px rgba(20,12,12,.22); }
+
+    /* §00.3.3 half screen. Its parked position (up, off frame) is set from JS
+       with gsap.set: a CSS translate here would be parsed by GSAP as a px offset
+       and then stacked under yPercent, and the panel stalls a quarter of the
+       way in (reel 41's first snapshot). Same for #cover. */
+    #panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1240px;
+             background: #FFFFFF; }
+    /* §00.3.4 full screen */
+    #cover { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+             background: #FFFFFF; }
+
+    /* §00.5 sketches */
+    .sk { position: absolute; left: 0; top: 0; overflow: visible; }
+    .sk text, .hand { font-family: "Pangolin", cursive; fill: #1E1E1E; color: #1E1E1E; }
+    #front .sk { filter: drop-shadow(0 3px 10px rgba(20,12,12,.22)); }
+    .hand { position: absolute; white-space: nowrap; }
+
+    /* captions — exactly as before §00 (her call 2026-10-21, over the boxed
+       phrases of the spec): kit.py's rail, word by word, upper case */
+    #scrim { position: absolute; left: 20px; top: 1247px; width: 1040px; height: 450px;
+             background-image: url("assets/underlay.png"); background-size: 100% 100%;
+             background-repeat: no-repeat; opacity: 0; visibility: hidden; pointer-events: none; }
+    .wc { position: absolute; left: 0; width: 1080px; top: 1413px; height: 118px;
+          line-height: 118px; text-align: center; color: #fff;
+          font-family: "ProductSans", system-ui, sans-serif; font-size: 90px; font-weight: 900;
+          letter-spacing: -0.015em; white-space: nowrap; opacity: 0; visibility: hidden; }
+    .wc.inv { color: #241919; }
+    /* §00.2 boxed phrase captions (spec; not in use — see .wc) */
+    #caps { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+            pointer-events: none; }
+    .cap { position: absolute; left: 0; width: 1080px; display: flex;
+           justify-content: center; opacity: 0; visibility: hidden; }
+    .cap .box { display: inline-block; max-width: 720px; text-align: center;
+                background: rgba(255,255,255,.94); border-radius: 28px; padding: 16px 30px;
+                font-weight: 500; font-size: 54px; line-height: 1.25; letter-spacing: -0.01em;
+                color: #241919; box-shadow: 0 2px 10px rgba(36,25,25,.10);
+                text-wrap: balance; }
+    .cap .k { position: relative; display: inline-block; padding: 0 .32em; }
+    .cap .kb { position: absolute; inset: 0; border-radius: 999px; background: #7A1424;
+               opacity: 0; }
+    .cap .kt { position: relative; }
+
+    @font-face { font-family: "Playfair"; font-weight: 400 900; font-style: normal; font-display: block; src: url("assets/fonts/PlayfairDisplayVF.ttf") format("truetype"); }
+    @font-face { font-family: "Playfair"; font-weight: 400 900; font-style: italic; font-display: block; src: url("assets/fonts/PlayfairDisplay-ItalicVF.ttf") format("truetype"); }
+    @font-face { font-family: "Cormorant"; font-weight: 300 700; font-style: normal; font-display: block; src: url("assets/fonts/CormorantGaramondVF.ttf") format("truetype"); }
+    @font-face { font-family: "Cormorant"; font-weight: 300 700; font-style: italic; font-display: block; src: url("assets/fonts/CormorantGaramond-ItalicVF.ttf") format("truetype"); }
+    @font-face { font-family: "Nunito"; font-weight: 200 1000; font-style: normal; font-display: block; src: url("assets/fonts/NunitoVF.ttf") format("truetype"); }
+    @font-face { font-family: "Caveat"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/CaveatVF.ttf") format("truetype"); }
+    @font-face { font-family: "JBMono"; font-weight: 100 800; font-style: normal; font-display: block; src: url("assets/fonts/JetBrainsMonoVF.ttf") format("truetype"); }
+    @font-face { font-family: "PressStart"; font-weight: 400; font-style: normal; font-display: block; src: url("assets/fonts/PressStart2P-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Amatic"; font-display: block; src: url("assets/fonts/AmaticSC-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "BadScript"; font-display: block; src: url("assets/fonts/BadScript-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Comfortaa"; font-display: block; src: url("assets/fonts/ComfortaaVF.ttf") format("truetype"); }
+    @font-face { font-family: "KellySlab"; font-display: block; src: url("assets/fonts/KellySlab-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Lobster"; font-display: block; src: url("assets/fonts/Lobster-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Marck"; font-display: block; src: url("assets/fonts/MarckScript-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "MontAlt"; font-display: block; src: url("assets/fonts/MontserratAlternates-Black.ttf") format("truetype"); }
+    @font-face { font-family: "Neucha"; font-display: block; src: url("assets/fonts/Neucha.ttf") format("truetype"); }
+    @font-face { font-family: "Oswald"; font-display: block; src: url("assets/fonts/OswaldVF.ttf") format("truetype"); }
+    @font-face { font-family: "PTMono"; font-display: block; src: url("assets/fonts/PTM55FT.ttf") format("truetype"); }
+    @font-face { font-family: "Pacifico"; font-display: block; src: url("assets/fonts/Pacifico-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Beastly"; font-display: block; src: url("assets/fonts/RubikBeastly-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Glitch"; font-display: block; src: url("assets/fonts/RubikGlitch-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "RubikMono"; font-display: block; src: url("assets/fonts/RubikMonoOne-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Ruslan"; font-display: block; src: url("assets/fonts/RuslanDisplay-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Russo"; font-display: block; src: url("assets/fonts/RussoOne-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Tinos"; font-display: block; src: url("assets/fonts/Tinos-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "Unbounded"; font-display: block; src: url("assets/fonts/UnboundedVF.ttf") format("truetype"); }
+    @font-face { font-family: "Yeseva"; font-display: block; src: url("assets/fonts/YesevaOne-Regular.ttf") format("truetype"); }
+    /* ---- 0 · Claude Code's pixel guy (her refs: the orange crab with two tall eyes) */
+    #spr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+    #crab { position: absolute; left: -130px; top: -176px; width: 260px; height: 176px;
+            transform-origin: 50% 100%; filter: drop-shadow(0 8px 14px rgba(20,12,12,.28)); }
+    #crab rect { shape-rendering: crispEdges; }
+    #hi { position: absolute; left: -10px; top: -300px; padding: 22px 26px 18px; background: #fff;
+          border-radius: 6px; font-family: "PressStart"; font-size: 34px; color: #1E1E1E;
+          white-space: nowrap; transform-origin: 20% 100%;
+          box-shadow: 0 0 0 5px #1E1E1E, 0 10px 24px rgba(20,12,12,.22); }
+    #hi::after { content: ""; position: absolute; left: 26px; bottom: -22px; width: 22px; height: 22px;
+                 background: #fff; box-shadow: 5px 5px 0 0 #1E1E1E; transform: rotate(45deg) translate(-6px,-6px); }
+    #hi b { font-weight: 400; display: inline-block; }
+    #hi b.cur { width: 18px; height: 34px; background: #D97757; vertical-align: -4px; margin-left: 6px; }
+
+    /* ---- custom caption layers (normal captions are blacked out under them) */
+    .cc { position: absolute; left: 0; width: 1080px; text-align: center; color: #fff;
+          opacity: 0; visibility: hidden; }
+    .cc .w { display: inline-block; }
+    /* style A — her ref 1: tall cream serif, soft glow (photos dropped, her note) */
+    .sa { font-family: "Playfair"; color: #F4E7B8; line-height: .92; letter-spacing: -.02em;
+          text-shadow: 0 4px 30px rgba(30,20,10,.45), 0 1px 3px rgba(30,20,10,.35); }
+    .sa .sm { font-size: 92px; font-weight: 500; }
+    .sa .bg { font-size: 150px; font-weight: 600; font-style: italic; }
+    /* style B — her ref 2: thin serif lines + one huge italic */
+    .sb { font-family: "Cormorant"; color: #fff; line-height: .95;
+          text-shadow: 0 2px 18px rgba(20,12,12,.40); }
+    .sb .sm { font-size: 76px; font-weight: 500; }
+    .sb .bg { font-size: 138px; font-weight: 500; font-style: italic; letter-spacing: -.02em; }
+    /* style C — her ref 3: handwriting line + heavy rounded sans */
+    .sc { color: #fff; text-shadow: 0 3px 16px rgba(20,12,12,.38); }
+    .sc .hw { font-family: "Caveat"; font-size: 96px; font-weight: 600; display: block; line-height: 1; }
+    .sc .hv { font-family: "Nunito"; font-size: 128px; font-weight: 1000; letter-spacing: -.02em;
+              display: block; line-height: 1.05; }
+    /* «субтитри тут» where she points */
+    .tut { position: absolute; font-family: "ProductSans"; font-weight: 900; font-size: 58px; color: #fff;
+           white-space: nowrap; text-transform: uppercase; opacity: 0; visibility: hidden;
+           text-shadow: 0 4px 22px rgba(20,12,12,.45); transform: translate(-50%, -50%); }
+    /* the font flicker */
+    .fl { font-size: 104px; line-height: 1.18; text-shadow: 0 4px 22px rgba(20,12,12,.40); }
+    .fl .w { margin: 0 .16em; }
+    .fl .l { display: inline-block; }
+    /* word / all / typing */
+    .wd { font-family: "ProductSans"; font-weight: 900; font-size: 84px; text-transform: uppercase;
+          line-height: 1.12; text-shadow: 0 4px 22px rgba(20,12,12,.40); }
+    .wd .w { margin: 0 .12em; }
+    .ty { font-family: "JBMono"; font-weight: 700; font-size: 70px; text-align: left; left: 90px; width: 900px;
+          line-height: 1.2; color: #fff; text-shadow: 0 3px 16px rgba(20,12,12,.45); }
+    .ty .k { display: none; }
+    .ty i { display: inline-block; width: .55em; height: 1em; background: #D97757; vertical-align: -.12em; }
+
+    /* the wall of her reels, behind her */
+    #wall { position: absolute; left: -140px; top: -260px; width: 1360px; height: 2300px;
+            transform: rotate(-7deg); display: grid; grid-template-columns: repeat(5, 248px);
+            gap: 22px; align-content: start; opacity: 0; visibility: hidden; }
+    #wall .t { width: 248px; height: 440px; border-radius: 20px; overflow: hidden;
+               box-shadow: 0 10px 30px rgba(20,12,12,.30); opacity: 0; }
+    #wall .t img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #wallsh { position: absolute; inset: 0; background: rgba(20,12,12,.32); opacity: 0; visibility: hidden; }
+
+    /* half-screen scheme labels */
+    .pl { position: absolute; font-family: "Pangolin"; color: #1E1E1E; font-size: 50px; white-space: nowrap;
+          transform: translate(-50%, -50%); }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0"
+         data-width="1080" data-height="1920" data-duration="58.183" data-fps="30">
+
+      <video id="vid" class="plate" src="assets/base.mp4"
+             data-start="0" data-duration="58.183" data-media-start="0"
+             muted playsinline></video>
+      <div id="behind" class="L">
+        <div id="wallsh"></div>
+        <div id="wall"><div class="t"><img src="assets/wall/24-reel-cover-ai-agent-277-views.jpg"></div><div class="t"><img src="assets/wall/25-reel-cover-crm-471-views.jpg"></div><div class="t"><img src="assets/wall/26-reel-cover-claude-551-views.jpg"></div><div class="t"><img src="assets/wall/27-reel-cover-agents-24-7-353-views.jpg"></div><div class="t"><img src="assets/wall/28-reel-cover-claude-chinese-418-views.jpg"></div><div class="t"><img src="assets/wall/r74.jpg"></div><div class="t"><img src="assets/wall/r75.jpg"></div><div class="t"><img src="assets/wall/r76.jpg"></div><div class="t"><img src="assets/wall/r77.jpg"></div><div class="t"><img src="assets/wall/r79.jpg"></div><div class="t"><img src="assets/wall/r80.jpg"></div><div class="t"><img src="assets/wall/r81.jpg"></div><div class="t"><img src="assets/wall/r82.jpg"></div><div class="t"><img src="assets/wall/r84.jpg"></div><div class="t"><img src="assets/wall/r85.jpg"></div><div class="t"><img src="assets/wall/r86.jpg"></div><div class="t"><img src="assets/wall/r87.jpg"></div><div class="t"><img src="assets/wall/r88.jpg"></div><div class="t"><img src="assets/wall/r91.jpg"></div><div class="t"><img src="assets/wall/r92.jpg"></div><div class="t"><img src="assets/wall/r93.jpg"></div><div class="t"><img src="assets/wall/24-reel-cover-ai-agent-277-views.jpg"></div><div class="t"><img src="assets/wall/25-reel-cover-crm-471-views.jpg"></div><div class="t"><img src="assets/wall/26-reel-cover-claude-551-views.jpg"></div><div class="t"><img src="assets/wall/27-reel-cover-agents-24-7-353-views.jpg"></div></div>
+        <div id="bw1" class="big hid" data-layout-allow-occlusion style="top:420px; font-size:150px">нелімітовані</div>
+      </div>
+      <div id="panel">
+<svg class="sk" id="skP" data-layout-allow-occlusion width="1080" height="1240" viewBox="0 0 1080 1240"></svg>
+      </div>
+      <video id="matte-half" class="plate matte" src="assets/mattes/half.webm"
+             data-start="39.500" data-duration="5.033" data-media-start="0"
+             muted playsinline></video>
+      <video id="matte-wall" class="plate matte" src="assets/mattes/wall.webm"
+             data-start="44.400" data-duration="10.300" data-media-start="0"
+             muted playsinline></video>
+      <div id="front" class="L">
+        <div id="spr">
+          <svg id="crab" viewBox="0 0 14 9.5" preserveAspectRatio="xMidYMax meet"><rect x="2" y="0" width="10" height="6" fill="#D97757"/><rect x="0" y="2" width="2" height="2" fill="#D97757"/><rect x="3" y="6" width="1" height="3" fill="#D97757"/><rect x="5" y="6" width="1" height="3" fill="#D97757"/><rect x="8" y="6" width="1" height="3" fill="#D97757"/><rect x="10" y="6" width="1" height="3" fill="#D97757"/><rect x="4" y="1" width="1" height="2" fill="#1E1E1E"/><rect x="9" y="1" width="1" height="2" fill="#1E1E1E"/>
+            <rect id="arm" x="12" y="2" width="2" height="2" fill="#D97757"/></svg>
+          <div id="hi"><b id="h1">h</b><b id="h2">i</b><b id="h3">!</b><b class="cur" id="hcur"></b></div>
+        </div>
+        <div id="cc1" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="7.173">Ось</span> <span class="w " data-t="7.433">зараз</span></div><div class="bg"><span class="w " data-t="7.573">буде</span> <span class="w " data-t="7.793">перший.</span></div></div>
+        <div id="cc2" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="8.380">Це</span> <span class="w " data-t="8.680">один</span></div><div class="bg"><span class="w " data-t="9.020">формат</span> <span class="w " data-t="9.440">субтитрів.</span></div></div>
+        <div id="cc3" class="cc sb" style="top:70px"><div class="sm"><span class="w " data-t="9.960">Клод</span> <span class="w " data-t="10.280">може</span> <span class="w " data-t="10.540">робити</span></div><div class="bg"><span class="w " data-t="10.960">будь-який</span> <span class="w " data-t="11.520">формат</span></div><div class="sm"><span class="w " data-t="12.100">субтитрів,</span></div></div>
+        <div id="cc4" class="cc sc" style="top:1230px"><span class="hw"><span class="w " data-t="12.780">будь-який</span></span><span class="hv" id="kolir"><span class="w " data-t="13.180">колір,</span></span></div>
+        <div id="cc5" class="cc sc" style="top:1230px"><span class="hw"><span class="w " data-t="13.540">будь-який</span></span><span class="hv" id="dyz"><span class="w " data-t="13.900">дизайн.</span></span></div>
+        <div id="tut0" class="tut" style="left:330px; top:1650px">субтитри тут</div>
+        <div id="tut1" class="tut" style="left:820px; top:440px">субтитри тут</div>
+        <div id="tut2" class="tut" style="left:255px; top:440px">субтитри тут</div>
+        <div id="cc6" class="cc fl" style="top:1120px"><div><span class="w" data-t="25.480"><span class="l">М</span><span class="l">о</span><span class="l">ж</span><span class="l">н</span><span class="l">а</span></span> <span class="w" data-t="25.740"><span class="l">ї</span><span class="l">х</span></span> <span class="w" data-t="25.920"><span class="l">р</span><span class="l">о</span><span class="l">б</span><span class="l">и</span><span class="l">т</span><span class="l">и</span></span></div><div><span class="w" data-t="26.300"><span class="l">в</span></span> <span class="w" data-t="26.500"><span class="l">б</span><span class="l">у</span><span class="l">д</span><span class="l">ь</span><span class="l">-</span><span class="l">я</span><span class="l">к</span><span class="l">о</span><span class="l">м</span><span class="l">у</span></span> <span class="w" data-t="26.940"><span class="l">ш</span><span class="l">р</span><span class="l">и</span><span class="l">ф</span><span class="l">т</span><span class="l">і</span><span class="l">,</span></span></div><div><span class="w" data-t="27.900"><span class="l">в</span></span> <span class="w" data-t="28.040"><span class="l">б</span><span class="l">у</span><span class="l">д</span><span class="l">ь</span><span class="l">-</span><span class="l">я</span><span class="l">к</span><span class="l">о</span><span class="l">м</span><span class="l">у</span></span> <span class="w" data-t="28.660"><span class="l">к</span><span class="l">о</span><span class="l">л</span><span class="l">ь</span><span class="l">о</span><span class="l">р</span><span class="l">і</span><span class="l">.</span></span></div></div>
+        <div id="cc7" class="cc wd" style="top:1300px"><span class="w " data-t="29.840">Вони</span> <span class="w " data-t="30.100">можуть</span> <span class="w " data-t="30.740">з'являтися</span> <span class="w " data-t="31.360">просто</span> <span class="w " data-t="31.620">по</span> <span class="w " data-t="31.840">слова,</span></div>
+        <div id="cc8" class="cc wd" style="top:1300px"><span class="w">можуть</span> <span class="w">з'являтися</span> <span class="w">повністю</span> <span class="w">всі,</span></div>
+        <div id="cc9" class="cc ty" style="top:1300px"><span style="white-space:nowrap"><span class="k">м</span><span class="k">о</span><span class="k">ж</span><span class="k">у</span><span class="k">т</span><span class="k">ь</span></span> <span style="white-space:nowrap"><span class="k">р</span><span class="k">о</span><span class="k">б</span><span class="k">и</span><span class="k">т</span><span class="k">и</span><span class="k">с</span><span class="k">я</span></span> <span style="white-space:nowrap"><span class="k">я</span><span class="k">к</span></span> <span style="white-space:nowrap"><span class="k">д</span><span class="k">р</span><span class="k">у</span><span class="k">к</span><span class="k">у</span><span class="k">в</span><span class="k">а</span><span class="k">т</span><span class="k">и</span><span class="k">с</span><span class="k">я</span><span class="k">.</span></span><i id="tcur"></i></div>
+        <div id="cc10" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="43.333">А</span> <span class="w " data-t="43.513">ще</span></div><div class="bg"><span class="w " data-t="43.613">я</span> <span class="w " data-t="43.753">люблю,</span></div></div>
+        <div id="cc11" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="44.173">коли</span> <span class="w " data-t="44.293">у</span> <span class="w " data-t="44.353">мене</span></div><div class="bg"><span class="w " data-t="44.733">за</span> <span class="w " data-t="44.913">спиною</span></div></div>
+        <div id="cc12" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="45.773">багато-багато</span></div><div class="bg"><span class="w " data-t="46.533">елементів,</span></div></div>
+        <div id="cc13" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="47.133">які</span> <span class="w " data-t="47.293">показують,</span></div><div class="bg"><span class="w " data-t="47.713">наприклад,</span></div></div>
+        <div id="cc14" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="48.293">каруселі</span> <span class="w " data-t="48.773">або</span></div><div class="bg"><span class="w " data-t="48.973">пости,</span></div></div>
+        <div id="cc15" class="cc sa" style="top:1180px"><div class="sm"><span class="w " data-t="49.253">або</span> <span class="w " data-t="49.473">ще</span></div><div class="bg"><span class="w " data-t="49.653">щось.</span></div></div>
+        <div id="ct1" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
+             font-size:52px; padding:30px 60px">Напиши мені в директ</div>
+        <div id="ct2" class="pill hid" style="left:0; right:0; margin:auto; width:max-content; top:1404px;
+             font-size:52px; padding:30px 60px">Записуйся на консультацію</div>
+      </div>
+      <div id="cover">
+
+      </div>
+      <div id="scrim"></div>
+      <div id="caps">
+      <div class="wc" id="w0">ПРИВІТ,</div>
+      <div class="wc" id="w1">ІРА.</div>
+      <div class="wc" id="w2">Я</div>
+      <div class="wc" id="w3">ЗНАЮ,</div>
+      <div class="wc" id="w4">ЩО</div>
+      <div class="wc" id="w5">ТИ</div>
+      <div class="wc" id="w6">НАПИСАЛА</div>
+      <div class="wc" id="w7">МЕНІ</div>
+      <div class="wc" id="w8">В ДИРЕКТ</div>
+      <div class="wc" id="w9">З'ЯВЛЯТИСЯ</div>
+      <div class="wc" id="w10">ПИТАННЯМ,</div>
+      <div class="wc" id="w11">ЧИ</div>
+      <div class="wc" id="w12">МОЖНА</div>
+      <div class="wc" id="w13">ЗРОБИТИ,</div>
+      <div class="wc" id="w14">ЩОБ</div>
+      <div class="wc" id="w15">КЛОД</div>
+      <div class="wc" id="w16">РОБИВ</div>
+      <div class="wc" id="w17">БУДЬ-ЯКИЙ</div>
+      <div class="wc" id="w18">МОНТАЖ,</div>
+      <div class="wc" id="w19">ТИ</div>
+      <div class="wc" id="w20">МЕНІ</div>
+      <div class="wc" id="w21">СКИНУЛА</div>
+      <div class="wc" id="w22">ТРИ</div>
+      <div class="wc" id="w23">РЕФЕРЕНСИ,</div>
+      <div class="wc" id="w42">ВІН</div>
+      <div class="wc" id="w43">МОЖЕ</div>
+      <div class="wc" id="w44">РОБИТИ</div>
+      <div class="wc" id="w45">КОЛЬОРОКОРЕКЦІЮ.</div>
+      <div class="wc" id="w46">НАПРИКЛАД,</div>
+      <div class="wc" id="w47">ЗАРАЗ</div>
+      <div class="wc" id="w48">Я</div>
+      <div class="wc" id="w49">ЗРОБЛЮ</div>
+      <div class="wc" id="w50">СВОЄ</div>
+      <div class="wc" id="w51">ВІДЕО</div>
+      <div class="wc" id="w52">ТРОШЕЧКИ</div>
+      <div class="wc" id="w53">БІЛЬШ</div>
+      <div class="wc" id="w54">ТАКИМ</div>
+      <div class="wc" id="w55">ТЕПЛИМ,</div>
+      <div class="wc" id="w56">А</div>
+      <div class="wc" id="w57">ЗАРАЗ</div>
+      <div class="wc" id="w58">Я</div>
+      <div class="wc" id="w59">ПОВЕРНУ</div>
+      <div class="wc" id="w60">ДО</div>
+      <div class="wc" id="w61">СВОГО</div>
+      <div class="wc" id="w62">ТИПОВОГО</div>
+      <div class="wc" id="w63">ХОЛОДНОГО.</div>
+      <div class="wc" id="w64">МОЖНА</div>
+      <div class="wc" id="w65">РОБИТИ</div>
+      <div class="wc" id="w95">НАПРИКЛАД,</div>
+      <div class="wc" id="w96">Я</div>
+      <div class="wc" id="w97">ЛЮБЛЮ,</div>
+      <div class="wc" id="w98">КОЛИ</div>
+      <div class="wc" id="w99">МОЄ</div>
+      <div class="wc" id="w100">ВІДЕО</div>
+      <div class="wc" id="w101">СПУСКАЄТЬСЯ,</div>
+      <div class="wc inv" id="w102" style="top:720px">І</div>
+      <div class="wc inv" id="w103" style="top:720px">ТУТ</div>
+      <div class="wc inv" id="w104" style="top:720px">ЗВЕРХУ</div>
+      <div class="wc inv" id="w105" style="top:720px">В</div>
+      <div class="wc inv" id="w106" style="top:720px">МЕНЕ</div>
+      <div class="wc inv" id="w107" style="top:720px">Є</div>
+      <div class="wc inv" id="w108" style="top:720px">ЯКІСЬ</div>
+      <div class="wc inv" id="w109" style="top:720px">СХЕМКИ</div>
+      <div class="wc inv" id="w110" style="top:720px">АБО</div>
+      <div class="wc inv" id="w111" style="top:720px">ПОЯСНЕННЯ.</div>
+      <div class="wc" id="w132">КОРОТШЕ,</div>
+      <div class="wc" id="w133">МОЖЛИВОСТІ</div>
+      <div class="wc" id="w134">МОНТАЖУ</div>
+      <div class="wc" id="w135">З'ЯВЛЯТИСЯ</div>
+      <div class="wc" id="w136">КЛОДОМ</div>
+      <div class="wc" id="w137">АБСОЛЮТНО</div>
+      </div>
+
+      <audio id="vo" src="assets/base.mp4"
+             data-start="0" data-duration="58.183" data-media-start="0"></audio>
+    </div>
+
+    <script>
+      function build() {
+        var tl = gsap.timeline({paused: true});
+
+  function bez(x1, y1, x2, y2) {
+    function a(p1, p2) { return 1 - 3 * p2 + 3 * p1; }
+    function b(p1, p2) { return 3 * p2 - 6 * p1; }
+    function c(p1) { return 3 * p1; }
+    function at(t, p1, p2) { return ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t; }
+    function slope(t, p1, p2) { return 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1); }
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var t = x;
+      for (var i = 0; i < 8; i++) {
+        var s = slope(t, x1, x2); if (Math.abs(s) < 1e-6) break;
+        t -= (at(t, x1, x2) - x) / s;
+      }
+      t = Math.min(1, Math.max(0, t));
+      return at(t, y1, y2);
+    };
+  }
+  var POP = bez(.34, 1.56, .64, 1), RISE = bez(.2, .9, .25, 1), SLIDE = bez(.65, 0, .25, 1);
+  var PUSH = "#vid, .matte";
+  gsap.set("#panel", {yPercent: -101}); gsap.set("#cover", {yPercent: 101});
+  var NO = {immediateRender: false};
+  function X(o) { for (var k in NO) o[k] = NO[k]; return o; }
+
+  // arrivals (§00.7): pops 0.5-0.6 s, rise-ins 0.7 s; exits quicker, easing in
+  function pop(sel, t, d) {
+    tl.fromTo(sel, {autoAlpha: 0, scale: .6}, X({autoAlpha: 1, scale: 1, duration: d || .55, ease: POP}), t);
+  }
+  function rise(sel, t, dy) {
+    tl.fromTo(sel, {autoAlpha: 0, y: dy || 60}, X({autoAlpha: 1, y: 0, duration: .7, ease: RISE}), t);
+  }
+  function fadein(sel, t, d) { tl.fromTo(sel, {autoAlpha: 0}, X({autoAlpha: 1, duration: d || .4}), t); }
+  function out(sel, t) { tl.to(sel, {autoAlpha: 0, scale: .9, duration: .3, ease: "power2.in"}, t); }
+  function sink(sel, t) { tl.to(sel, {autoAlpha: 0, y: 40, duration: .35, ease: "power2.in"}, t); }
+
+  // shuffle (her idea on reel 61, 2026-11-23): a list through ONE slot, like
+  // cards — each item rises in from below on its word, the last one leaves
+  // upward as the next arrives. sels: ["#a", "#b", ...], times: their words,
+  // end: when the last one goes. Markup: '<div id="a" class="shuf hid">
+  // <span class="chip"><i></i>…</span></div>' (any element works).
+  function shuffle(sels, times, end) {
+    sels.forEach(function (sel, i) {
+      tl.fromTo(sel, {autoAlpha: 0, y: 90, scale: .92, rotationX: -35},
+                X({autoAlpha: 1, y: 0, scale: 1, rotationX: 0, duration: .55, ease: "back.out(1.4)"}), times[i]);
+      var out = i + 1 < sels.length ? times[i + 1] : end;
+      tl.to(sel, {autoAlpha: 0, y: -80, scale: .92, rotationX: 35, duration: .4, ease: "power2.in"}, out - .05);
+    });
+  }
+
+  // §00.3.3 half screen: the panel comes down as the video goes down
+  function half(t0, t1) {
+    tl.fromTo("#panel", {yPercent: -101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.fromTo(PUSH, {y: 0}, X({y: 330, duration: .85, ease: SLIDE}), t0);
+    tl.to("#panel", {yPercent: -101, duration: .85, ease: SLIDE}, t1);
+    tl.to(PUSH, {y: 0, duration: .85, ease: SLIDE}, t1);
+  }
+  // §00.3.4 full screen: white up from the bottom over everything
+  function full(t0, t1) {
+    tl.fromTo("#cover", {yPercent: 101}, X({yPercent: 0, duration: .85, ease: SLIDE}), t0);
+    tl.to("#cover", {yPercent: 101, duration: .85, ease: SLIDE}, t1);
+  }
+
+  // ---- §00.5 Excalidraw sketches (rough.js), drawn on stroke by stroke ----
+  // roughness 1 ≈ Excalidraw's own default — 2.4 was "too sloppy" (her review of 41)
+  var SKO = {roughness: 1.0, bowing: 1.0, strokeWidth: 4.5, stroke: "#1E1E1E",
+             disableMultiStroke: false, preserveVertices: false};
+  var HACH = {fill: "#F2C7CA", fillStyle: "hachure", hachureGap: 16, hachureAngle: -41,
+              fillWeight: 2.5};
+  var _ink = "#1E1E1E";
+  function opt(o, seed) { var r = {}; for (var k in SKO) r[k] = SKO[k]; r.stroke = _ink;
+    for (var k2 in (o || {})) r[k2] = o[k2]; r.seed = seed; return r; }
+  function hatch(o) { var r = {}; for (var k in HACH) r[k] = HACH[k];
+    for (var k2 in (o || {})) r[k2] = o[k2]; return r; }
+  function rrectD(x, y, w, h, r) {
+    return "M" + (x + r) + " " + y + " H" + (x + w - r) + " A" + r + " " + r + " 0 0 1 " + (x + w) + " " + (y + r) +
+           " V" + (y + h - r) + " A" + r + " " + r + " 0 0 1 " + (x + w - r) + " " + (y + h) +
+           " H" + (x + r) + " A" + r + " " + r + " 0 0 1 " + x + " " + (y + h - r) +
+           " V" + (y + r) + " A" + r + " " + r + " 0 0 1 " + (x + r) + " " + y + " Z";
+  }
+  var SK = {};
+  // a sketch is a named group of rough shapes inside one <svg class="sk">
+  function sketch(name, svgId) {
+    var svg = document.getElementById(svgId);
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("id", "sk-" + name); svg.appendChild(g);
+    // Over her footage (her review of 41, "not passing even AA"): a thin line
+    // of any one colour fails against her light room — white included. So
+    // over the footage closed shapes are solid white stickers with the dark
+    // Excalidraw outline, and open strokes and free labels are dark ink with a
+    // thick white halo, which reads on light and dark ground alike. On the
+    // white panel and cover nothing changes. Explicit colours win.
+    var foot = !!(svg.closest && svg.closest("#front"));
+    SK[name] = {g: g, rc: rough.svg(svg), shapes: [], foot: foot, boxes: [], ink: "#1E1E1E"};
+    return SK[name];
+  }
+  function _add(s, node, kind, o) {   // o.halo === false: a stroke over a white card / pill (a strike-through) needs none
+    s.g.appendChild(node);
+    var paths = [].slice.call(node.querySelectorAll ? node.querySelectorAll("path") : []);
+    if (node.tagName === "path") paths = [node];
+    paths.forEach(function (p) {
+      var f = p.getAttribute("fill");
+      if (f && f !== "none") { p.style.opacity = 0; p.dataset.fill = "1"; return; }  // a solid fill fades in
+      var L = 0; try { L = p.getTotalLength(); } catch (e) {}
+      if (s.foot && !(o && o.halo === false)) {   // the white halo under a stroke over the footage
+        var h = p.cloneNode(false);
+        h.setAttribute("stroke", "#FFFFFF");
+        h.setAttribute("stroke-width", (parseFloat(p.getAttribute("stroke-width")) || 4.5) + 8);
+        p.parentNode.insertBefore(h, p);
+        p._halo = h;
+      }
+      [p, p._halo].forEach(function (q) { if (!q) return;
+        q.style.strokeDasharray = L + " " + (L + 2); q.style.strokeDashoffset = L + 1;
+        q.style.strokeLinecap = "round"; q.style.strokeLinejoin = "round"; });
+    });
+    s.shapes.push({paths: paths, kind: kind || "stroke"});
+  }
+  // a closed shape over the footage: solid white with a dark outline (see sketch())
+  function _closed(s, oo, o, x, y, w, h) {
+    if (s.foot && !(o && o.fill === false)) {
+      oo.fill = "#FFFFFF"; oo.fillStyle = "solid";
+      if (!(o && o.stroke)) oo.stroke = "#1E1E1E";
+      s.boxes.push([x, y, x + w, y + h]);
+    }
+    return oo;
+  }
+  function box(name, x, y, w, h, o) { _ink = SK[name].ink;      // rounded rough box, radius 28 (§00.5.2)
+    var s = SK[name], r = (o && o.r) || 28;
+    var oo = opt(o, (o && o.seed) || 7);
+    if (o && o.fill) { var f = hatch(o.fill === true ? {} : {fill: o.fill}); for (var k in f) oo[k] = f[k]; }
+    else _closed(s, oo, o, x, y, w, h);
+    _add(s, s.rc.path(rrectD(x, y, w, h, r), oo));
+  }
+  function ell(name, cx, cy, w, h, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.ellipse(cx, cy, w, h, _closed(s, opt(o, (o && o.seed) || 11), o, cx - w / 2, cy - h / 2, w, h))); }
+  // any closed hand-drawn outline (a cloud…): d is an SVG path, bbox its bounds
+  function blob(name, d, bbox, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.path(d, _closed(s, opt(o, (o && o.seed) || 23), o, bbox[0], bbox[1], bbox[2], bbox[3]))); }
+  function ln(name, x1, y1, x2, y2, o) { _ink = SK[name].ink; var s = SK[name];
+    _add(s, s.rc.line(x1, y1, x2, y2, opt(o, (o && o.seed) || 13)), null, o); }
+  function under(name, x1, y, x2, o) { _ink = SK[name].ink; var s = SK[name];      // a hand underline
+    _add(s, s.rc.curve([[x1, y + 4], [(x1 + x2) / 2, y - 6], [x2, y + 2]], opt(o, (o && o.seed) || 17)), null, o); }
+  function arrow(name, x1, y1, x2, y2, o) { _ink = SK[name].ink;
+    var s = SK[name], oo = opt(o, (o && o.seed) || 19), bend = (o && o.bend != null) ? o.bend : .12;
+    var mx = (x1 + x2) / 2 + (y2 - y1) * bend, my = (y1 + y2) / 2 - (x2 - x1) * bend;
+    _add(s, s.rc.curve([[x1, y1], [mx, my], [x2, y2]], oo), null, o);
+    var ang = Math.atan2(y2 - my, x2 - mx), L = 38, sp = .5;
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang - sp), y2 - L * Math.sin(ang - sp), oo), "head", o);
+    _add(s, s.rc.line(x2, y2, x2 - L * Math.cos(ang + sp), y2 - L * Math.sin(ang + sp), oo), "head", o);
+  }
+  function label(name, x, y, txt, o) {   // Pangolin, fades in after its shapes
+    var s = SK[name], t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", (o && o.anchor) || "middle");
+    t.setAttribute("font-size", (o && o.size) || 50);
+    var inside = s.boxes.some(function (b) { return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] + 20; });
+    t.style.fill = (o && o.color) || "#1E1E1E";
+    if (s.foot && !inside) {         // a free label over the footage gets the white halo too
+      t.style.stroke = "#FFFFFF"; t.style.strokeWidth = "12px"; t.style.paintOrder = "stroke";
+      t.style.strokeLinejoin = "round";
+    }
+    t.textContent = txt; t.style.opacity = 0; s.g.appendChild(t);
+    s.shapes.push({text: t});
+  }
+  // draw a sketch on from time t: each stroke 0.7 s, in sequence (the next one
+  // starts as the last is two-thirds done); a label fades in after its box.
+  function draw(name, t, per) {
+    var s = SK[name], at = t; per = per || .7;
+    s.shapes.forEach(function (sh) {
+      if (sh.text) { tl.to(sh.text, {opacity: 1, duration: .35}, at + .05); return; }
+      // an arrowhead is a flick, not a stroke: the arrow reads as one gesture
+      if (sh.kind === "head") {
+        sh.paths.forEach(function (p) { tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: .18, ease: "power1.out"}, at); });
+        at += .12; return;
+      }
+      sh.paths.forEach(function (p, i) {
+        if (p.dataset.fill) { tl.to(p, {opacity: 1, duration: .3}, at); return; }
+        tl.to([p, p._halo].filter(Boolean), {strokeDashoffset: 0, duration: per, ease: "power1.inOut"}, at + i * .12);
+      });
+      at += per * .66 + (sh.paths.length - 1) * .12;
+    });
+    return at;
+  }
+  function erase(name, t) { tl.to("#sk-" + name, {autoAlpha: 0, duration: .3, ease: "power2.in"}, t); }
+
+  gsap.set(PUSH, {transformOrigin: "540px 900px"});
+  tl.fromTo(PUSH, {scale: 1}, {scale: 1.045, duration: 58.183, ease: "none"}, 0);
+
+  tl.set("#w0", {autoAlpha: 1}, 0.087); tl.set("#w0", {autoAlpha: 0}, 0.482);
+  tl.set("#w1", {autoAlpha: 1}, 0.567); tl.set("#w1", {autoAlpha: 0}, 0.762);
+  tl.set("#w2", {autoAlpha: 1}, 0.847); tl.set("#w2", {autoAlpha: 0}, 0.947);
+  tl.set("#w3", {autoAlpha: 1}, 0.987); tl.set("#w3", {autoAlpha: 0}, 1.087);
+  tl.set("#w4", {autoAlpha: 1}, 1.127); tl.set("#w4", {autoAlpha: 0}, 1.227);
+  tl.set("#w5", {autoAlpha: 1}, 1.227); tl.set("#w5", {autoAlpha: 0}, 1.327);
+  tl.set("#w6", {autoAlpha: 1}, 1.367); tl.set("#w6", {autoAlpha: 0}, 1.702);
+  tl.set("#w7", {autoAlpha: 1}, 1.787); tl.set("#w7", {autoAlpha: 0}, 1.902);
+  tl.set("#w8", {autoAlpha: 1}, 1.987); tl.set("#w8", {autoAlpha: 0}, 2.202);
+  tl.set("#w9", {autoAlpha: 1}, 2.287); tl.set("#w9", {autoAlpha: 0}, 2.387);
+  tl.set("#w10", {autoAlpha: 1}, 2.387); tl.set("#w10", {autoAlpha: 0}, 2.702);
+  tl.set("#w11", {autoAlpha: 1}, 2.787); tl.set("#w11", {autoAlpha: 0}, 2.887);
+  tl.set("#w12", {autoAlpha: 1}, 2.927); tl.set("#w12", {autoAlpha: 0}, 3.122);
+  tl.set("#w13", {autoAlpha: 1}, 3.207); tl.set("#w13", {autoAlpha: 0}, 3.622);
+  tl.set("#w14", {autoAlpha: 1}, 3.707); tl.set("#w14", {autoAlpha: 0}, 3.807);
+  tl.set("#w15", {autoAlpha: 1}, 3.867); tl.set("#w15", {autoAlpha: 0}, 4.002);
+  tl.set("#w16", {autoAlpha: 1}, 4.087); tl.set("#w16", {autoAlpha: 0}, 4.342);
+  tl.set("#w17", {autoAlpha: 1}, 4.427); tl.set("#w17", {autoAlpha: 0}, 5.002);
+  tl.set("#w18", {autoAlpha: 1}, 5.087); tl.set("#w18", {autoAlpha: 0}, 5.542);
+  tl.set("#w19", {autoAlpha: 1}, 5.627); tl.set("#w19", {autoAlpha: 0}, 5.727);
+  tl.set("#w20", {autoAlpha: 1}, 5.727); tl.set("#w20", {autoAlpha: 0}, 5.842);
+  tl.set("#w21", {autoAlpha: 1}, 5.927); tl.set("#w21", {autoAlpha: 0}, 6.102);
+  tl.set("#w22", {autoAlpha: 1}, 6.187); tl.set("#w22", {autoAlpha: 0}, 6.287);
+  tl.set("#w23", {autoAlpha: 1}, 6.347); tl.set("#w23", {autoAlpha: 0}, 7.088);
+  tl.set("#w42", {autoAlpha: 1}, 14.333); tl.set("#w42", {autoAlpha: 0}, 14.433);
+  tl.set("#w43", {autoAlpha: 1}, 14.433); tl.set("#w43", {autoAlpha: 0}, 14.535);
+  tl.set("#w44", {autoAlpha: 1}, 14.620); tl.set("#w44", {autoAlpha: 0}, 14.875);
+  tl.set("#w45", {autoAlpha: 1}, 14.960); tl.set("#w45", {autoAlpha: 0}, 15.695);
+  tl.set("#w46", {autoAlpha: 1}, 15.780); tl.set("#w46", {autoAlpha: 0}, 16.435);
+  tl.set("#w47", {autoAlpha: 1}, 16.520); tl.set("#w47", {autoAlpha: 0}, 16.635);
+  tl.set("#w48", {autoAlpha: 1}, 16.720); tl.set("#w48", {autoAlpha: 0}, 16.835);
+  tl.set("#w49", {autoAlpha: 1}, 16.920); tl.set("#w49", {autoAlpha: 0}, 17.175);
+  tl.set("#w50", {autoAlpha: 1}, 17.260); tl.set("#w50", {autoAlpha: 0}, 17.375);
+  tl.set("#w51", {autoAlpha: 1}, 17.460); tl.set("#w51", {autoAlpha: 0}, 17.735);
+  tl.set("#w52", {autoAlpha: 1}, 17.820); tl.set("#w52", {autoAlpha: 0}, 18.215);
+  tl.set("#w53", {autoAlpha: 1}, 18.300); tl.set("#w53", {autoAlpha: 0}, 18.515);
+  tl.set("#w54", {autoAlpha: 1}, 18.600); tl.set("#w54", {autoAlpha: 0}, 18.795);
+  tl.set("#w55", {autoAlpha: 1}, 18.880); tl.set("#w55", {autoAlpha: 0}, 19.415);
+  tl.set("#w56", {autoAlpha: 1}, 19.500); tl.set("#w56", {autoAlpha: 0}, 19.600);
+  tl.set("#w57", {autoAlpha: 1}, 19.620); tl.set("#w57", {autoAlpha: 0}, 19.755);
+  tl.set("#w58", {autoAlpha: 1}, 19.840); tl.set("#w58", {autoAlpha: 0}, 19.940);
+  tl.set("#w59", {autoAlpha: 1}, 19.980); tl.set("#w59", {autoAlpha: 0}, 20.195);
+  tl.set("#w60", {autoAlpha: 1}, 20.280); tl.set("#w60", {autoAlpha: 0}, 20.380);
+  tl.set("#w61", {autoAlpha: 1}, 20.440); tl.set("#w61", {autoAlpha: 0}, 20.595);
+  tl.set("#w62", {autoAlpha: 1}, 20.680); tl.set("#w62", {autoAlpha: 0}, 21.135);
+  tl.set("#w63", {autoAlpha: 1}, 21.220); tl.set("#w63", {autoAlpha: 0}, 21.775);
+  tl.set("#w64", {autoAlpha: 1}, 21.860); tl.set("#w64", {autoAlpha: 0}, 22.035);
+  tl.set("#w65", {autoAlpha: 1}, 22.120); tl.set("#w65", {autoAlpha: 0}, 22.395);
+  tl.set("#w95", {autoAlpha: 1}, 37.440); tl.set("#w95", {autoAlpha: 0}, 37.815);
+  tl.set("#w96", {autoAlpha: 1}, 37.900); tl.set("#w96", {autoAlpha: 0}, 38.000);
+  tl.set("#w97", {autoAlpha: 1}, 38.000); tl.set("#w97", {autoAlpha: 0}, 38.175);
+  tl.set("#w98", {autoAlpha: 1}, 38.260); tl.set("#w98", {autoAlpha: 0}, 39.255);
+  tl.set("#w99", {autoAlpha: 1}, 39.340); tl.set("#w99", {autoAlpha: 0}, 39.595);
+  tl.set("#w100", {autoAlpha: 1}, 39.680); tl.set("#w100", {autoAlpha: 0}, 39.835);
+  tl.set("#w101", {autoAlpha: 1}, 39.920); tl.set("#w101", {autoAlpha: 0}, 40.515);
+  tl.set("#w102", {autoAlpha: 1}, 40.600); tl.set("#w102", {autoAlpha: 0}, 40.700);
+  tl.set("#w103", {autoAlpha: 1}, 40.700); tl.set("#w103", {autoAlpha: 0}, 40.800);
+  tl.set("#w104", {autoAlpha: 1}, 40.820); tl.set("#w104", {autoAlpha: 0}, 41.095);
+  tl.set("#w105", {autoAlpha: 1}, 41.180); tl.set("#w105", {autoAlpha: 0}, 41.280);
+  tl.set("#w106", {autoAlpha: 1}, 41.280); tl.set("#w106", {autoAlpha: 0}, 41.380);
+  tl.set("#w107", {autoAlpha: 1}, 41.380); tl.set("#w107", {autoAlpha: 0}, 41.480);
+  tl.set("#w108", {autoAlpha: 1}, 41.520); tl.set("#w108", {autoAlpha: 0}, 41.815);
+  tl.set("#w109", {autoAlpha: 1}, 41.900); tl.set("#w109", {autoAlpha: 0}, 42.195);
+  tl.set("#w110", {autoAlpha: 1}, 42.280); tl.set("#w110", {autoAlpha: 0}, 42.395);
+  tl.set("#w111", {autoAlpha: 1}, 42.480); tl.set("#w111", {autoAlpha: 0}, 43.248);
+  tl.set("#w132", {autoAlpha: 1}, 50.400); tl.set("#w132", {autoAlpha: 0}, 50.835);
+  tl.set("#w133", {autoAlpha: 1}, 50.920); tl.set("#w133", {autoAlpha: 0}, 51.375);
+  tl.set("#w134", {autoAlpha: 1}, 51.460); tl.set("#w134", {autoAlpha: 0}, 51.835);
+  tl.set("#w135", {autoAlpha: 1}, 51.920); tl.set("#w135", {autoAlpha: 0}, 52.035);
+  tl.set("#w136", {autoAlpha: 1}, 52.120); tl.set("#w136", {autoAlpha: 0}, 52.415);
+  tl.set("#w137", {autoAlpha: 1}, 52.500); tl.set("#w137", {autoAlpha: 0}, 53.548);
+  tl.fromTo("#scrim", {autoAlpha: 0}, {autoAlpha: 1, duration: 0.20, immediateRender: false}, 0.000);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.25}, 7.088);
+  tl.fromTo("#scrim", {autoAlpha: 0}, {autoAlpha: 1, duration: 0.20, immediateRender: false}, 14.133);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.25}, 22.395);
+  tl.fromTo("#scrim", {autoAlpha: 0}, {autoAlpha: 1, duration: 0.20, immediateRender: false}, 37.240);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.25}, 40.515);
+  tl.fromTo("#scrim", {autoAlpha: 0}, {autoAlpha: 1, duration: 0.20, immediateRender: false}, 50.200);
+  tl.to("#scrim", {autoAlpha: 0, duration: 0.25}, 53.548);
+
+
+  gsap.set("#spr", {x: 880, y: 1018});
+  gsap.set(["#h1", "#h2", "#h3"], {autoAlpha: 0});
+  tl.to("#spr", {y: 1000, duration: 2.0, ease: "sine.inOut"}, 0);
+  tl.fromTo("#crab", {scaleY: 0, scaleX: 1.3}, X({scaleY: 1, scaleX: 1, duration: .45, ease: "back.out(2.6)"}), .10);
+  tl.fromTo("#hi", {autoAlpha: 0, scale: .4}, X({autoAlpha: 1, scale: 1, duration: .3, ease: "back.out(2)"}), .42);
+  tl.set("#h1", {autoAlpha: 1}, .66); tl.set("#h2", {autoAlpha: 1}, .80); tl.set("#h3", {autoAlpha: 1}, .94);
+  tl.fromTo("#hcur", {opacity: 1}, X({opacity: 0, duration: .01, repeat: 7, yoyo: true, repeatDelay: .24}), .45);
+  tl.fromTo("#arm", {attr: {y: 2}}, X({attr: {y: .4}, duration: .12, repeat: 7, yoyo: true, ease: "steps(1)", repeatDelay: .1}), .95);
+  tl.to("#crab", {keyframes: {y: [0, -6, 0, -6, 0]}, duration: .9, ease: "none"}, 1.0);
+  tl.to("#hi", {autoAlpha: 0, scale: .5, duration: .2, ease: "power2.in"}, 2.30);
+  tl.to("#crab", {scaleY: .78, scaleX: 1.15, duration: .12, ease: "power2.out"}, 2.42);
+  tl.to("#crab", {scaleY: 1.1, scaleX: .92, duration: .12, ease: "power2.out"}, 2.54);
+  tl.to("#spr", {x: 920, y: 800, duration: .30, ease: "power2.out"}, 2.54);
+  tl.to("#spr", {x: 1010, y: 2150, duration: .62, ease: "power2.in"}, 2.84);
+  tl.to("#crab", {rotation: 24, duration: .9, ease: "none"}, 2.54);
+  tl.set("#spr", {autoAlpha: 0}, 3.5);
+
+  tl.set("#cc1", {autoAlpha: 1}, 7.173); tl.set("#cc1", {autoAlpha: 0}, 8.360);
+  tl.set("#cc2", {autoAlpha: 1}, 8.380); tl.set("#cc2", {autoAlpha: 0}, 9.940);
+  document.querySelectorAll("#cc1 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  document.querySelectorAll("#cc2 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  tl.set("#cc3", {autoAlpha: 1}, 9.960); tl.set("#cc3", {autoAlpha: 0}, 12.760);
+  document.querySelectorAll("#cc3 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  tl.set("#cc4", {autoAlpha: 1}, 12.780); tl.set("#cc4", {autoAlpha: 0}, 13.520);
+  tl.set("#cc5", {autoAlpha: 1}, 13.540); tl.set("#cc5", {autoAlpha: 0}, 14.283);
+  document.querySelectorAll("#cc4 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 60, scale: .8}, X({opacity: 1, y: 0, scale: 1, duration: .4, ease: "back.out(2.4)"}), t);
+  });
+  document.querySelectorAll("#cc5 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 60, scale: .8}, X({opacity: 1, y: 0, scale: 1, duration: .4, ease: "back.out(2.4)"}), t);
+  });
+  tl.to("#kolir .w", {keyframes: {color: ["#fff", "#FF7AB6", "#FFE14D", "#5CE1E6", "#B8FF5C", "#FF8A3D"]}, duration: .9, ease: "none"}, 13.330);
+  tl.fromTo("#dyz .w", {rotation: -8}, X({rotation: 0, duration: .5, ease: "elastic.out(1.2,.4)"}), 13.900);
+  tl.fromTo("#tut0", {autoAlpha: 0, scale: .3}, X({autoAlpha: 1, scale: 1, duration: .38, ease: POP}), 22.480);
+  tl.to("#tut0", {autoAlpha: 0, scale: .85, duration: .22, ease: "power2.in"}, 25.230);
+  tl.fromTo("#tut1", {autoAlpha: 0, scale: .3}, X({autoAlpha: 1, scale: 1, duration: .38, ease: POP}), 23.340);
+  tl.to("#tut1", {autoAlpha: 0, scale: .85, duration: .22, ease: "power2.in"}, 25.230);
+  tl.fromTo("#tut2", {autoAlpha: 0, scale: .3}, X({autoAlpha: 1, scale: 1, duration: .38, ease: POP}), 24.340);
+  tl.to("#tut2", {autoAlpha: 0, scale: .85, duration: .22, ease: "power2.in"}, 25.230);
+  tl.set("#cc6", {autoAlpha: 1}, 25.480); tl.set("#cc6", {autoAlpha: 0}, 29.810);
+  document.querySelectorAll("#cc6 .w").forEach(function (el) { tl.fromTo(el, {opacity: 0}, X({opacity: 1, duration: .01}), parseFloat(el.dataset.t)); });
+
+  (function () {
+    var fams = ["Amatic", "BadScript", "Comfortaa", "KellySlab", "Lobster", "Marck", "MontAlt", "Neucha", "Oswald", "PTMono", "Pacifico", "Beastly", "Glitch", "RubikMono", "Ruslan", "Russo", "Tinos", "Unbounded", "Yeseva", "Playfair", "Cormorant", "Nunito", "Caveat", "PressStart"];
+    var cols = ["#FFFFFF", "#F4E7B8", "#FF7AB6", "#FFE14D", "#5CE1E6", "#B8FF5C", "#FF8A3D", "#C8A2FF", "#FF5A5A", "#7AB8FF"];
+    var L = document.querySelectorAll("#cc6 .l"), t0 = 25.480;
+    function paint(t) {
+      var f = Math.floor((t - t0) * 15);            // a new look every 2 frames
+      for (var i = 0; i < L.length; i++) {
+        var h = (i * 7 + f * 13 + ((i * f) % 5)) % fams.length;
+        L[i].style.fontFamily = '"' + fams[h] + '"';
+        L[i].style.color = cols[(i * 3 + f * 7) % cols.length];
+      }
+    }
+    var o = {p: 0};
+    tl.fromTo(o, {p: 0}, X({p: 1, duration: 4.360, ease: "none", onUpdate: function () { paint(t0 + this.time()); }}), t0);
+  })();
+
+  tl.set("#cc7", {autoAlpha: 1}, 29.840); tl.set("#cc7", {autoAlpha: 0}, 32.210);
+  document.querySelectorAll("#cc7 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, scale: .5}, X({opacity: 1, scale: 1, duration: .32, ease: POP}), t);
+  });
+  tl.set("#cc8", {autoAlpha: 1}, 32.240); tl.set("#cc8", {autoAlpha: 0}, 34.310);
+  tl.fromTo("#cc8", {scale: .8}, X({scale: 1, duration: .35, ease: POP}), 32.240);
+  tl.set("#cc9", {autoAlpha: 1}, 34.340); tl.set("#cc9", {autoAlpha: 0}, 37.340);
+  document.querySelectorAll("#cc9 .k").forEach(function (el, i) {
+    tl.set(el, {display: "inline"}, 34.340 + i * 0.1075);   // spaces are not .k: the pace counts letters only
+  });
+  tl.fromTo("#tcur", {opacity: 1}, X({opacity: 0, duration: .01, repeat: 9, yoyo: true, repeatDelay: .26}), 37.350);
+
+  sketch("h1", "skP"); box("h1", 36, 380, 300, 170, {seed: 3}); label("h1", 186, 484, "питання", {size: 60});
+  draw("h1", 40.120, .35);
+  sketch("h2", "skP"); arrow("h2", 346, 465, 424, 465, {seed: 5});
+  box("h2", 432, 380, 280, 170, {seed: 7, fill: true}); label("h2", 572, 486, "Claude", {size: 64});
+  draw("h2", 40.820, .35);
+  sketch("h3", "skP"); arrow("h3", 722, 465, 800, 465, {seed: 9});
+  box("h3", 808, 380, 236, 170, {seed: 11}); label("h3", 926, 484, "рілс", {size: 60});
+  draw("h3", 41.800, .35);
+  erase("h1", 43.610); erase("h2", 43.610); erase("h3", 43.610);
+
+  half(39.620, 43.610);
+
+  tl.set("#wall", {autoAlpha: 1}, 44.583);
+  tl.fromTo("#wallsh", {autoAlpha: 0}, X({autoAlpha: 1, duration: .4}), 44.583);
+  var T = document.querySelectorAll("#wall .t");
+  T.forEach(function (el, i) {
+    var t = (i < 8 ? 44.583 : 45.773) + (i % 8) * .07;
+    tl.fromTo(el, {opacity: 0, scale: .6, y: 80}, X({opacity: 1, scale: 1, y: 0, duration: .45, ease: "back.out(1.6)"}), t);
+  });
+  tl.fromTo("#wall", {y: 0}, X({y: -260, duration: 6.467, ease: "none"}), 44.583);
+  tl.to("#wall .t", {opacity: 0, scale: .7, y: 120, duration: .4, stagger: .012, ease: "power2.in"}, 50.300);
+  tl.to("#wallsh", {autoAlpha: 0, duration: .4}, 50.300 + .3);
+
+  tl.set("#cc10", {autoAlpha: 1}, 43.333); tl.set("#cc10", {autoAlpha: 0}, 44.153);
+  document.querySelectorAll("#cc10 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  tl.set("#cc11", {autoAlpha: 1}, 44.173); tl.set("#cc11", {autoAlpha: 0}, 45.753);
+  document.querySelectorAll("#cc11 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  tl.set("#cc12", {autoAlpha: 1}, 45.773); tl.set("#cc12", {autoAlpha: 0}, 47.113);
+  document.querySelectorAll("#cc12 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  tl.set("#cc13", {autoAlpha: 1}, 47.133); tl.set("#cc13", {autoAlpha: 0}, 48.273);
+  document.querySelectorAll("#cc13 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  tl.set("#cc14", {autoAlpha: 1}, 48.293); tl.set("#cc14", {autoAlpha: 0}, 49.233);
+  document.querySelectorAll("#cc14 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  tl.set("#cc15", {autoAlpha: 1}, 49.253); tl.set("#cc15", {autoAlpha: 0}, 50.350);
+  document.querySelectorAll("#cc15 .w").forEach(function (el) {
+    var t = parseFloat(el.dataset.t);
+    tl.fromTo(el, {opacity: 0, y: 26, filter: "blur(10px)"}, X({opacity: 1, y: 0, filter: "blur(0px)", duration: .32, ease: "power2.out"}), t);
+  });
+  rise("#bw1", 52.400); sink("#bw1", 54.550);
+  pop("#ct1", 54.697); out("#ct1", 56.447); pop("#ct2", 56.597);
+
+        window.__timelines["main"] = tl;
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      else build();
+    </script>
+  </body>
+</html>
