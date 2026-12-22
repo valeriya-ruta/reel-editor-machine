@@ -55,7 +55,7 @@ CARDS = [
     ("6", "Рух камери", "оберт, наближення і готове відео MP4"),
 ]
 GRADE = {"A": "eq=saturation=1.08", "B": "eq=brightness=0.04:gamma=1.12:saturation=1.1"}
-CARD_Y = 250  # top band over the browser chrome; the result sits mid-screen
+CARD_Y = 1350  # on the laptop bezel below the screen (Ruta, Dec 22); results stay clear
 
 
 def run(cmd):
