@@ -12,7 +12,7 @@ Times below are in the CUT.
   first «Одна частина – це клод» (15:38), first take of «друга частина – застосунок» with the Google Play aside (16:27),
   «то додатньо,» (17:21), aborted «Тому якщо у вас будуть ще якісь питання» (17:26), second «я сподіваюся, що ми побачимось знову» (17:55).
 - Kept on purpose: «Дала відео, отримала рілс» said twice (16:25, reads as emphasis).
-- To check: 17:03 she says «40 днів безкоштовно», but then explains 14 days + 1 month (≈44).
+- 17:03 she says «14 днів безкоштовно» (whisper misheard it as 40); any on-screen text says 14.
 
 ## Screenshot moments (SendPulse chain editor) — what each needs
 | # | Cut time | What she explains | Screenshot needed | Animation on it |
