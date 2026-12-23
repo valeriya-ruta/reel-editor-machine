@@ -56,4 +56,8 @@ Times below are in the CUT.
 - b2-4 open message block («Чудово! Клікайте…», «Отримати гайд» link button, Додати, Швидка відповідь) → #4, #7, #17 (link button)
 - b2-5 «Додати» menu (Текст, Картинка, Файл, Картка, Аудіо, Відео, Індикатор, Товар CRM) → #4, #5, #6
 - b2-6 «Чекати відповідь підписника» settings (Рядок, wrong-input message, змінна, 1 год, Швидка відповідь) → #7, #8, #10, #11 (part), #12
-STILL MISSING: #9 open «Валідувати як» dropdown; #11 «Створити змінну» dialog; #13 message with 2 texts + indicator; #14 filter settings panel (умова + «так» + Застосувати); #17 hovering the blue link / «Видалити» + floating message; #19 «Продовжити» pin pulled out + block menu; #20 pause settings (період часу / до часу, при неактивності / завжди); #22 «Зберегти» dropdown → «Зберегти та вийти». Optional: #6 a card/gallery example.
+- b3-7 filter settings («Підписався…», «Так», Застосувати) → #14
+- b3-8 filter condition list open on «Підписався на сторінку» → #14
+- b3-9 «Продовжити» pin pulled out + block menu (Повідомлення … Пауза … Повтор) → #19
+- b3-10 selected link, «Видалити обраний зв'язок / Видалити» → #17
+STILL MISSING: #9 open «Валідувати як» dropdown; #11 «Створити змінну» dialog; #13 message with 2 texts + indicator; #20 pause settings; #22 «Зберегти» dropdown. Optional: #6 card/gallery, #17 floating unlinked message.
