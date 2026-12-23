@@ -60,4 +60,6 @@ Times below are in the CUT.
 - b3-8 filter condition list open on «Підписався на сторінку» → #14
 - b3-9 «Продовжити» pin pulled out + block menu (Повідомлення … Пауза … Повтор) → #19
 - b3-10 selected link, «Видалити обраний зв'язок / Видалити» → #17
-STILL MISSING: #9 open «Валідувати як» dropdown; #11 «Створити змінну» dialog; #13 message with 2 texts + indicator; #20 pause settings; #22 «Зберегти» dropdown. Optional: #6 card/gallery, #17 floating unlinked message.
+- b4-11 save dropdown (Зберегти і надіслати собі / Зберегти та вийти / Поділитися) → #22
+- b4-12 «Валідувати як» list open (Рядок … Зображення, відео чи документ) → #9
+STILL MISSING: #11 «Створити змінну» dialog; #13 message with 2 texts + indicator; #20 pause settings. Optional: #6 card/gallery, #17 floating unlinked message.
