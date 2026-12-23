@@ -63,3 +63,8 @@ Times below are in the CUT.
 - b4-11 save dropdown (Зберегти і надіслати собі / Зберегти та вийти / Поділитися) → #22
 - b4-12 «Валідувати як» list open (Рядок … Зображення, відео чи документ) → #9
 STILL MISSING: #11 «Створити змінну» dialog; #13 message with 2 texts + indicator; #20 pause settings. Optional: #6 card/gallery, #17 floating unlinked message.
+
+## Render (Dec 23)
+1. `python3 cut.py RAW.mp4 /tmp/l3/LESSON3-CUT.mp4` (plate, 17:58)
+2. `python3 anim.py PLATE OUT --at t1,t2` for stills; full: 3 parallel chunks `--range F0 F1` (32344 frames / 3, ~12 min each), concat demuxer + plate audio → body.mp4
+3. intro: `ffmpeg -i intro.mov -vf fps=30,format=yuv420p -c:v libx264 -crf 19` + audio `loudnorm=I=-14:TP=-1.5` (raw intro -22.5 LUFS vs lesson ~-13.3), concat demuxer intro + body → LESSON-3.mp4 (18:13, 32790 frames, 610 MB)
