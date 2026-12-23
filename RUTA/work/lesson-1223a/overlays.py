@@ -137,10 +137,10 @@ def row_img(r, colw=None):
     d.text((x, ROW_H / 2), txt, font=f, fill=INK, anchor="lm")
     return im, d
 
-def card_win(t, fr, title, rows, t_in, t_out, cols=None, title_px=64, ul=True, top=150):
+def card_win(t, base, title, rows, t_in, t_out, cols=None, title_px=64, ul=True, top=150):
+    """draws the card into the LEFT half panel (Ruta 12-23: text never over her; she sits in the right half)"""
     a_in = clamp((t - t_in) / 0.35); a_out = clamp((t - t_out) / 0.4)
-    if a_in <= 0 or a_out >= 1: return fr
-    base = fr.convert("RGBA")
+    if a_in <= 0 or a_out >= 1: return
     p, pad = 40, 44
     imgs = []
     colw = 0
@@ -180,21 +180,20 @@ def card_win(t, fr, title, rows, t_in, t_out, cols=None, title_px=64, ul=True, t
         else:
             paste(card, im, p + pad, y + (1 - k) * 16, k)
         y += (ROW_H + 8) * min(1, k * 1.0)
-    x = RX - cw - 40 + a_out * 60
+    x = PANEL_X + max(30, (PW - cw) / 2) - 40 - a_out * 40
     paste(base, card, x, top - 40, a_in * (1 - a_out), 0.94 + 0.06 * back((t - t_in) / 0.35))
-    return base.convert("RGB")
 
 H_IG = "@valeriya.ruta"
-def win_intro(t, fr):
-    return card_win(t, fr, "Рута", [
+def c_intro(t, fr):
+    card_win(t, fr, "Рута", [
         {"t": 18.90, "text": "Експертка з автоматизації та ШІ"},
         {"t": 22.45, "text": H_IG, "icon": "ig"},
         {"t": 22.85, "text": H_IG, "icon": "th"},
         {"t": 27.85, "text": "чат-боти · WayForPay · ШІ", "icon": "yt"},
     ], 17.45, 35.9, title_px=92, top=230)
 
-def win_plan(t, fr):
-    return card_win(t, fr, "У цьому уроці", [
+def c_plan(t, fr):
+    card_win(t, fr, "У цьому уроці", [
         {"t": 44.45, "text": "Підключаємо Instagram до SendPulse", "lead": "1"},
         {"t": 58.30, "text": "Перше ключове слово і тригери", "lead": "2"},
         {"t": 67.95, "text": "Перший ланцюжок — 3 варіанти", "lead": "3"},
@@ -203,16 +202,16 @@ def win_plan(t, fr):
         {"t": 79.25, "text": "гайд + догрів", "mark": "ok"},
     ], 44.15, 82.75, top=170)
 
-def win_bot(t, fr):
-    return card_win(t, fr, "Чат-бот в Instagram", [
+def c_bot(t, fr):
+    card_win(t, fr, "Чат-бот в Instagram", [
         {"t": 104.5, "text": "відповідає за ключовими словами", "mark": "ok"},
         {"t": 106.7, "text": "надсилає людям гайди, посилання", "mark": "ok"},
         {"t": 108.9, "text": "безпечно", "mark": "ok"},
         {"t": 112.9, "text": "офіційний Meta API", "mark": "ok"},
     ], 98.8, 121.7, top=200)
 
-def win_sp(t, fr):
-    return card_win(t, fr, "SendPulse", [
+def c_sp(t, fr):
+    card_win(t, fr, "SendPulse", [
         {"t": 129.7, "text": "українська платформа", "mark": "ok"},
         {"t": 133.4, "text": "працює понад 10 років", "mark": "ok"},
         {"t": 138.2, "text": "Instagram · Telegram · сайт", "mark": "ok"},
@@ -222,8 +221,8 @@ def win_sp(t, fr):
         {"t": 158.9, "text": "бонуси за моїм посиланням", "mark": "ok"},
     ], 122.6, 163.6, top=140)
 
-def win_vs(t, fr):
-    return card_win(t, fr, "SendPulse vs ManyChat", [
+def c_vs(t, fr):
+    card_win(t, fr, "SendPulse vs ManyChat", [
         {"t": 173.4, "t2": 176.5, "label": "Аудиторія", "cols": [("Україна", None), ("США", None)]},
         {"t": 180.6, "t2": 186.2, "label": "Email", "cols": [("є", "ok"), ("не точно", None)]},
         {"t": 182.2, "t2": 192.7, "label": "CRM, сайти", "cols": [("є", "ok"), ("немає", "no")]},
@@ -232,8 +231,8 @@ def win_vs(t, fr):
     ], 164.6, 245.4, cols=("SendPulse", "ManyChat"), title_px=56, top=150)
     # «1 тригер» = the trigger SendPulse still waits on Meta for (shown in the next lesson)
 
-def win_both(t, fr):
-    return card_win(t, fr, "Підключати до обох?", [
+def c_both(t, fr):
+    card_win(t, fr, "Підключати до обох?", [
         {"t": 250.0, "text": "офіційно: не раджу", "mark": "no"},
         {"t": 259.6, "text": "Instagram легко блокує", "mark": "no"},
         {"t": 268.9, "text": "у мене: ManyChat = 1 тригер", "lead": "→"},
@@ -242,12 +241,37 @@ def win_both(t, fr):
         {"t": 301.4, "text": "«дивна активність» → вимикаю ManyChat", "lead": "!"},
     ], 246.0, 314.4, title_px=56, top=150)
 
-def win_pc(t, fr):
-    return card_win(t, fr, "Краще з комп'ютера", [], 89.6, 95.2, title_px=56, top=150)
+def c_pc(t, fr):
+    card_win(t, fr, "Краще з комп'ютера", [], 89.6, 95.2, title_px=56, top=150)
 
-WINDOWS = {"intro": (17.3, 36.4, win_intro), "plan": (44.0, 83.3, win_plan), "pc": (89.5, 95.7, win_pc),
-           "bot": (98.7, 122.2, win_bot), "sp": (122.5, 164.1, win_sp), "vs": (164.5, 245.9, win_vs),
-           "both": (245.9, 314.9, win_both)}
+PANEL_X = 0
+PW, SHIFT = 810, 645      # Ruta's sketch 12-23: text panel ~42 % wide, her head at ~79 % of the width
+def half_left(fr, k):
+    """her whole video slides right by SHIFT; white text panel slides in from the left. k = 0..1"""
+    sh = int(round(SHIFT * k))
+    out = Image.new("RGB", (W, H), (255, 255, 255))
+    out.paste(fr, (sh, 0))
+    base = out.convert("RGBA")
+    px = -PW + int(round(PW * k))
+    g = np.linspace(55, 0, 60).astype(np.uint8)
+    base.paste((36, 25, 25, 255), (px + PW, 0), Image.fromarray(np.tile(g, (H, 1))))
+    ImageDraw.Draw(base).rectangle([px, 0, px + PW - 1, H], fill=(255, 255, 255, 255))
+    return base, px
+# half-screen spans: white panel in the left half, her whole video slides right 480 px
+SPANS = [(17.45, 35.9, [c_intro]), (44.15, 82.75, [c_plan]), (89.6, 95.2, [c_pc]),
+         (98.8, 314.4, [c_bot, c_sp, c_vs, c_both])]
+def make_win(t0, t1, cards):
+    def fn(t, fr):
+        global PANEL_X
+        k = PANEL((t - t0 + 0.3) / 0.85) * (1 - PANEL((t - t1 - 0.1) / 0.85))
+        if k <= 0: return fr
+        base, PANEL_X = half_left(fr, k)
+        for c in cards: c(t, base)
+        return base.convert("RGB")
+    return fn
+WINDOWS = {}
+for i, (a, b, cs) in enumerate(SPANS):
+    WINDOWS["half%d" % i] = (a - 0.4, b + 1.1, make_win(a, b, cs))
 
 
 # ------------------------------------------------------------------ screenshots
