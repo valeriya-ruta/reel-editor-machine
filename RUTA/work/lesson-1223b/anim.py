@@ -320,8 +320,9 @@ class Diagram:
 
 
 # ---------------------------------------------------------------- layouts
-HALF_W = 960
-HALF_VIEW = (40, 40, 880, 1000)
+HALF_W = 800          # ~42 % of the frame (her sketch)
+HALF_VIEW = (36, 40, 728, 1000)
+HALF_SHIFT = 620      # her head lands at ~79 % of the width
 FULL_VIEW = (560, 60, 1300, 960)
 CIRCLE_C, CIRCLE_D = (290, 790), 440
 # her: sits about x 900, head top ~y 110; a 960 px square holds head + most of the hands
@@ -419,7 +420,7 @@ def compose(frame, t, scene):
         x, y, vw, vh = HALF_VIEW
         panel = scene.bg.copy()
         panel.paste(scene.content(t, vw, vh), (x, y), mask(vw, vh, 26))
-        s = int(round(480 * p))
+        s = int(round(HALF_SHIFT * p))
         out = np.empty_like(frame)
         out[:, s:] = frame[:, :W - s]
         out[:, :s] = 255
@@ -461,24 +462,35 @@ class Sticker:
         base.alpha_composite(im, (int(self.x + (self.img.width - im.width) / 2), int(self.y + (self.img.height - im.height) / 2)))
 
 
-def list_card(title, items, t_title, x=70, y=70, w=640, sub=None, t_end=None, pad_y=34, line=70):
-    """A card whose rows appear one by one. items: [(t, RGBA row image)]. Returns stickers."""
-    th = 0
-    tf = font(700, 52)
-    h = pad_y * 2 + (40 if sub else 0) + 64 + line * len(items) + 6
-    cimg, pad = card(w, h)
-    d = ImageDraw.Draw(cimg)
-    yy = pad + pad_y
+PANELS = []
+
+
+def list_card(title, items, t_title, sub=None, t_end=None, line=70, **_):
+    """Text for a moment: goes on the half-screen panel (Ruta, Dec 23: never over her face
+    or hands; her video shifts right, text in the left part). items: [(t, RGBA row)]."""
+    els = []
+    y = 56
     if sub:
-        d.text((pad + 36, yy), sub, font=font(700, 26), fill=INK2)
-        yy += 40
-    d.text((pad + 36, yy), title, font=tf, fill=PRIMARY)
-    yy += 74
-    st = [Sticker(cimg, x - pad, y - pad, t_title, t_end)]
+        im = Image.new("RGBA", (600, 40), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((0, 20), sub, font=font(700, 28), fill=INK2, anchor="lm")
+        els.append((t_title, "img", (im, 44, y)))
+        y += 48
+    size = 60
+    while max(font(700, size).getlength(l) for l in title.split("\n")) > 650:
+        size -= 2
+    tf = font(700, size)
+    for ln in title.split("\n"):
+        im = Image.new("RGBA", (int(tf.getlength(ln)) + 10, 80), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((0, 40), ln, font=tf, fill=PRIMARY, anchor="lm")
+        els.append((t_title, "img", (im, 44, y)))
+        y += 76
+    y += 30
+    step = int(line * 1.3)
     for t, row in items:
-        st.append(Sticker(row, x + 36, y + (yy - pad) + (line - row.height) // 2 - 6, t, t_end))
-        yy += line
-    return st
+        els.append((t, "img", (row, 44, y + (step - row.height) // 2)))
+        y += step
+    PANELS.append(Scene("half", t_title, t_end, [(t_title, Diagram(els))]))
+    return []
 
 
 def row_text(s, size=36, col=INK, bullet=True, w=None):
@@ -528,10 +540,10 @@ def build():
 
     # 0:12 sidebar → «Створити новий тригер» → the trigger types panel
     t0 = cue("панель ліворуч") - 1.2
-    sv = ShotView(s01, [(t0, (560, 700, 700)), (cue("синя кнопка"), (566, 560, 600))],
+    sv = ShotView(s01, [(t0, (566, 700, 620)), (cue("синя кнопка"), (566, 560, 540))],
                   [Mark("box", (356, 590, 775, 1140), cue("панель ліворуч"), cue("синя кнопка")),
                    Mark("box", (356, 512, 775, 566), cue("синя кнопка") + 0.2)])
-    tv = ShotView(s02, [(0, (340, 470, 690))])
+    tv = ShotView(s02, [(0, (340, 470, 640))])
     scenes.append(Scene("half", t0, cue("ключові слова", 29) - 1.5, [(t0, sv), (cue("ось така панелька"), tv)]))
 
     # 0:31 what a trigger is, over her video
@@ -555,8 +567,8 @@ def build():
 
     # 1:31 «Відповідати на коментарі»: any post / selected post
     t0 = cue("ось тут у нас є вибір")
-    v4 = ShotView(s04, [(0, (346, 330, 700))], [Mark("box", (47, 240, 646, 331), cue("така панелька"))])
-    v5 = ShotView(s05, [(0, (341, 230, 700))], [Mark("box", (34, 192, 632, 236), cue("для будь", 99), cue("для вибраної", 100)),
+    v4 = ShotView(s04, [(0, (346, 330, 620))], [Mark("box", (47, 240, 646, 331), cue("така панелька"))])
+    v5 = ShotView(s05, [(0, (333, 230, 650))], [Mark("box", (34, 192, 632, 236), cue("для будь", 99), cue("для вибраної", 100)),
                                                 Mark("box", (34, 237, 632, 282), cue("для вибраної", 100))])
     scenes.append(Scene("half", t0, cue("для будь", 104) - 0.1, [(t0, v4), (cue("два варіанти"), v5)]))
 
@@ -569,38 +581,38 @@ def build():
 
     # 2:26 selected post → the post picker
     t0 = cue("для вибраної", 145) - 0.4
-    v6 = ShotView(s06, [(0, (330, 470, 700))], [Mark("box", (44, 189, 643, 244), t0 + 0.6, cue("декілька")),
+    v6 = ShotView(s06, [(0, (330, 470, 620))], [Mark("box", (44, 189, 643, 244), t0 + 0.6, cue("декілька")),
                                                 Mark("box", (44, 268, 618, 826), cue("декілька"))])
     scenes.append(Scene("half", t0, cue("що ж тоді") - 0.2, [(t0, v6)]))
 
     # 2:59 how to test 3 reels: list → selected post → reel → keyword field
     t0 = cue("для цього")
-    a = ShotView(s02, [(0, (340, 300, 690))], [Mark("box", i2, t0 + 0.9)])
-    b = ShotView(s05, [(0, (341, 230, 700))], [Mark("box", (34, 237, 632, 282), cue("для вибраної", 185) + 0.3)])
-    c = ShotView(s06, [(0, (330, 470, 700))], [Mark("box", (44, 268, 224, 500), cue("один рілс", 187) + 0.2)])
+    a = ShotView(s02, [(0, (340, 300, 640))], [Mark("box", i2, t0 + 0.9)])
+    b = ShotView(s05, [(0, (333, 230, 650))], [Mark("box", (34, 237, 632, 282), cue("для вибраної", 185) + 0.3)])
+    c = ShotView(s06, [(0, (330, 470, 620))], [Mark("box", (44, 268, 224, 500), cue("один рілс", 187) + 0.2)])
     d7 = ShotView(s07, [(0, (343, 190, 640))], [Mark("box", (40, 120, 638, 218), cue("знизу") + 0.2)])
     # then the scheme: 3 reels → 3 identical triggers
     els = []
     title = Image.new("RGBA", (800, 70), (0, 0, 0, 0))
-    ImageDraw.Draw(title).text((0, 35), "Який рілс працює краще?", font=font(700, 46), fill=PRIMARY, anchor="lm")
+    ImageDraw.Draw(title).text((0, 35), "Який рілс працює краще?", font=font(700, 44), fill=PRIMARY, anchor="lm")
     els.append((cue("повторюєш") - 0.4, "img", (title, 44, 40)))
     pains = [cue("повторюєш") - 0.2, cue("другий"), cue("третій")]
     for k, tk in enumerate(pains):
         y = 150 + k * 250
-        rc, pad = card(210, 200, r=28, fill=(255, 240, 240, 255))
+        rc, pad = card(180, 200, r=28, fill=(255, 240, 240, 255))
         dd = ImageDraw.Draw(rc)
-        dd.text((pad + 105, pad + 80), f"Рілс {k + 1}", font=font(700, 36), fill=PRIMARY, anchor="mm")
-        dd.text((pad + 105, pad + 130), f"біль {k + 1}", font=font(500, 30), fill=INK2, anchor="mm")
-        els.append((tk, "img", (rc, 44 - pad, y - pad)))
-        tc, pad = card(470, 200, r=28)
+        dd.text((pad + 90, pad + 80), f"Рілс {k + 1}", font=font(700, 36), fill=PRIMARY, anchor="mm")
+        dd.text((pad + 90, pad + 130), f"біль {k + 1}", font=font(500, 30), fill=INK2, anchor="mm")
+        els.append((tk, "img", (rc, 30 - pad, y - pad)))
+        tc, pad = card(400, 200, r=28)
         dd = ImageDraw.Draw(tc)
         dd.text((pad + 30, pad + 34), "КОМЕНТАР ДО ПУБЛІКАЦІЇ", font=font(700, 22), fill=INK2)
         dd.text((pad + 30, pad + 72), f"вибрана: рілс {k + 1}", font=font(500, 32), fill=INK)
         tc.alpha_composite(pill("сосіска", size=30, h=52), (pad + 30, pad + 122))
-        els.append((tk + 1.3, "arrow", rough_line(270, y + 100, 372, y + 100, seed=k + 2, sag=-6)))
-        els.append((tk + 1.6, "img", (tc, 380 - pad, y - pad)))
+        els.append((tk + 1.3, "arrow", rough_line(222, y + 100, 300, y + 100, seed=k + 2, sag=-6)))
+        els.append((tk + 1.6, "img", (tc, 306 - pad, y - pad)))
     foot = Image.new("RGBA", (820, 60), (0, 0, 0, 0))
-    ImageDraw.Draw(foot).text((0, 30), "3 однакові тригери → видно різницю", font=font(700, 34), fill=INK, anchor="lm")
+    ImageDraw.Draw(foot).text((0, 30), "3 однакові тригери → видно різницю", font=font(700, 31), fill=INK, anchor="lm")
     els.append((cue("різницю") - 1.6, "img", (foot, 44, 900)))
     scheme = Diagram(els)
     scenes.append(Scene("half", t0, cue("наступний тригер") - 0.3,
@@ -629,26 +641,26 @@ def build():
 
     # 5:38 keyword in Direct: the field and «містить / збігається з»
     t0 = cue("що ж у нас ще")
-    v3 = ShotView(s03, [(0, (338, 400, 700))], [Mark("box", (38, 301, 637, 401), cue("віконечко") - 0.4, cue("вхідне")),
+    v3 = ShotView(s03, [(0, (338, 400, 620))], [Mark("box", (38, 301, 637, 401), cue("віконечко") - 0.4, cue("вхідне")),
                                                 Mark("under", (38, 262, 385, 288), cue("вхідне"))])
     v8 = ShotView(s08, [(0, (380, 260, 640))], [Mark("box", (140, 92, 345, 132), cue("збігається", 354) + 0.4, cue("містить", 360)),
                                                 Mark("box", (140, 146, 345, 186), cue("містить", 360))])
     els = []
     kw = hstack([row_text("ключове слово", bullet=False, col=INK2), pill("урок")])
     els.append((cue("тобто якщо я оберу"), "img", (kw, 44, 60)))
-    bub = chip("а ти дивилася цей урок?", font(500, 36), fill=(239, 239, 242), fg=INK, border=(239, 239, 242), h=84, padx=34)
+    bub = chip("а ти дивилася цей урок?", font(500, 34), fill=(239, 239, 242), fg=INK, border=(239, 239, 242), h=84, padx=34)
     lab = Image.new("RGBA", (400, 50), (0, 0, 0, 0))
     ImageDraw.Draw(lab).text((0, 25), "пише людина:", font=font(500, 30), fill=INK2, anchor="lm")
     els.append((cue("а ти дивилася") - 0.6, "img", (lab, 44, 200)))
     els.append((cue("а ти дивилася"), "img", (bub, 44, 256)))
     for k, (name, ok, tk) in enumerate([("Містить", True, cue("спрацює", 374) - 0.3), ("Збігається з", False, cue("збігається", 376))]):
         y = 430 + k * 210
-        rc, pad = card(790, 160, r=30, fill=(255, 255, 255, 255) if ok else (255, 245, 245, 255))
+        rc, pad = card(640, 160, r=30, fill=(255, 255, 255, 255) if ok else (255, 245, 245, 255))
         dd = ImageDraw.Draw(rc)
         dd.text((pad + 36, pad + 80), name, font=font(700, 44), fill=INK, anchor="lm")
         col = (30, 120, 70) if ok else PRIMARY
-        dd.text((pad + 700, pad + 80), "спрацює" if ok else "не спрацює", font=font(700, 36), fill=col, anchor="rm")
-        ix, iy = pad + 742, pad + 80
+        dd.text((pad + 560, pad + 80), "спрацює" if ok else "не спрацює", font=font(700, 36), fill=col, anchor="rm")
+        ix, iy = pad + 602, pad + 80
         if ok:
             dd.line([(ix - 16, iy), (ix - 5, iy + 12), (ix + 17, iy - 14)], fill=col, width=7, joint="curve")
         else:
@@ -660,7 +672,7 @@ def build():
 
     # 6:41 the keyword field: case does not matter
     t0 = cue("далі в самій")
-    v3b = ShotView(s03, [(0, (338, 400, 700))], [Mark("box", (38, 301, 637, 401), t0 + 0.6, cue("великою") - 0.3),
+    v3b = ShotView(s03, [(0, (338, 400, 620))], [Mark("box", (38, 301, 637, 401), t0 + 0.6, cue("великою") - 0.3),
                                                  Mark("under", (38, 468, 323, 490), cue("великою"))])
     scenes.append(Scene("half", t0, cue("важливо подумати") - 0.3, [(t0, v3b)]))
 
@@ -693,7 +705,7 @@ def build():
 
     # 9:35 antispam: ignore repeats for 5 minutes
     t0 = cue("далі в налаштуваннях")
-    v3c = ShotView(s03, [(0, (338, 470, 700))], [Mark("box", (38, 516, 465, 544), t0 + 0.7),
+    v3c = ShotView(s03, [(0, (338, 470, 620))], [Mark("box", (38, 516, 465, 544), t0 + 0.7),
                                                  Mark("box", (67, 561, 309, 617), cue("ігнор"))])
     scenes.append(Scene("half", t0, cue("такі самі") - 0.3, [(t0, v3c)]))
 
@@ -715,7 +727,7 @@ def build():
 
     # 11:28 «Створити умову»
     t0 = cue("після того")
-    v9b = ShotView(s09, [(0, (370, 330, 700))], [Mark("box", (38, 444, 253, 498), cue("створити умову") - 0.2)])
+    v9b = ShotView(s09, [(0, (340, 330, 620))], [Mark("box", (38, 444, 253, 498), cue("створити умову") - 0.2)])
     scenes.append(Scene("half", t0, cue("отут", 690) + 1.2, [(t0, v9b)]))
 
     # 11:41 the finished trigger card
@@ -737,7 +749,15 @@ def build():
     t = cue("ланцюжка", 750)
     stickers += list_card("Далі", [(t + 0.2, row_text("налаштування ланцюжка")), (cue("три різні", 752), row_text("3 різні варіанти"))],
                           t - 0.6, w=600, t_end=758.0)
-    return scenes, stickers
+    scenes = sorted(scenes + PANELS, key=lambda s: s.t0)
+    merged = [scenes[0]]
+    for sc in scenes[1:]:
+        m = merged[-1]
+        if sc.layout == m.layout == "half" and sc.t0 - m.t1 < 1.6:
+            merged[-1] = Scene("half", m.t0, sc.t1, m.parts + sc.parts)
+        else:
+            merged.append(sc)
+    return merged, stickers
 
 
 def frame_at(t, scenes, stickers, frame):
