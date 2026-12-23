@@ -48,3 +48,12 @@ Times below are in the CUT.
 - 16:27–17:03 part 2 = RUTA app: one voice note → рілс, карусель, Threads, сторітели (current app screens only).
 - 17:03–17:26 offer: 14 days free, post 5 times → +1 month.
 - 17:26–17:58 links below, follow IG + Threads, DM for a consultation (handles lower third).
+
+## Screenshot inventory (shots/)
+- s01-triggers-chains.png → #1, #2 (other bots blurred)
+- b2-2 «сосіска» trigger card + chain + «Редагувати ланцюжок» → #2, #15
+- b2-3 full canvas with left panel, filter, pause, note → #3, #14 (wiring), #16, #18, #21
+- b2-4 open message block («Чудово! Клікайте…», «Отримати гайд» link button, Додати, Швидка відповідь) → #4, #7, #17 (link button)
+- b2-5 «Додати» menu (Текст, Картинка, Файл, Картка, Аудіо, Відео, Індикатор, Товар CRM) → #4, #5, #6
+- b2-6 «Чекати відповідь підписника» settings (Рядок, wrong-input message, змінна, 1 год, Швидка відповідь) → #7, #8, #10, #11 (part), #12
+STILL MISSING: #9 open «Валідувати як» dropdown; #11 «Створити змінну» dialog; #13 message with 2 texts + indicator; #14 filter settings panel (умова + «так» + Застосувати); #17 hovering the blue link / «Видалити» + floating message; #19 «Продовжити» pin pulled out + block menu; #20 pause settings (період часу / до часу, при неактивності / завжди); #22 «Зберегти» dropdown → «Зберегти та вийти». Optional: #6 a card/gallery example.
