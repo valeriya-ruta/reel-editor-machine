@@ -320,8 +320,9 @@ class Diagram:
 
 
 # ---------------------------------------------------------------- layouts
-HALF_W = 960
-HALF_VIEW = (40, 40, 880, 1000)
+HALF_W = 810          # Ruta, Dec 23: text panel ~42 % of the frame
+HALF_VIEW = (40, 40, 730, 1000)
+HALF_SHIFT = 620      # her video moves right so her head sits at ~79 % of the width
 FULL_VIEW = (560, 60, 1300, 960)
 CIRCLE_C, CIRCLE_D = (290, 790), 440
 # her: sits about x 900, head top ~y 110; a 960 px square holds head + most of the hands
@@ -423,7 +424,7 @@ def compose(frame, t, scene):
         x, y, vw, vh = HALF_VIEW
         panel = scene.bg.copy()
         panel.paste(scene.content(t, vw, vh), (x, y), mask(vw, vh, 26))
-        s = int(round(480 * p))
+        s = int(round(HALF_SHIFT * p))
         out = np.empty_like(frame)
         out[:, s:] = frame[:, :W - s]
         out[:, :s] = 255
@@ -465,24 +466,91 @@ class Sticker:
         base.alpha_composite(im, (int(self.x + (self.img.width - im.width) / 2), int(self.y + (self.img.height - im.height) / 2)))
 
 
+class CardPanel:
+    """Title + rows that pop in one by one, drawn on the white half-screen panel."""
+    def __init__(self, title, items, sub=None, line=70):
+        self.title, self.items, self.sub, self.line = title, items, sub, int(line * 1.2)
+        self.cache = {}
+
+    def render(self, t, vw, vh):
+        sts = tuple(round(clamp((t - tk) / 0.55), 2) if t >= tk else 0 for tk, _ in self.items)
+        key = (vw, vh, sts)
+        if key in self.cache:
+            return self.cache[key]
+        im = Image.new("RGBA", (vw, vh), (255, 255, 255, 255))
+        d = ImageDraw.Draw(im)
+        tf = font(700, 60)
+        lines, words = [], self.title.split()
+        for w_ in words:  # wrap the title to the panel
+            if lines and tf.getlength(lines[-1] + " " + w_) < vw - 100:
+                lines[-1] += " " + w_
+            else:
+                lines.append(w_)
+        block = (44 if self.sub else 0) + 76 * len(lines) + 24 + self.line * len(self.items)
+        x, y = 50, max(70, (vh - block) // 2 - 40)
+        if self.sub:
+            d.text((x, y), self.sub, font=font(700, 28), fill=INK2)
+            y += 44
+        for ln in lines:
+            d.text((x, y), ln, font=tf, fill=PRIMARY)
+            y += 76
+        y += 24
+        for (tk, row), p in zip(self.items, sts):
+            if p > 0:
+                r = row
+                if r.width > vw - 2 * x:
+                    k = (vw - 2 * x) / r.width
+                    r = r.resize((int(r.width * k), int(r.height * k)), Image.LANCZOS)
+                sc = 0.86 + 0.14 * back_out(p)
+                a = clamp(p * 2.2)
+                rp = r.resize((max(1, round(r.width * sc)), max(1, round(r.height * sc))), Image.BILINEAR) if sc != 1 else r
+                if a < 1:
+                    rp = rp.copy()
+                    rp.putalpha(rp.getchannel("A").point(lambda v: int(v * a)))
+                im.alpha_composite(rp, (int(x + (r.width - rp.width) / 2 * 0), int(y + (self.line - r.height) / 2 + (r.height - rp.height) / 2)))
+            y += self.line
+        if len(self.cache) > 200:
+            self.cache.clear()
+        self.cache[key] = im
+        return im
+
+
+class PhoneView:
+    """RUTA app screen in a phone on a soft blush panel with a label pill on top (the look of her RUTA ad)."""
+    def __init__(self, path, label, num=None):
+        self.path, self.label, self.num = path, label, num
+        self.cache = None
+
+    def render(self, t, vw, vh):
+        if self.cache is not None and self.cache.size == (vw, vh):
+            return self.cache
+        g = np.linspace(0, 1, vh)[:, None, None]
+        top, bot = np.array([255, 246, 246]), np.array([246, 214, 220])
+        bg = (top * (1 - g) + bot * g).repeat(vw, 1).astype(np.uint8)
+        im = Image.fromarray(bg).convert("RGBA")
+        lab = pill(self.label, size=34, h=64) if self.num is None else hstack([pill(str(self.num), size=30, h=54, padx=18), chip(self.label, font(700, 34), fill=(255, 255, 255), fg=INK, h=64)], gap=10)
+        im.alpha_composite(lab, ((vw - lab.width) // 2, 50))
+        sh_h = vh - 190
+        scr = Image.open(self.path).convert("RGB")
+        sw = int(sh_h * scr.width / scr.height)
+        scr = scr.resize((sw, sh_h), Image.LANCZOS)
+        bz = 14
+        pw, ph = sw + 2 * bz, sh_h + 2 * bz
+        x, y = (vw - pw) // 2, 150
+        sh, pad = shadow(pw, ph, 60, blur=24, alpha=60)
+        im.alpha_composite(sh, (x - pad, y - pad))
+        body = Image.new("RGBA", (pw, ph), (24, 20, 22, 255))
+        im.paste(body, (x, y), rounded_mask(pw, ph, 60))
+        im.paste(scr, (x + bz, y + bz), rounded_mask(sw, sh_h, 48))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((x + pw // 2 - 44, y + bz + 6, x + pw // 2 + 44, y + bz + 28), 11, fill=(24, 20, 22, 255))
+        self.cache = im
+        return im
+
+
 def list_card(title, items, t_title, x=70, y=70, w=640, sub=None, t_end=None, pad_y=34, line=70):
-    """A card whose rows appear one by one. items: [(t, RGBA row image)]. Returns stickers."""
-    th = 0
-    tf = font(700, 52)
-    h = pad_y * 2 + (40 if sub else 0) + 64 + line * len(items) + 6
-    cimg, pad = card(w, h)
-    d = ImageDraw.Draw(cimg)
-    yy = pad + pad_y
-    if sub:
-        d.text((pad + 36, yy), sub, font=font(700, 26), fill=INK2)
-        yy += 40
-    d.text((pad + 36, yy), title, font=tf, fill=PRIMARY)
-    yy += 74
-    st = [Sticker(cimg, x - pad, y - pad, t_title, t_end)]
-    for t, row in items:
-        st.append(Sticker(row, x + 36, y + (yy - pad) + (line - row.height) // 2 - 6, t, t_end))
-        yy += line
-    return st
+    """Text card → a half-screen scene (white panel left, her video shifted right). x/y/w kept for old calls."""
+    return Scene("half", t_title, t_end, [(t_title, CardPanel(title, items, sub, line))])
 
 
 def row_text(s, size=36, col=INK, bullet=True, w=None):
@@ -500,7 +568,7 @@ def row_text(s, size=36, col=INK, bullet=True, w=None):
 
 def hstack(ims, gap=14, arrow=False):
     aw = 54 if arrow else 0
-    w = sum(i.width for i in ims) + gap * (len(ims) - 1) + aw * (len(ims) - 1)
+    w = sum(i.width for i in ims) + gap * (len(ims) - 1) + (aw + gap if arrow else 0) * (len(ims) - 1)
     h = max(i.height for i in ims)
     out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     x = 0
@@ -540,9 +608,9 @@ def build():
     X = lambda *a, **k: Mark("strike", *a, **k)
 
     # 0:00 lesson title over her video
-    stickers += list_card("Ланцюжки", [(cue("налаштування"), row_text("налаштовуємо ланцюжок")),
+    scenes.append(list_card("Ланцюжки", [(cue("налаштування"), row_text("налаштовуємо ланцюжок")),
                                        (cue("тригер", 8), row_text("тригер лише запускає його", col=INK2))],
-                          0.4, sub="УРОК 3", w=700, t_end=cue("ланцюжки", 15) - 1.6)
+                          0.4, sub="УРОК 3", w=700, t_end=cue("ланцюжки", 15) - 1.6))
 
     # 0:18 «Ланцюжки» tab → (scroll) the trigger card → «Редагувати ланцюжок»
     t0 = cue("ланцюжки", 15) - 1.2
@@ -628,10 +696,10 @@ def build():
 
     # 6:26 what you'll actually use, over her video
     t = cue("те що тобі", 380)
-    stickers += list_card("Що тобі знадобиться", [
+    scenes.append(list_card("Що тобі знадобиться", [
         (cue("текст кнопка", 380), hstack([chip("текст"), chip("кнопка")])),
         (cue("додати якусь", 385), hstack([chip("картинка"), chip("картка"), chip("файл")]))],
-        t, w=700, t_end=cue("тут також можна", 395) - 0.3, line=84)
+        t, w=700, t_end=cue("тут також можна", 395) - 0.3, line=84))
 
     # 6:37 two texts with a typing indicator between them
     t0 = cue("тут також можна", 395)
@@ -661,10 +729,10 @@ def build():
 
     # 7:51 comment trigger → the first message must be a message with a button
     t = cue("на цьому етапі", 465)
-    stickers += list_card("Важлива деталь", [
+    scenes.append(list_card("Важлива деталь", [
         (cue("ключове слово під", 475), hstack([row_text("тригер:", bullet=False, col=INK2), pill("ключове слово під рілсом", size=30)])),
         (cue("не може бути фільтром", 480), row_text("1-ше повідомлення — тільки з кнопкою"))],
-        t, w=860, t_end=cue("ось це наше перше", 495) - 0.3, line=84)
+        t, w=860, t_end=cue("ось це наше перше", 495) - 0.3, line=84))
 
     # 8:20 with a subscription check: «Далі» → filter → lead-magnet button
     t0 = cue("ось це наше перше", 495)
@@ -700,11 +768,12 @@ def build():
 
     # 10:25 the plan: keyword → check → lead magnet → 1 h → offer a call
     t = cue("давайте уявимо", 620)
-    stickers += list_card("Наш ланцюжок", [
-        (cue("через годину", 625) - 3.0, hstack([chip("ключове слово"), chip("перевірка"), chip("лід-магніт")], arrow=True)),
-        (cue("через годину", 625), hstack([chip("пауза 1 год"), chip("«записатися на дзвінок?»")], arrow=True)),
+    scenes.append(list_card("Наш ланцюжок", [
+        (cue("через годину", 625) - 3.0, hstack([chip("ключове слово"), chip("перевірка")], arrow=True)),
+        (cue("через годину", 625) - 1.8, hstack([chip("лід-магніт"), chip("пауза 1 год")], arrow=True)),
+        (cue("через годину", 625) + 0.8, chip("«записатися на дзвінок?»")),
         (cue("блок паузи", 635), hstack([row_text("потрібно:", bullet=False, col=INK2), pill("Пауза"), pill("Повідомлення")]))],
-        t, w=1000, t_end=cue("шукаємо", 645) - 0.3, line=84)
+        t, w=1000, t_end=cue("шукаємо", 645) - 0.3, line=84))
 
     # 10:50 the blocks one by one
     t0 = cue("шукаємо", 645) - 0.2
@@ -758,51 +827,55 @@ def build():
 
     # 14:02 recap
     t = cue("я вас ввітаю", 840)
-    stickers += list_card("Ви вже вмієте", [
+    scenes.append(list_card("Ви вже вмієте", [
         (cue("підключати інстаграм", 840), row_text("підключати Instagram до чат-бота")),
         (cue("нові тригери", 845), row_text("створювати й обирати тригери")),
         (cue("нові ланцюжки", 850), row_text("створювати ланцюжки"))],
-        t - 0.3, w=760, t_end=cue("ці ключові слова", 855) - 0.2)
+        t - 0.3, w=760, t_end=cue("ці ключові слова", 855) - 0.2))
 
     # 14:47 her story → the system
     t = cue("нуль переглядів", 880) - 4.0
-    stickers += list_card("Мій Instagram раніше", [
+    scenes.append(list_card("Мій Instagram раніше", [
         (cue("нуль переглядів", 880), row_text("майже 0 переглядів")),
         (cue("нуль переглядів", 880) + 1.6, row_text("постила хаотично"))],
-        t, w=640, t_end=cue("я створила систему", 890) - 0.2)
+        t, w=640, t_end=cue("я створила систему", 890) - 0.2))
     t = cue("я створила систему", 890)
-    stickers += list_card("Моя система", [
+    scenes.append(list_card("Моя система", [
         (cue("два рази", 895), hstack([pill("2 рази на день"), row_text("вже 3 місяці", bullet=False)])),
         (cue("тисячу", 905) - 0.4, row_text("+1 000 підписників органічно")),
         (cue("запитів", 910), row_text("купа запитів у дірект")),
         (cue("три тисячі", 915), row_text("і це лише 3 000 підписників", col=INK2))],
-        t, w=760, t_end=cue("двох частин", 930) - 0.6)
+        t, w=760, t_end=cue("двох частин", 930) - 0.6))
     t = cue("двох частин", 930)
-    stickers += list_card("Частина 1 · Claude", [
+    scenes.append(list_card("Частина 1 · Claude", [
         (cue("аналізує", 935), chip("аналізує мій контент")),
         (cue("нові ідеї", 940), chip("дає нові ідеї")),
         (cue("монтує мої", 942), pill("монтує мої рілси")),
         (cue("дала", 970), hstack([chip("дала відео"), pill("отримала рілс")], arrow=True))],
-        t, w=760, t_end=cue("друга частина", 980) - 0.3, line=84)
-    t = cue("друга частина", 980)
-    stickers += list_card("Частина 2 · застосунок RUTA", [
-        (cue("сценарій", 985), hstack([chip("рілси"), chip("каруселі")])),
-        (cue("трец", 985), hstack([chip("Threads"), chip("сторітели")])),
-        (cue("одного", 995), hstack([chip("1 голосове"), pill("4 типи контенту")], arrow=True)),
-        (cue("навчається", 1005), row_text("вчиться на аналітиці", col=INK2))],
-        t, w=860, t_end=cue("дарую", 1020) - 0.4, line=84)
+        t, w=760, t_end=cue("друга частина", 980) - 0.3, line=84))
+    # 16:27 part 2 = the RUTA app: real current app screens in a phone, like her RUTA ad
+    A = lambda n: os.path.join(HERE, "app", n + ".jpg")
+    t0 = cue("друга частина", 980)
+    scenes.append(Scene("half", t0, cue("дарую", 1020) - 0.4, [
+        (t0, PhoneView(A("60-app-phone-03-create-menu"), "Частина 2 · застосунок RUTA")),
+        (cue("сценарій", 985), PhoneView(A("68-app-phone-10-reel-editor-from-braindump"), "Сценарій рілса", 1)),
+        (cue("каруселей", 985), PhoneView(A("77-app-phone-18-carousel-editor-ai-models"), "Карусель з дизайном", 2)),
+        (cue("трец", 985), PhoneView(A("60-app-phone-03-create-menu"), "Threads", 3)),
+        (cue("сторітели", 990), PhoneView(A("98-app-phone-25-stories-editor"), "Сторіс-сторітелінг", 4)),
+        (cue("одного", 995), PhoneView(A("63-app-phone-06-braindump-full"), "1 голосове → 4 типи контенту")),
+        (cue("навчається", 1005), PhoneView(A("102-app-phone-28-insights"), "Вчиться на аналітиці"))]))
     t = cue("дарую", 1020)
-    stickers += list_card("Подарунок", [
+    scenes.append(list_card("Подарунок", [
         (t + 0.4, pill("14 днів безкоштовно")),
         (cue("запостите", 1032), row_text("5 постів за 14 днів")),
         (cue("один місяць", 1035), hstack([row_text("→", bullet=False), pill("+1 місяць безкоштовно")]))],
-        t - 0.3, w=760, t_end=cue("топ", 1040) + 1.2, line=84)
+        t - 0.3, w=760, t_end=cue("топ", 1040) + 1.2, line=84))
     t = cue("топ", 1040) + 1.8
-    stickers += list_card("Підписуйтесь", [
+    scenes.append(list_card("Підписуйтесь", [
         (cue("підпишіться", 1050) + 0.3, hstack([row_text("Instagram", bullet=False, col=INK2), pill("@valeriya.ruta")])),
         (cue("підпишіться", 1050) + 1.2, hstack([row_text("Threads", bullet=False, col=INK2), pill("@valeriya.ruta")])),
         (cue("дірект", 1065) - 0.3, row_text("питання — пишіть у дірект"))],
-        t, sub="ПОСИЛАННЯ ПІД УРОКОМ", w=700, t_end=cue("сподіваюся", 1070) - 0.2, line=84)
+        t, sub="ПОСИЛАННЯ ПІД УРОКОМ", w=700, t_end=cue("сподіваюся", 1070) - 0.2, line=84))
     # same layout back to back with a short gap: keep the panel up, just change the picture
     merged = [scenes[0]]
     for sc in scenes[1:]:
