@@ -249,6 +249,151 @@ WINDOWS = {"intro": (17.3, 36.4, win_intro), "plan": (44.0, 83.3, win_plan), "pc
            "bot": (98.7, 122.2, win_bot), "sp": (122.5, 164.1, win_sp), "vs": (164.5, 245.9, win_vs),
            "both": (245.9, 314.9, win_both)}
 
+
+# ------------------------------------------------------------------ screenshots
+# Ruta's layout: screenshot full screen, she sits in a circle on the LEFT (head + most of her hands).
+SHOTS = os.path.join(HERE, "shots")
+SA = (560, 60, 1860, 1020)               # screenshot area
+CIRC = (270, 770, 235)                   # circle centre x, y, radius in the frame
+SRC_C = (905, 600, 480)                  # circle in the source frame: centre x, y, radius
+_img = {}
+def shot(name):
+    """(native image, empty card with shadow, card x, card y, fit scale, content x, content y, w, h)"""
+    if name not in _img:
+        im = Image.open(os.path.join(SHOTS, name)).convert("RGB")
+        aw, ah = SA[2] - SA[0], SA[3] - SA[1]
+        sc = min(aw / im.width, ah / im.height, 2.0)
+        w, h = int(im.width * sc), int(im.height * sc)
+        x, y = SA[0] + (aw - w) // 2, SA[1] + (ah - h) // 2
+        card = shadow_card(w + 4, h + 4, 22)
+        ImageDraw.Draw(card).rounded_rectangle([40, 40, 40 + w + 4, 40 + h + 4], 22, outline=(232, 222, 222), width=2)
+        m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 20, fill=255)
+        _img[name] = (im, card, m, x - 42, y - 42, sc, x, y, w, h)
+    return _img[name]
+
+def view_at(t, zooms, iw, ih):
+    """zooms: [(t, cx, cy, z)] keyframes in native px; returns (vx, vy, vw, vh) eased between them"""
+    cur = (iw / 2, ih / 2, 1.0)
+    for (zt, cx, cy, z) in zooms:
+        k = PANEL((t - zt) / 0.8)
+        if k <= 0: break
+        cur = tuple(a + (b - a) * k for a, b in zip(cur, (cx, cy, z)))
+    cx, cy, z = cur
+    vw, vh = iw / z, ih / z
+    vx = min(max(0, cx - vw / 2), iw - vw); vy = min(max(0, cy - vh / 2), ih - vh)
+    return vx, vy, vw, vh
+
+def rough_rect(x0, y0, x1, y1, seed, pad=10):
+    rnd = random.Random(seed); x0 -= pad; y0 -= pad; x1 += pad; y1 += pad
+    j = lambda: rnd.uniform(-4, 4)
+    pts = [(x0 + j(), y0 + j()), (x1 + j(), y0 + j()), (x1 + j(), y1 + j()), (x0 + j(), y1 + j()), (x0 + 14 + j(), y0 - 3 + j())]
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        for i in range(12):
+            t = i / 12
+            out.append((a[0] + (b[0] - a[0]) * t + rnd.uniform(-1.2, 1.2), a[1] + (b[1] - a[1]) * t + rnd.uniform(-1.2, 1.2)))
+    out.append(pts[-1])
+    return out
+
+def rough_ellipse(x0, y0, x1, y1, seed, pad=14):
+    rnd = random.Random(seed); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    rx, ry = (x1 - x0) / 2 + pad, (y1 - y0) / 2 + pad
+    n = 60; out = []
+    for i in range(n + 6):
+        a = -2.3 + 2 * math.pi * i / n; f = 1 + 0.03 * math.sin(i * 0.4) + rnd.uniform(-0.01, 0.01)
+        out.append((cx + rx * f * math.cos(a), cy + ry * f * math.sin(a)))
+    return out
+
+# (t0, t1, image, [(t, kind, x0, y0, x1, y1)])  coords in the screenshot's own pixels
+SEQ = [
+    (331.7, 381.0, "ig-login.png", [(337.4, "ell", 300, 172, 472, 216), (377.5, "box", 199, 267, 576, 380),
+                                    (379.0, "box", 198, 456, 576, 501)], []),
+    (381.0, 391.9, "sp-ref.png", [(385.0, "line", 524, 146, 760, 146), (388.5, "box", 524, 278, 634, 316)], [(381.6, 800, 190, 1.9)]),
+    (391.9, 404.5, "sp-home.png", [(401.6, "box", 1320, 283, 1776, 508)], [(400.6, 1450, 420, 1.9)]),
+    (404.5, 424.3, "chatbots.png", [(405.6, "box", 430, 13, 567, 69)], [(404.5, 640, 260, 2.0), (410.4, 1075, 571, 1.0)]),
+    (424.3, 435.0, "buttons.png", [(427.4, "box", 323, 126, 600, 180), (432.6, "box", 616, 126, 821, 180)], []),
+    (435.0, 453.1, "channels.png", [(440.2, "box", 21, 176, 452, 790), (451.6, "box", 24, 410, 450, 488)], []),
+    (453.1, 509.1, "ig-card.png", [(455.9, "box", 55, 312, 577, 379), (461.0, "line", 55, 438, 890, 438),
+                                   (476.3, "ell", 55, 402, 372, 436), (493.4, "line", 55, 446, 372, 446)], []),
+    (509.1, 540.6, "allow.png", [(531.8, "line", 56, 360, 220, 360), (535.4, "box", 56, 497, 754, 559)], []),
+    (546.0, 590.2, "bot-page.png", [(551.6, "box", 473, 138, 1199, 189), (552.3, "ell", 356, 137, 445, 227),
+                                    (569.6, "box", 356, 590, 775, 648), (572.8, "box", 356, 590, 775, 1140),
+                                    (577.0, "ell", 848, 459, 902, 491)],
+                                   [(547.8, 800, 320, 1.7), (568.3, 640, 700, 1.6), (575.3, 820, 600, 1.6)]),
+    (590.2, 594.3, "std-reply.png", [(591.4, "ell", 64, 46, 124, 82)], []),
+    (594.3, 620.6, "bot-page.png", [(595.0, "box", 356, 718, 775, 838), (603.0, "box", 356, 590, 775, 648)],
+                                   [(594.3, 640, 720, 1.6)]),
+]
+S_IN, S_OUT = SEQ[0][0], SEQ[-1][1]
+_cm = {}
+def circle_mask(r):
+    if r not in _cm:
+        big = Image.new("L", (4 * r, 4 * r), 0); ImageDraw.Draw(big).ellipse([0, 0, 4 * r - 1, 4 * r - 1], fill=255)
+        _cm[r] = big.resize((2 * r, 2 * r), Image.LANCZOS)
+    return _cm[r]
+
+def win_screens(t, fr):
+    k = PANEL((t - S_IN) / 0.7) * (1 - PANEL((t - (S_OUT - 0.7)) / 0.7))
+    if k <= 0: return fr
+    base = fr.convert("RGBA")
+    # white ground slides up from the bottom over her (STYLE full screen)
+    gy = int(H * (1 - k))
+    ImageDraw.Draw(base).rectangle([0, gy, W, H], fill=(255, 255, 255, 255))
+    # screenshot(s): crossfade 0.35 s between shots
+    for i, (a, b, nm, marks, zooms) in enumerate(SEQ):
+        if not (a - 0.35 <= t < b): continue
+        al = 1.0 if i == 0 else clamp((t - (a - 0.35)) / 0.35)
+        im, card, m, cx, cy, sc, ox, oy, w, h = shot(nm)
+        sy = gy if k < 1 else 0
+        vx, vy, vw, vh = view_at(t, zooms, im.width, im.height)
+        content = im.crop((int(vx), int(vy), int(vx + vw), int(vy + vh))).resize((w, h), Image.BILINEAR)
+        cd = card.copy(); cd.paste(content, (42, 42), m)
+        sz = 1 if i == 0 else 0.97 + 0.03 * OUTQ((t - a + 0.35) / 0.5)
+        paste(base, cd, cx, cy + sy, al, sz)
+        if al >= 1 or i == 0:
+            d = ImageDraw.Draw(base)
+            f = w / vw     # native px -> frame px under the current zoom
+            zs = max([zt for (zt, *_r) in zooms if zt <= t], default=-1)
+            for (mt, kind, x0, y0, x1, y1) in marks:
+                if mt < zs: continue      # a new zoom clears the older marks
+                pr = OUTQ((t - mt) / (0.55 if kind != "line" else 0.4))
+                if pr <= 0: continue
+                X0, Y0 = ox + (x0 - vx) * f, oy + (y0 - vy) * f + sy
+                X1, Y1 = ox + (x1 - vx) * f, oy + (y1 - vy) * f + sy
+                sd = int(mt * 10)
+                if kind == "box": pts = rough_rect(X0, Y0, X1, Y1, sd)
+                elif kind == "ell": pts = rough_ellipse(X0, Y0, X1, Y1, sd)
+                else: pts = rough_line(X0, Y0 + 6, X1, Y1 + 4, sd, 5)
+                # keep marks inside the card
+                pts = [(min(max(p[0], ox - 14), ox + w + 14), min(max(p[1], oy + sy - 14), oy + sy + h + 14)) for p in pts]
+                draw_partial(d, pts, pr, ACC + (255,), 6)
+    # referral link card above her circle while she says to sign up through her link
+    rk = OUTQ((t - 384.8) / 0.35) * (1 - clamp((t - 392.6) / 0.35))
+    if rk > 0:
+        f1, f2 = font(500, 26), font(700, 30)
+        txt = "sendpulse.ua/page/8701626"
+        cw = int(f2.getlength(txt)) + 60
+        cd = shadow_card(cw, 112, 26); dd = ImageDraw.Draw(cd)
+        dd.text((70, 58), "Реєстрація за моїм посиланням", font=f1, fill=INK)
+        dd.text((70, 96), txt, font=f2, fill=ACC)
+        paste(base, cd, 40 - 40 + 6, 380 - 40 + (1 - rk) * 16, rk)
+    # her circle (pops in after the ground is up)
+    c = back((t - S_IN - 0.45) / 0.45) * (1 - OUTQ((t - (S_OUT - 0.9)) / 0.35))
+    if c > 0.01:
+        sx, sy2, sr = SRC_C
+        r = max(4, int(CIRCLE_R * c))
+        src = fr.crop((sx - sr, sy2 - sr, sx + sr, sy2 + sr)).resize((2 * r, 2 * r), Image.BILINEAR)
+        ring = Image.new("RGBA", (2 * r + 40, 2 * r + 40), (0, 0, 0, 0))
+        sh = Image.new("L", ring.size, 0); ImageDraw.Draw(sh).ellipse([20, 28, 20 + 2 * r, 28 + 2 * r], fill=60)
+        sh = sh.filter(ImageFilter.GaussianBlur(10))
+        ring.paste((36, 25, 25, 255), (0, 0), sh)
+        ImageDraw.Draw(ring).ellipse([12, 12, 28 + 2 * r, 28 + 2 * r], fill=(255, 255, 255, 255))
+        ring.paste(src, (20, 20), circle_mask(r))
+        base.alpha_composite(ring, (CIRC[0] - r - 20, CIRC[1] - r - 20))
+    return base.convert("RGB")
+CIRCLE_R = CIRC[2]
+WINDOWS["screens"] = (S_IN - 0.1, S_OUT + 0.2, win_screens)
+
 def render(name):
     t0, t1, fn = WINDOWS[name]
     f0, f1 = int(round(t0 * FPS)), int(round(t1 * FPS))
