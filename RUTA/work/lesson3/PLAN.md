@@ -17,8 +17,8 @@ Times below are in the CUT.
 ## Screenshot moments (SendPulse chain editor) — what each needs
 | # | Cut time | What she explains | Screenshot needed | Animation on it |
 |---|---|---|---|---|
-| 1 | 0:17–0:31 | «Ланцюжки» button next to the trigger | Triggers page with the «Ланцюжки» button | circle the button |
-| 2 | 0:31–0:40 | scroll to the new trigger → «Редагувати ланцюжок» | the trigger card with that button | highlight button |
+| 1 | 0:17–0:31 | «Ланцюжки» button next to the trigger | HAVE: shots/s01-triggers-chains.png (other bots blurred) | circle «Ланцюжки» tab |
+| 2 | 0:31–0:40 | scroll to the new trigger → «Редагувати ланцюжок» | HAVE: same shot, «Редагувати ланцюжок» top right of canvas | highlight button |
 | 3 | 0:40–1:37 | template chain: 4 blocks, 2 types; filter conditions; green/red pins | whole template canvas | highlight green message blocks, then filter, underline «Підписався на сторінку: так», pulse green+red pins |
 | 4 | 1:38–2:06 | inside a message block: text, button, «Додати» menu | open message block + open «Додати» menu | tick items one by one, strike out «Товар CRM» |
 | 5 | 2:06–2:19 | «Індикатор» = typing dots | (optional) none — animated typing bubble | |
@@ -41,7 +41,7 @@ Times below are in the CUT.
 | 22 | 13:40–14:01 | «Зберегти» arrow → «Зберегти та вийти» → chains list | save dropdown | circle |
 
 ## No screenshots needed (can build now)
-- 0:00 title card «Урок 3 · Ланцюжки» (this lesson has no self-introduction; it opens with «останній урок»).
+- 0:00 course intro clip, then «Урок 3 · Ланцюжки» as an animated overlay ON her video (no slides; Ruta, Dec 23).
 - 14:01–14:19 recap: 3 ticks (підключити Instagram, тригери, ланцюжки).
 - 14:19–15:35 her story: «2 рази на день · 3 місяці», follower count up, «3 000 підписників» (real stats screenshots from the library would be better).
 - 15:35–16:27 system part 1 = Claude: analyses content, ideas, edits reels; «дала відео → отримала рілс».
